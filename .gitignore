@@ -54,11 +54,13 @@ crashlytics-build.properties
 *.log
 *.bak
 *.swp
+*.docx
 .gemini/
 .claude/
 GEMINI.md
 memory/
 docs/
+assets/diagrams/vi/
 
 # OS generated
 .DS_Store
