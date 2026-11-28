@@ -47,3 +47,4 @@
 * `2026-11-28`: Standardized root `SRS.md` (English), promoted `DESIGN.md` to root (English), and added workspace `.agents/rules/` and `.agents/skills/`.
 * `2026-11-28`: Added root `AGENTS.md` and `MEMORY.md` for repository-wide agent instructions and public shared project state.
 * `2026-11-28`: Standardized all public station, floor, and daily-duty identifiers into English (`GROUND FLOOR`, `UPPER FLOOR`, `RICE/BURGER`, `FRIES`, `PARTY DECOR`).
+* `2026-11-28`: Upgraded `prototype/index.html` and `menu-flow.md` with pixel-art department icon cards (`icon_chick.png`, `icon_counter.png`, `icon_dining.png`, `icon_kitchen.png`, `icon_lock.png`) and per-station pixel icons.

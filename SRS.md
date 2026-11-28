@@ -12,9 +12,9 @@
 | **Target Technology** | Unity 2D (URP / C#) → WebGL on Custom Domain (Brotli `.br`) |
 | **Public Repository** | `https://github.com/KaitoDeus/JoyChick95` |
 | **Maintenance Policy** | Automatically updated daily upon completion of every project task or milestone. |
-| **Related Public Files** | [`README.md`](./README.md) · [`DESIGN.md`](./DESIGN.md) · [`prototype/index.html`](./prototype/index.html) · [`prototype/assets/menu_main.jpg`](./prototype/assets/menu_main.jpg) · [`prototype/assets/VT323-Regular.ttf`](./prototype/assets/VT323-Regular.ttf) |
+| **Related Public Files** | [`README.md`](./README.md) · [`AGENTS.md`](./AGENTS.md) · [`MEMORY.md`](./MEMORY.md) · [`DESIGN.md`](./DESIGN.md) · [`prototype/index.html`](./prototype/index.html) · [`prototype/assets/menu_main.jpg`](./prototype/assets/menu_main.jpg) · [`prototype/assets/VT323-Regular.ttf`](./prototype/assets/VT323-Regular.ttf) |
 
-> **Word Export Notice:** This specification is formatted to Microsoft Word document standards with embedded StarUML color-coded PNG diagrams (`assets/diagrams/en/`) and an exported `.docx` edition in `docs/`.
+> **Diagram Standard:** System architecture and workflow figures are rendered as StarUML-style color-coded PNG diagrams under `assets/diagrams/en/`.
 
 ---
 
@@ -328,3 +328,4 @@ To prevent fabricating domain logic prior to wireframe layout and C# implementat
 | `2026-11-28` | Standardized the English specification as canonical root [`SRS.md`](./SRS.md) and kept the Vietnamese working translation local-only outside public Git tracking. | Header, Section `7`, Section `9` |
 | `2026-11-28` | Replaced all Mermaid code blocks with clean color-coded **StarUML-style PNG diagrams** (`assets/diagrams/en/`), reformatted tables and metadata to Microsoft Word document standard, and exported `docs/JoyChick95_SRS_EN.docx` & `docs/JoyChick95_SRS_VI.docx`. | Document Control, Tables, Sections `5`, `7`, `9` |
 | `2026-11-28` | Standardized all public station, floor, and daily-duty identifiers into English (`GROUND FLOOR`, `UPPER FLOOR`, `RICE/BURGER`, `FRIES`, `PARTY DECOR`) across `SRS.md`, `AGENTS.md`, `MEMORY.md`, `DESIGN.md`, `.agents/`, and StarUML diagrams. | Sections `1`–`9` |
+| `2026-11-28` | Updated [`prototype/index.html`](./prototype/index.html) and `menu-flow.md` with custom pixel-art department icons (`icon_chick`, `icon_counter`, `icon_dining`, `icon_kitchen`, `icon_lock`) and station canvas icons; removed obsolete local export notice from `SRS.md`. | Header, Section `9` |
