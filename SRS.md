@@ -1,266 +1,266 @@
 # Software Requirements Specification (SRS) — JoyChick 95
 
-> **Ngôn ngữ / Language:** **Tiếng Việt** | [English (`SRS.en.md`)](./SRS.en.md)  
-> **Trạng thái tài liệu:** Baseline Tháng 0 (Hoàn thiện Phân tích & Đặc tả trước khi lập trình Unity)  
-> **Cập nhật lần cuối:** 2026-11-28  
-> **Chính sách bảo trì:** Tự động cập nhật đồng bộ cả 2 bản (`SRS.md` & `SRS.en.md`) mỗi ngày sau mỗi task hoàn thành.  
-> **Tác giả / Solo Dev:** `KaitoDeus`  
-> **Kho lưu trữ Git:** `https://github.com/KaitoDeus/JoyChick95`  
-> **Tài nguyên công khai liên quan trong repo:** [`README.md`](./README.md) · [`prototype/index.html`](./prototype/index.html) · [`prototype/assets/menu_main.jpg`](./prototype/assets/menu_main.jpg) · [`prototype/assets/VT323-Regular.ttf`](./prototype/assets/VT323-Regular.ttf)
+> **Language:** **English** *(Canonical Public Specification)*  
+> **Document Status:** Month 0 Baseline (Analysis & Specification complete prior to Unity implementation)  
+> **Last Updated:** 2026-11-28  
+> **Maintenance Policy:** Automatically updated after every completed milestone or project task.  
+> **Author / Solo Dev:** `KaitoDeus`  
+> **Git Repository:** `https://github.com/KaitoDeus/JoyChick95`  
+> **Related Public Repository Assets:** [`README.md`](./README.md) · [`AGENTS.md`](./AGENTS.md) · [`MEMORY.md`](./MEMORY.md) · [`DESIGN.md`](./DESIGN.md) · [`prototype/index.html`](./prototype/index.html) · [`prototype/assets/menu_main.jpg`](./prototype/assets/menu_main.jpg) · [`prototype/assets/VT323-Regular.ttf`](./prototype/assets/VT323-Regular.ttf)
 
 ---
 
-## Mục Lục
+## Table of Contents
 
-1. [Giới Thiệu & Tổng Quan Dự Án](#1-giới-thiệu--tổng-quan-dự-án)
-2. [Mô Tả Tổng Thể Hệ Thống & Ánh Xạ Vị Trí Ca Làm Việc](#2-mô-tả-tổng-thể-hệ-thống--ánh-xạ-vị-trí-ca-làm-việc)
-3. [Yêu Cầu Chức Năng (Functional Requirements)](#3-yêu-cầu-chức-năng-functional-requirements)
-4. [Yêu Cầu Phi Chức Năng (Non-Functional Requirements)](#4-yêu-cầu-phi-chức-năng-non-functional-requirements)
-5. [Hệ Thống Sơ Đồ Phân Tích & Thiết Kế](#5-hệ-thống-sơ-đồ-phân-tích--thiết-kế)
-6. [Ma Trận Phạm Vi: MVP vs Phase 2](#6-ma-trận-phạm-vi-mvp-vs-phase-2)
-7. [Lộ Trình Thực Thi & Kiểm Thử WebGL (7 Tháng)](#7-lộ-trình-thực-thi--kiểm-thử-webgl-7-tháng)
-8. [Danh Mục Câu Hỏi Mở Cần Chốt Trước Khi Code Unity](#8-danh-mục-câu-hỏi-mở-cần-chốt-trước-khi-code-unity)
-9. [Nhật Ký Cập Nhật Tài Liệu](#9-nhật-ký-cập-nhật-tài-liệu)
+1. [Introduction & Project Overview](#1-introduction--project-overview)
+2. [Overall System Description & Shift Station Mapping](#2-overall-system-description--shift-station-mapping)
+3. [Functional Requirements](#3-functional-requirements)
+4. [Non-Functional Requirements](#4-non-functional-requirements)
+5. [Analysis & Design Diagrams](#5-analysis--design-diagrams)
+6. [Scope Matrix: MVP vs Phase 2](#6-scope-matrix-mvp-vs-phase-2)
+7. [Execution Roadmap & WebGL Verification (7 Months)](#7-execution-roadmap--webgl-verification-7-months)
+8. [Open Questions Pending Confirmation Before Unity Coding](#8-open-questions-pending-confirmation-before-unity-coding)
+9. [Document Changelog](#9-document-changelog)
 
 ---
 
-## 1. Giới Thiệu & Tổng Quan Dự Án
+## 1. Introduction & Project Overview
 
-### 1.1. Mục Đích & Quy Trình Phát Triển
-Tài liệu này là đặc tả yêu cầu phần mềm (**SRS**) chuẩn hóa cho tựa game **JoyChick 95** *(tên Việt hóa tham chiếu: Tiệm Gà 95)* — game mô phỏng làm việc và vận hành cửa hàng gà rán phong cách **2D Pixel Art, góc nhìn từ trên xuống (Top-Down)**, thiết kế **nhiều tầng (Multi-floor)**.
+### 1.1. Purpose & Development Workflow
+This document is the standardized Software Requirements Specification (**SRS**) for **JoyChick 95** *(Vietnamese reference title: Tiệm Gà 95)* — a **2D Pixel Art Top-Down**, **multi-floor** fried-chicken store operations and job simulation game.
 
-Dự án được triển khai bài bản bởi **Solo Dev** theo quy trình:
+The project follows a structured **Solo Dev** workflow:
 
-$$\text{Phân tích Nghiệp vụ} \rightarrow \text{Diagram \& SRS} \rightarrow \text{Prototype UI \& Wireframe} \rightarrow \text{Code Unity C\#} \rightarrow \text{Build WebGL Custom Domain}$$
+$$\text{Operations Analysis} \rightarrow \text{Diagrams \& SRS} \rightarrow \text{UI Prototype \& Wireframes} \rightarrow \text{Unity C\# Implementation} \rightarrow \text{WebGL Custom Domain Deployment}$$
 
-### 1.2. Bối Cảnh Không Gian & Cơ Sở Nghiệp Vụ
-* **Bối cảnh cửa hàng:** Mô hình cửa hàng gà rán **nhà phố độc lập nhiều tầng** đặc trưng tại TP. Hồ Chí Minh — gồm **Tầng Trệt (`TRỆT`)** cho quầy nhận đơn, bếp một chiều và sảnh ăn tầng trệt; **Tầng Lầu (`LẦU`)** cho sảnh ăn gia đình và khu vực tiệc; cùng khu điều hành/kho mở rộng ở giai đoạn sau.
-* **Cơ sở vận hành QSR:** Mô phỏng quy trình vận hành thực tế của chuỗi cửa hàng thức ăn nhanh (bếp một chiều, nguyên tắc kho `FIFO`, tẩm bột–nghỉ bột, chiên áp suất, giới hạn giữ nhiệt `Holding Time`, đơn hàng đa kênh và bộ tiêu chuẩn chấm điểm `F-S-C`) kết hợp ánh xạ 1-1 với dữ liệu bảng phân ca cửa hàng.
-* **Nguyên tắc đặc tả:** Không tự suy diễn các mã viết tắt nội bộ chưa có giải nghĩa chi tiết (`GS`, `HDT`) hoặc cơ chế gameplay chưa chốt; các điểm còn mở được ghi nhận minh bạch tại [Mục 8](#8-danh-mục-câu-hỏi-mở-cần-chốt-trước-khi-code-unity).
+### 1.2. Spatial Context & Operational Basis
+* **Store Setting:** A **multi-story independent street-front townhouse** restaurant typical of Ho Chi Minh City — comprising a **Ground Floor (`TRỆT`)** for order counters, one-way kitchen, and ground dining; an **Upper Floor (`LẦU`)** for family dining and party events; and an expandable back-office/storage zone for later phases.
+* **QSR Operational Foundation:** Models real-world Quick-Service Restaurant workflows (one-way kitchen, `FIFO` inventory control, breading & resting, pressure frying, `Holding Time` expiration, multi-channel orders, and `F-S-C` quality scoring) mapped 1-to-1 against actual shift roster data.
+* **Anti-Fabrication Principle:** Internal shorthand codes whose exact definitions or gameplay rules have not yet been confirmed by the developer (`GS`, `HDT`, detailed `CC`/`CP` mechanics) are preserved verbatim and tracked transparently in [Section 8](#8-open-questions-pending-confirmation-before-unity-coding).
 
-### 1.3. Quy Tắc Bản Quyền & Nhận Diện Parody (BẮT BUỘC)
-* **An toàn sở hữu trí tuệ:** Toàn bộ tên game, tên món ăn, logo, linh vật và nhận diện hình ảnh trong game đều là **tài sản hư cấu / parody độc lập**, không sử dụng tên thương hiệu, tên món độc quyền hay logo của bất kỳ chuỗi F&B thực tế nào ngoài đời.
-* **Bộ nhận diện chính thức của `JoyChick 95`:**
-  * **Tên game:** **`JoyChick 95`**
-  * **Logo & Linh vật:** Khung bảng hiệu nâu tối (`#2A1D1B`) viền vàng mật ong (`#F2A93B`), tem biển số nhà `95` đỏ gạch (`#C93B2B`), kết hợp huy hiệu **chú gà con tròn mũm mĩm đội nón đầu bếp trắng** (minh họa chuẩn tại [`prototype/assets/menu_main.jpg`](./prototype/assets/menu_main.jpg)).
-  * **Font UI chính thức:** **`VT323`** ([`prototype/assets/VT323-Regular.ttf`](./prototype/assets/VT323-Regular.ttf), giấy phép mở SIL OFL, hỗ trợ đầy đủ tiếng Việt có dấu).
+### 1.3. Copyright & Parody Brand Rules (MANDATORY)
+* **Intellectual Property Safety:** All game titles, menu item names, logos, mascots, and visual assets are **independent fictional / parody creations**, using no real-world F&B brand names, trademarked dish names, or original logos.
+* **Confirmed Brand Identity of `JoyChick 95`:**
+  * **Game Title:** **`JoyChick 95`**
+  * **Logo & Mascot:** Dark espresso signboard (`#2A1D1B`) with honey-gold border (`#F2A93B`), brick-red street-number badge `95` (`#C93B2B`), paired with a **chubby baby-chick mascot wearing a white chef hat** (reference artwork: [`prototype/assets/menu_main.jpg`](./prototype/assets/menu_main.jpg)).
+  * **Official UI Font:** **`VT323`** ([`prototype/assets/VT323-Regular.ttf`](./prototype/assets/VT323-Regular.ttf), SIL Open Font License, full Vietnamese diacritics support).
 
-### 1.4. Thuật Ngữ & Ký Hiệu Viết Tắt
+### 1.4. Glossary & Abbreviations
 
-| Ký hiệu / Thuật ngữ | Định nghĩa / Vai trò trong tài liệu | Trạng thái |
+| Term / Code | Definition / Role in Specification | Status |
 | :--- | :--- | :--- |
-| **F – S – C** | Bộ 3 chỉ số vận hành sống còn: **F**ood (Chất lượng món), **S**peed & Service (Tốc độ & dịch vụ), **C**leanliness & Condition (Vệ sinh & điều kiện cơ sở vật chất). | Đã chốt |
-| **FIFO** | *First In, First Out* — Nguyên tắc nhập trước – xuất trước trong kho lạnh/kho khô và thứ tự xử lý đơn bếp. | Đã chốt |
-| **Holding Time** | Giới hạn thời gian giữ nóng tối đa của thành phẩm trong tủ giữ nhiệt (quy chuẩn 60 phút thực tế; quá hạn chuyển thành `Waste`). | Đã chốt |
-| **Waste** | Thành phẩm quá hạn giữ nhiệt hoặc cháy hỏng phải hủy bỏ và ghi nhận hao hụt. | Đã chốt |
-| **KDS** | *Kitchen Display System* — Màn hình hiển thị đơn hàng truyền từ quầy thu ngân/Kiosk/App xuống bếp. | Đã chốt |
-| **SOS** | *Speed of Service* — Tốc độ phục vụ từ khi khách gọi món đến khi nhận món. | Đã chốt |
-| **StationCode** | Mã định danh 14 vị trí làm việc cố định hàng ngày theo bảng phân ca. | Đã chốt |
-| **DailyDuty** | 3 nhiệm vụ phát sinh tùy ngày không cố định (`TRANG TRÍ TIỆC`, `2NDTC`, `MASCOT`). | Đã chốt |
-| **URP 2D / PPU** | *Universal Render Pipeline 2D* và *Pixels Per Unit* (`16` hoặc `32 px/unit`) trong Unity. | Đã chốt |
-| **Brotli (`.br`) / WASM** | Chuẩn nén file WebGL của Unity và định dạng WebAssembly chạy trên trình duyệt. | Đã chốt |
-| **`CC`**, **`CP`** | Vị trí cố định tại `COUNTER`; đã có chú thích thao tác lõi trong `prototype/index.html`, cần chốt thêm cơ chế tương tác chi tiết trong Unity. | Đã có chú thích lõi |
-| **`GS`**, **`HDT`** | Hai ký hiệu nghiệp vụ nội bộ ghi nhận trong chú thích trạm ở `prototype/index.html` (`CP`, `CƠM/BURGER`, `PC`, `PANTRY`). | **Chờ xác nhận nghĩa** |
+| **F – S – C** | Core operational scorecard pillars: **F**ood (Quality & safety), **S**peed & Service (SOS & hospitality), **C**leanliness & Condition (Hygiene & equipment). | Confirmed |
+| **FIFO** | *First In, First Out* — Stock rotation in cold/dry storage and chronological kitchen ticket processing. | Confirmed |
+| **Holding Time** | Maximum hot-holding duration in the holding cabinet (real-world standard: 60 minutes for fried chicken; expired batches become `Waste`). | Confirmed |
+| **Waste** | Expired or burnt food batches that must be discarded and logged as shrinkage/loss. | Confirmed |
+| **KDS** | *Kitchen Display System* — Screen showing incoming orders routed from POS / Kiosk / Delivery channels. | Confirmed |
+| **SOS** | *Speed of Service* — Turnaround time from customer order placement to handoff. | Confirmed |
+| **StationCode** | Identifier for the 14 fixed daily workstation assignments from the shift roster. | Confirmed |
+| **DailyDuty** | 3 non-fixed, day-specific duties (`TRANG TRÍ TIỆC`, `2NDTC`, `MASCOT`). | Confirmed |
+| **URP 2D / PPU** | *Universal Render Pipeline 2D* and *Pixels Per Unit* (`16` or `32 px/unit`) in Unity. | Confirmed |
+| **Brotli (`.br`) / WASM** | Unity WebGL compression format and WebAssembly browser runtime target. | Confirmed |
+| **`CC`**, **`CP`** | Fixed `COUNTER` stations with core task notes captured in `prototype/index.html`; detailed Unity interaction rules pending confirmation. | Core note captured |
+| **`GS`**, **`HDT`** | Internal operational abbreviations appearing in `prototype/index.html` station notes (`CP`, `CƠM/BURGER`, `PC`, `PANTRY`). | **Pending definition** |
 
 ---
 
-## 2. Mô Tả Tổng Thể Hệ Thống & Ánh Xạ Vị Trí Ca Làm Việc
+## 2. Overall System Description & Shift Station Mapping
 
-### 2.1. Tầm Nhìn Gameplay & Thiết Kế Đa Tầng
-* **Thể loại:** Time-Management / Job & Store Simulation / Semi-Tycoon (2D Pixel Art Top-Down, góc nhìn 3/4 hơi nghiêng).
-* **Khái niệm "Design theo tầng" gồm 3 lớp:**
-  1. **Không gian nhiều tầng (`Multi-floor`):** Tầng `TRỆT` (Counter, Bếp một chiều, Sảnh trệt) và Tầng `LẦU` (Sảnh ăn gia đình, Khu tiệc), chừa sẵn không gian cho `MANAGER` (văn phòng điều hành / kho tổng) ở Phase 2.
-  2. **Kỹ thuật phân lớp hiển thị (`Tilemap Layering & Y-Sort`):** Nhân vật đi ra sau quầy/bàn bị che một phần thân, đi ra trước thì đè lên vật thể; toàn bộ các tầng chạy mô phỏng song song trong cùng Scene.
-  3. **Tiến trình vai trò (`Tiered Career`):** MVP chơi ở 3 bộ phận **Crew** (`COUNTER`, `DINING`, `KITCHEN`); Phase 2 mở khóa **`MANAGER`** (quản lý ca, xếp lịch, P&L).
+### 2.1. Gameplay Vision & Multi-Floor Design
+* **Genre:** Time-Management / Job & Store Simulation / Semi-Tycoon (2D Pixel Art Top-Down, subtle 3/4 perspective).
+* **Three Layers of "Multi-Floor Design":**
+  1. **Multi-Floor Store Space:** Ground Floor `TRỆT` (Counter, one-way Kitchen, Ground Dining) and Upper Floor `LẦU` (Family Dining, Party Zone), with reserved space for `MANAGER` (office & main storage) in Phase 2.
+  2. **Tilemap Layering & Y-Sort Rendering:** Characters moving behind counters/tables are partially occluded, while characters in front overlap naturally; all floors simulate concurrently in a single Unity Scene.
+  3. **Tiered Career Progression:** MVP focuses on the 3 **Crew** departments (`COUNTER`, `DINING`, `KITCHEN`); Phase 2 unlocks **`MANAGER`** (shift scheduling, daily duty toggling, P&L).
 
-### 2.2. Bảng Phân Loại Bộ Phận & Vị Trí (Ánh Xạ 1-1 Bảng Phân Ca)
+### 2.2. Department & Station Classification (1-to-1 Roster Mapping)
 
-Tham số tham chiếu theo 2 khung ca từ dữ liệu phân ca thực tế:
-* **Khung Ca 1 (Sáng/Trưa):** `7.0–16.0` | Total Hour: `102.0` | Sales ref: `50,000,000` | Dailies: `5.4%`.
-* **Khung Ca 2 (Chiều/Tối):** `15.0–23.0` | Total Hour: `85.0`.
+Reference shift parameters from the store shift roster:
+* **Shift 1 (Morning/Midday):** `7.0–16.0` | Total Hours: `102.0` | Sales Ref: `50,000,000` | Dailies: `5.4%`.
+* **Shift 2 (Afternoon/Night):** `15.0–23.0` | Total Hours: `85.0`.
 
-#### Bảng 2.2A — 14 Vị Trí Cố Định Hàng Ngày (`Fixed Stations`)
+#### Table 2.2A — 14 Fixed Daily Stations (`Fixed Stations`)
 
-| Bộ phận | `StationCode` | Khung ca phân bổ tham chiếu | Chú thích thao tác lõi (`prototype/index.html`) | Vai trò đặc tả trong SRS |
+| Department | `StationCode` | Roster Shift Reference | Core Task Note (`prototype/index.html`) | SRS Functional Role |
 | :--- | :--- | :--- | :--- | :--- |
-| **COUNTER** | `CA 1` | Ca 1 (`10.0–15.0`, 4.0h), Ca 2 (`15.0–23.0`, 7.0h) | *Tươi cười chào khách* | Quầy thu ngân 1: chào khách, nhận đơn ăn tại chỗ/mang về, thanh toán, đẩy `OrderTicket` lên `KDS`. |
-| **COUNTER** | `CA 2` | Ca 1 (`7.0–14.0`, 6.0h), Ca 2 (`17.0–23.0`, 5.0h) | *Tươi cười chào khách* | Quầy thu ngân 2: hoạt động song song `CA 1` chia tải hàng chờ. |
-| **COUNTER** | `TAKE HOME` | Ca 1 (`4` slot), Ca 2 (`2` slot) | *Check lại note / Gạch đơn / Đảm bảo đầy đủ món* | Đóng gói, rà soát ghi chú/gạch đơn đủ món và giao đơn mang đi (và đơn giao hàng ở Phase 2). |
-| **COUNTER** | `SODA` | Ca 1 (`9.0–16.0`, 6.0h), Ca 2 (`16.0–23.0`, 6.0h) | *Chuẩn bị đồ uống tại quầy* | Lấy đá, rót đồ uống đúng loại & số lượng theo `OrderTicket`. |
-| **COUNTER** | `CC` | Ca 1 (`7.0–14.0`, 6.0h), Ca 2 (`CC/ TRANG TRÍ TIỆC 300K`, `15.0–23.0`) | *Check Zalo / Kiểm soát hoàn thành đơn* | Kiểm tra tin nhắn/ghi chú điều phối và kiểm soát hoàn thành đơn tại quầy; kiêm `TRANG TRÍ TIỆC` khi có tiệc. |
-| **COUNTER** | `CP` | Ca 2 (`15.0–23.0`, 7.0h) | *Kiểm tra GS, Số lượng / Note bill* | Vị trí hỗ trợ Counter ca chiều tối: kiểm tra tiêu chuẩn `GS`, số lượng và ghi chú hóa đơn (`Note bill`). |
-| **DINING** | `TRỆT` | Ca 1 (`7.0–14.0`, 6.0h), Ca 2 (`15.0–23.0`, 7.0h) | *Hỗ trợ khách & dọn sảnh Tầng Trệt* | Hỗ trợ khách tại tầng trệt, thu dọn khay bẩn (`Bus-clearing`), lau bàn/sàn, châm vật dụng sảnh. |
-| **DINING** | `LẦU` | Ca 1 (`7.0–14.0`, 6.0h), Ca 2 (`16.0–23.0`, 6.0h) | *Hỗ trợ khách & dọn sảnh Tầng Lầu* | Hỗ trợ khách tại tầng lầu, thu dọn khay bẩn, lau dọn giữ điểm `C`, hỗ trợ khu bàn gia đình/tiệc. |
-| **KITCHEN** | `PANTRY` | Ca 1 (`7.0–15.0`, 7.0h), Ca 2 (`PANTRY/ MASCOT`, `15.0–23.0`, 7.0h) | *Check HDT / Làm sản phẩm đúng tiêu chuẩn* | Kiểm tra `HDT` và chế biến Mì Ý & các món phụ đúng chuẩn. |
-| **KITCHEN** | `FRYMAN` | Ca 1 (`7.0–15.0`, 7.0h), Ca 2 (`16.0–23.0`, 6.0h) | *Nhắc đảo gà* | Tẩm bột – chờ nghỉ – vận hành nồi chiên áp suất (nhắc đảo gà, lọc dầu) – chuyển tủ giữ nhiệt. |
-| **KITCHEN** | `BACK UP` | Ca 1 (`2` slot `9.0–16.0`), Ca 2 (`15.0–23.0`, `17.0–23.0`) | *Chuẩn bị sản phẩm giờ cao điểm* | Tiếp liệu `FIFO` từ kho lạnh/kho khô, chuẩn bị hàng giờ cao điểm, kiểm soát `Holding Time` & hủy `Waste`. |
-| **KITCHEN** | `CƠM/BURGER` | Ca 1 (`8.0–15.0`, 6.0h), Ca 2 (`17.0–23.0`, 5.0h) | *Đảm bảo hoàn thành sản phẩm đạt GS* | Chế biến Cơm và lắp ráp Burger đúng định lượng, đạt chuẩn `GS`. |
-| **KITCHEN** | `KHOAI` | Ca 1 (`7.0–15.0`, 7.0h) | *Chiên & chia phần khoai tây* | Chiên khoai tây, vớt ráo dầu và chia khẩu phần theo đơn. |
-| **KITCHEN** | `PC` | Ca 2 (`15.0–23.0`, 7.0h) | *Check kỹ món / Đạt GS* | Kiểm soát chất lượng món đạt `GS` và điều phối sản lượng bếp trong ca chiều tối. |
+| **COUNTER** | `CA 1` | Shift 1 (`10.0–15.0`, 4.0h), Shift 2 (`15.0–23.0`, 7.0h) | *Greet customers with a smile* | Cashier Register 1: greet guests, take dine-in/take-home orders, process payment, push `OrderTicket` to `KDS`. |
+| **COUNTER** | `CA 2` | Shift 1 (`7.0–14.0`, 6.0h), Shift 2 (`17.0–23.0`, 5.0h) | *Greet customers with a smile* | Cashier Register 2: operates in parallel with `CA 1` to split queue load. |
+| **COUNTER** | `TAKE HOME` | Shift 1 (`4` slots), Shift 2 (`2` slots) | *Check notes / Cross off orders / Ensure all items* | Pack orders, verify order notes/cross-offs for completeness, and hand off take-away orders (plus delivery in Phase 2). |
+| **COUNTER** | `SODA` | Shift 1 (`9.0–16.0`, 6.0h), Shift 2 (`16.0–23.0`, 6.0h) | *Prepare drinks at counter* | Scoop ice and dispense beverages matching `OrderTicket` items & quantities. |
+| **COUNTER** | `CC` | Shift 1 (`7.0–14.0`, 6.0h), Shift 2 (`CC/ TRANG TRÍ TIỆC 300K`, `15.0–23.0`) | *Check Zalo / Monitor order completion* | Monitor coordination notes and track order completion at Counter; can dual-hat `TRANG TRÍ TIỆC` on event days. |
+| **COUNTER** | `CP` | Shift 2 (`15.0–23.0`, 7.0h) | *Check GS, Quantity / Bill notes* | Afternoon/evening Counter support station: verify `GS` standard, item quantities, and bill notes. |
+| **DINING** | `TRỆT` *(Ground Floor)* | Shift 1 (`7.0–14.0`, 6.0h), Shift 2 (`15.0–23.0`, 7.0h) | *Ground floor guest support & clearing* | Assist ground-floor guests, clear dirty trays (`Bus-clearing`), wipe tables/floors, restock condiment station. |
+| **DINING** | `LẦU` *(Upper Floor)* | Shift 1 (`7.0–14.0`, 6.0h), Shift 2 (`16.0–23.0`, 6.0h) | *Upper floor guest support & clearing* | Assist upper-floor guests, clear trays, maintain `C` score, support family/party seating. |
+| **KITCHEN** | `PANTRY` | Shift 1 (`7.0–15.0`, 7.0h), Shift 2 (`PANTRY/ MASCOT`, `15.0–23.0`, 7.0h) | *Check HDT / Prepare items to standard* | Check `HDT` and prepare spaghetti & side dishes to standard. |
+| **KITCHEN** | `FRYMAN` | Shift 1 (`7.0–15.0`, 7.0h), Shift 2 (`16.0–23.0`, 6.0h) | *Remind to toss chicken* | Bread chicken, wait resting timer, operate pressure fryer (toss reminder, periodic oil filtering), transfer to hot-holding cabinet. |
+| **KITCHEN** | `BACK UP` | Shift 1 (`2` slots `9.0–16.0`), Shift 2 (`15.0–23.0`, `17.0–23.0`) | *Prepare products for peak hours* | Replenish kitchen stations via `FIFO` from cold/dry storage, prep peak-hour stock, monitor `Holding Time` & discard `Waste`. |
+| **KITCHEN** | `CƠM/BURGER` *(Rice/Burger)* | Shift 1 (`8.0–15.0`, 6.0h), Shift 2 (`17.0–23.0`, 5.0h) | *Ensure finished items meet GS* | Portion rice meals and assemble burgers to specification and `GS` standard. |
+| **KITCHEN** | `KHOAI` *(Fries)* | Shift 1 (`7.0–15.0`, 7.0h) | *Fry & portion French fries* | Fry batches of fries, drain oil, and portion servings per order. |
+| **KITCHEN** | `PC` | Shift 2 (`15.0–23.0`, 7.0h) | *Check items thoroughly / Meet GS* | Inspect finished dishes for `GS` compliance and pace kitchen output during evening shift. |
 
-#### Bảng 2.2B — 3 Nhiệm Vụ Phát Sinh Tùy Ngày (`Dynamic Duties`) & Vai Trò Mở Rộng
+#### Table 2.2B — 3 Dynamic Daily Duties & Phase 2 Role
 
-| Loại | Tên nhiệm vụ / Vai trò | Bộ phận gắn kèm | Dữ liệu bảng phân ca & nghiệp vụ |
+| Type | Duty / Role Name | Assigned Department | Roster Notes & Gameplay Role |
 | :--- | :--- | :--- | :--- |
-| **Dynamic Duty** | `TRANG TRÍ TIỆC` | `COUNTER` (kiêm cùng `CC`) | Bảng phân ca ghi `CC/ TRANG TRÍ TIỆC 300K`. Chuẩn bị trang trí khu tiệc khi có sự kiện. |
-| **Dynamic Duty** | `2NDTC` | `DINING` | Bảng phân ca ghi `2NDTC 400K` (`8.0–15.0`, 6.0h). Chăm sóc khách tại bàn & bán thêm món phụ/nước. |
-| **Dynamic Duty** | `MASCOT` | `KITCHEN` (kiêm cùng `PANTRY`) | Bảng phân ca ghi `PANTRY/ MASCOT`. Mặc đồ Mascot gà đầu bếp hoạt náo khu vực khách/tiệc. |
-| **Mở rộng Phase 2** | `MANAGER` | Liên bộ phận (`Counter \| Dining \| Kitchen`) | Hiển thị ở trạng thái **KHÓA ("Đang phát triển")** tại màn hình chọn bộ phận trong MVP. |
+| **Dynamic Duty** | `TRANG TRÍ TIỆC` *(Party Decor)* | `COUNTER` (paired with `CC`) | Roster reads `CC/ TRANG TRÍ TIỆC 300K`. Decorate party area on event days. |
+| **Dynamic Duty** | `2NDTC` | `DINING` | Roster reads `2NDTC 400K` (`8.0–15.0`, 6.0h). Table-side guest care & suggestive upselling of sides/drinks. |
+| **Dynamic Duty** | `MASCOT` | `KITCHEN` (paired with `PANTRY`) | Roster reads `PANTRY/ MASCOT`. Wear baby-chick chef Mascot costume to entertain guests/parties. |
+| **Phase 2 Role** | `MANAGER` | Cross-department (`Counter \| Dining \| Kitchen`) | Displayed as **LOCKED ("In Development")** on the MVP department selection screen. |
 
-### 2.3. Ràng Buộc Công Nghệ & Hạ Tầng Đích
-* **Game Engine:** **Unity** (Unity 6 hoặc 2022.3 LTS), template **Universal 2D (URP)**, ngôn ngữ **C#**.
-* **Đích phát hành bắt buộc:** **WebGL** triển khai trên **Tên miền riêng (Custom Domain)** (Cloudflare Pages, Vercel, Netlify, hoặc VPS Nginx/Apache) — không dừng ở itch.io.
-* **Công cụ thiết kế & quản lý mã nguồn:**
-  * Phác thảo luồng đi: **Excalidraw**
-  * Wireframe ô lưới: **LDtk / Tiled / Unity Tilemap**
-  * Vẽ Pixel Art: **Aseprite / LibreSprite**
-  * Quản lý phiên bản: **Git + GitHub Desktop** (`.gitignore` loại trừ `Library/`, `Temp/`, `Build/`, v.v.).
+### 2.3. Technology Stack & Target Environment Constraints
+* **Game Engine:** **Unity** (Unity 6 or 2022.3 LTS), **Universal 2D (URP)** template, **C#**.
+* **Mandatory Target Platform:** **WebGL** deployed to a **Custom Domain** (Cloudflare Pages, Vercel, Netlify, or Nginx/Apache VPS) — not restricted to itch.io.
+* **Supporting Toolchain:**
+  * Flow diagrams: **Excalidraw**
+  * Grid wireframes: **LDtk / Tiled / Unity Tilemap**
+  * Pixel art creation: **Aseprite / LibreSprite**
+  * Version control: **Git + GitHub Desktop** (`.gitignore` excludes `Library/`, `Temp/`, `Build/`, etc.).
 
 ---
 
-## 3. Yêu Cầu Chức Năng (Functional Requirements)
+## 3. Functional Requirements
 
-> **Quy ước trạng thái:**
-> * **`MVP`:** Giai đoạn lõi (Tháng 1–3 code Unity) — chơi trọn vẹn vòng lặp Crew đa tầng.
-> * **`Phase 2`:** Giai đoạn mở rộng (Tháng 4–6) — bổ sung `DynamicDuty`, `MANAGER`, sự kiện TP.HCM, nâng cấp & cân bằng phát hành.
-> * **`Prototype Ready`:** Đã kiểm chứng luồng UI tương tác song ngữ tại [`prototype/index.html`](./prototype/index.html).
+> **Stage Legend:**
+> * **`MVP`:** Core phase (Development Months 1–3) — complete multi-floor Crew gameplay loop.
+> * **`Phase 2`:** Expansion phase (Months 4–6) — `DynamicDuty`, `MANAGER`, HCMC events, upgrades & release polish.
+> * **`Prototype Ready`:** Interactive bilingual UI flow verified in [`prototype/index.html`](./prototype/index.html).
 
-### 3.1. Nhóm Giao Diện Ngoài Ca & Điều Hướng (`FR-UI`)
+### 3.1. Out-of-Shift UI & Navigation (`FR-UI`)
 
-| Mã | Tên yêu cầu | Mô tả chi tiết | Trạng thái / Giai đoạn |
+| ID | Requirement Name | Detailed Specification | Stage / Status |
 | :--- | :--- | :--- | :--- |
-| `FR-UI-01` | Màn hình Menu Chính (`Main Menu`) | Hiển thị nền mặt tiền tòa nhà `JoyChick 95` đa tầng chiều tà (tỷ lệ `16:9`) với 4 nút xếp dọc chính giữa: `PLAY`, `OPTION`, `CREDITS`, `QUIT`. | `MVP` (`Prototype Ready`) |
-| `FR-UI-02` | Luồng `PLAY` 2 Bước (`Chọn Bộ Phận` → `Chọn Vị Trí`) | **Bước 1:** Hiển thị 3 thẻ bộ phận Crew đang mở (`COUNTER`, `DINING`, `KITCHEN`) và thẻ `MANAGER` bị khóa kèm thông báo *"Đang phát triển"* (rung & hiện phụ đề cảnh báo khi nhấn).<br>**Bước 2:** Hiển thị danh sách `StationCode` cố định kèm mô tả thao tác lõi thuộc bộ phận vừa chọn để người chơi chọn vị trí vào ca. | `MVP` (`Prototype Ready`) |
-| `FR-UI-03` | Màn hình `OPTION` (Cài đặt) | Điều chỉnh 3 thanh âm lượng (`Master` mặc định 80%, `BGM` 65%, `SFX` 90%), chuyển ngôn ngữ (`Tiếng Việt` / `English`), bật/tắt `Subtitle`, chọn độ phân giải `16:9` (`1280×720`, `1600×900`, `1920×1080`), chế độ màn hình (`Windowed`, `Borderless`, `Fullscreen`), nút `MẶC ĐỊNH` và `LƯU & QUAY LẠI`. | `MVP` (`Prototype Ready`) |
-| `FR-UI-04` | Màn hình `CREDITS` (Tác giả & Chính sách) | Gồm 2 tab:<br>- **Người phát triển:** Hiển thị tên game (`JoyChick 95`) và tác giả (`KaitoDeus`).<br>- **Chính sách & Bản quyền:** Tuyên bố Parody độc lập, quyền riêng tư lưu cục bộ (`IndexedDB`/`LocalStorage`), điều khoản sử dụng. | `MVP` (`Prototype Ready`) |
-| `FR-UI-05` | Pop-up `QUIT` (Xác nhận Thoát) | Hiển thị hộp thoại *"Bạn có chắc chắn muốn thoát khỏi trò chơi không?"* với 2 nút `KHÔNG` / `CÓ`. Trên WebGL (trình duyệt không cho tự đóng tab), khi chọn `CÓ` chuyển sang trạng thái thoát an toàn và cung cấp nút quay lại Menu chính. | `MVP` (`Prototype Ready`) |
-| `FR-UI-06` | Kích hoạt Âm thanh WebGL (`Audio Gate`) | Nút tương tác đầu tiên / nút `BẮT ĐẦU CA` phải mở khóa `AudioContext` và bắt đầu phát BGM theo đúng quy định Autoplay của trình duyệt. | `MVP` |
+| `FR-UI-01` | Main Menu Screen | Displays the `JoyChick 95` dusk multi-story storefront (`16:9`) with 4 vertically stacked buttons: `PLAY`, `OPTION`, `CREDITS`, `QUIT`. | `MVP` (`Prototype Ready`) |
+| `FR-UI-02` | 2-Step `PLAY` Flow (`Department` → `Station`) | **Step 1:** Choose 1 of 3 unlocked Crew departments (`COUNTER`, `DINING`, `KITCHEN`); `MANAGER` card is shown locked (*"In Development"*) with shake/subtitle feedback on click.<br>**Step 2:** Display fixed `StationCode` cards with core task descriptions for the chosen department before starting the shift. | `MVP` (`Prototype Ready`) |
+| `FR-UI-03` | `OPTION` Screen (Settings) | Adjust 3 volume sliders (`Master` default 80%, `BGM` 65%, `SFX` 90%), toggle language (`Tiếng Việt` / `English`), toggle `Subtitle`, cycle `16:9` resolution (`1280×720`, `1600×900`, `1920×1080`), cycle display mode (`Windowed`, `Borderless`, `Fullscreen`), plus `DEFAULT` reset and `SAVE & BACK`. | `MVP` (`Prototype Ready`) |
+| `FR-UI-04` | `CREDITS` Screen (Developer & Policies) | Two tabs:<br>- **Developer:** Game title (`JoyChick 95`) and author (`KaitoDeus`).<br>- **Policies & Terms:** Independent parody disclaimer, local browser storage privacy (`IndexedDB`/`LocalStorage`), terms of use. | `MVP` (`Prototype Ready`) |
+| `FR-UI-05` | `QUIT` Confirmation Pop-up | Displays confirmation dialog (*"Are you sure you want to quit the game?"*) with `NO` / `YES`. On WebGL (where browsers block self-closing tabs), `YES` transitions to a safe quit state with a `RETURN TO MAIN MENU` button. | `MVP` (`Prototype Ready`) |
+| `FR-UI-06` | WebGL Audio Activation Gate | First user click / `START SHIFT` action must unlock `AudioContext` and trigger BGM playback to comply with browser Autoplay policies. | `MVP` |
 
-### 3.2. Nhóm Hệ Thống Lõi, Đa Tầng & Điều Phối Ca (`FR-SYS`)
+### 3.2. Core Systems, Multi-Floor Simulation & Shift Dispatch (`FR-SYS`)
 
-| Mã | Tên yêu cầu | Mô tả chi tiết | Giai đoạn |
+| ID | Requirement Name | Detailed Specification | Stage |
 | :--- | :--- | :--- | :--- |
-| `FR-SYS-01` | Điều khiển Top-Down & Tương tác Trạm | Người chơi di chuyển 4 hướng (`Rigidbody2D` với `Gravity Scale = 0`) và tương tác với trạm thuộc phân quyền bằng `E` / `Space` thông qua interface `IInteractable`. | `MVP` |
-| `FR-SYS-02` | Mô phỏng Đa Tầng Song Song (`TRỆT` – `LẦU`) | Toàn bộ các tầng (`TRỆT`, `LẦU`, và khu quản lý sau này) nằm trong **cùng 1 Scene** (tách nhau theo khoảng cách tọa độ + `Cinemachine Confiner`) để AI và khách ở mọi tầng chạy ngầm song song, không mất trạng thái và nhẹ bộ nhớ WebGL. | `MVP` |
-| `FR-SYS-03` | Cầu thang & Thang nâng món (`Dumbwaiter`) | Người chơi/AI lên xuống tầng qua **Cầu thang** (dịch chuyển vị trí & camera sang tầng đích); hỗ trợ **Thang nâng thức ăn** chuyển khay giữa `TRỆT` và `LẦU` sau độ trễ ngắn (~2s). | `MVP` |
-| `FR-SYS-04` | Phân Ca & Quyền Theo Bộ Phận | `StaffAgent` lưu `assignedDept` (`Counter`, `Dining`, `Kitchen`, `Management`), `primaryStation` (`StationCode`), `optionalDailyDuty` (`DailyDutyType`) và `allowedDepts`. | `MVP` |
-| `FR-SYS-05` | Điều Phối Crew AI (`TaskQueue` & Pathfinding 2D) | Các vị trí còn lại trong ca do AI đảm nhiệm: di chuyển tránh chướng ngại vật bằng `NavMeshPlus` (hoặc A* 2D) và nhận việc từ `TaskQueueManager` khớp `StationCode`/`Department`, khóa bằng `isClaimed = true` để tránh trùng lặp. | `MVP` |
-| `FR-SYS-06` | Chu Kỳ Một Ca & Cảnh Báo Liên Tầng | Một ca vận hành theo chu trình `Đầu ca → Trong ca → Cuối ca` (tổng kết doanh thu, `Waste`, `F-S-C`). Có icon/tab cảnh báo tầng khác khi tầng không quan sát bị bẩn hoặc khách chờ lâu. | `MVP` |
-| `FR-SYS-07` | Kích Hoạt Nhiệm Vụ Tùy Ngày (`DynamicDuty`) | Đầu ngày chơi, căn cứ sự kiện ngày đó (VD: có đặt tiệc), hệ thống gán thêm `TRANG TRÍ TIỆC`, `2NDTC`, hoặc `MASCOT` vào slot Crew tương ứng. | `Phase 2` |
-| `FR-SYS-08` | Lưu / Tải Dữ liệu Cục bộ (`Save/Load`) | Lưu tiến độ ngày chơi, doanh thu, nâng cấp và cài đặt dạng JSON vào bộ nhớ trình duyệt (`IndexedDB` trên WebGL / `Application.persistentDataPath`), bảo toàn dữ liệu khi F5 trang web. | `MVP` |
+| `FR-SYS-01` | Top-Down Movement & Station Interaction | Player moves in 4 directions (`Rigidbody2D` with `Gravity Scale = 0`) and interacts with authorized stations via `E` / `Space` implementing `IInteractable`. | `MVP` |
+| `FR-SYS-02` | Concurrent Multi-Floor Simulation (`TRỆT` – `LẦU`) | All floors (`TRỆT`, `LẦU`, and future management zone) reside in a **single Unity Scene** (separated by spatial offset + `Cinemachine Confiner`) so customers and AI Crew simulate continuously across all floors without WebGL scene-loading overhead. | `MVP` |
+| `FR-SYS-03` | Stairs & Food Dumbwaiter | Player/AI traverse floors via **Stairs** (repositioning agent & camera to target floor); a **Dumbwaiter** transfers trays from Ground to Upper Floor after a short delay (~2s). | `MVP` |
+| `FR-SYS-04` | Shift Assignment & Department Permissions | `StaffAgent` stores `assignedDept` (`Counter`, `Dining`, `Kitchen`, `Management`), `primaryStation` (`StationCode`), `optionalDailyDuty` (`DailyDutyType`), and `allowedDepts`. | `MVP` |
+| `FR-SYS-05` | Crew AI Dispatch (`TaskQueue` & 2D Pathfinding) | Uncontrolled stations are staffed by AI Crew using 2D pathfinding (`NavMeshPlus` or grid A*) and claiming tasks from `TaskQueueManager` matching `StationCode`/`Department` with `isClaimed = true` locking to prevent collisions. | `MVP` |
+| `FR-SYS-06` | Shift Lifecycle & Cross-Floor Alerts | Shifts progress through `Opening Prep → Active Service → Shift Closing` (revenue, `Waste`, `F-S-C` summary). UI displays off-screen floor alerts (e.g., blinking floor badge when Upper Dining is dirty or guests wait too long). | `MVP` |
+| `FR-SYS-07` | Dynamic Daily Duty Activation | At day start, based on scheduled events (e.g., booked party), the system assigns `TRANG TRÍ TIỆC`, `2NDTC`, or `MASCOT` to eligible Crew slots. | `Phase 2` |
+| `FR-SYS-08` | Local Save / Load Persistence | Persist day progression, cash/revenue, upgrades, and settings as JSON via browser `IndexedDB` (WebGL) / `Application.persistentDataPath`, surviving `F5` page reloads. | `MVP` |
 
-### 3.3. Nhóm Bộ Phận `COUNTER` (`FR-CTR`)
+### 3.3. `COUNTER` Department (`FR-CTR`)
 
-| Mã | Vị trí tương ứng | Tên chức năng | Nghiệp vụ chi tiết trong game | Giai đoạn |
+| ID | Station | Function Name | Detailed In-Game Workflow | Stage |
 | :--- | :--- | :--- | :--- | :--- |
-| `FR-CTR-01` | **`CA 1`**, **`CA 2`** | Chào khách, Nhận đơn & Thanh toán | Thực hiện *"Tươi cười chào khách"*, nhận order từ hàng chờ (ăn tại `TRỆT`/`LẦU` hoặc `TAKE HOME`), thu tiền và phát hành `OrderTicket` lên `KDS`. | `MVP` |
-| `FR-CTR-02` | **`TAKE HOME`** | Kiểm tra note, Đóng gói & Giao mang đi | Tiếp nhận thành phẩm từ bếp/quầy nước; thực hiện *"Check lại note / Gạch đơn / Đảm bảo đầy đủ món"*, đóng gói túi mang đi và giao khách. | `MVP` |
-| `FR-CTR-03` | **`SODA`** | Chuẩn bị đồ uống tại quầy | Lấy đá, rót đồ uống theo đúng loại & số lượng trên `OrderTicket`, chuyển ra bàn giao cho `CA 1`/`CA 2` hoặc `TAKE HOME`. | `MVP` |
-| `FR-CTR-04` | **`CC`** | Điều phối & Kiểm soát hoàn thành đơn | Thực hiện *"Check Zalo / Kiểm soát hoàn thành đơn"* tại quầy; có thể kiêm `TRANG TRÍ TIỆC` vào ngày có sự kiện *(chờ chốt cơ chế tương tác chi tiết trong Unity)*. | `MVP` *(chờ chốt chi tiết)* |
-| `FR-CTR-05` | **`CP`** | Kiểm tra `GS`, Số lượng & Note bill | Thực hiện *"Kiểm tra GS, Số lượng / Note bill"* ở ca chiều tối (`15.0–23.0`) để tránh giao thiếu/nhầm đơn giờ cao điểm *(chờ chốt nghĩa `GS` & cơ chế chi tiết)*. | `MVP` *(chờ chốt chi tiết)* |
-| `FR-CTR-06` | **`TRANG TRÍ TIỆC`** *(Tùy ngày)* | Trang trí & Chuẩn bị khu tiệc | Khi ngày có lịch tiệc, Crew được gán `CC/ TRANG TRÍ TIỆC` chuẩn bị trang trí khu tiệc trước giờ khách đến để mở khóa thưởng tiệc. | `Phase 2` |
-| `FR-CTR-07` | *Mở rộng quầy* | Kiosk Tự Phục Vụ & Kênh Giao Hàng App | Khách tự đặt tại Kiosk (đôi khi kẹt giấy cần nhấn `E` sửa); tiếp nhận đơn từ tablet App giao hàng đối tác trong giờ cao điểm / trời mưa. | `Phase 2` |
+| `FR-CTR-01` | **`CA 1`**, **`CA 2`** | Greet, Order Entry & Payment | Perform *"Greet customers with a smile"*, take dine-in (`TRỆT`/`LẦU`) or `TAKE HOME` orders from queues, collect payment, and emit `OrderTicket` to `KDS`. | `MVP` |
+| `FR-CTR-02` | **`TAKE HOME`** | Note Verification, Packing & Hand-off | Receive cooked food & drinks; perform *"Check notes / Cross off orders / Ensure all items"*, pack take-away bags, and hand off to take-home customers. | `MVP` |
+| `FR-CTR-03` | **`SODA`** | Counter Beverage Prep | Scoop ice and dispense drinks matching `OrderTicket` types/quantities; pass to `CA 1`/`CA 2` or `TAKE HOME`. | `MVP` |
+| `FR-CTR-04` | **`CC`** | Counter Coordination & Completion Control | Perform *"Check Zalo / Monitor order completion"* to track Counter readiness; may dual-hat `TRANG TRÍ TIỆC` on party days *(detailed Unity mini-game/interaction pending confirmation)*. | `MVP` *(details pending)* |
+| `FR-CTR-05` | **`CP`** | `GS`, Quantity & Bill Note Check | Perform *"Check GS, Quantity / Bill notes"* during evening shift (`15.0–23.0`) to prevent order inaccuracies at peak load *(meaning of `GS` & mechanics pending confirmation)*. | `MVP` *(details pending)* |
+| `FR-CTR-06` | **`TRANG TRÍ TIỆC`** *(Dynamic)* | Party Zone Setup & Decor | On scheduled party days, Crew assigned `CC/ TRANG TRÍ TIỆC` decorates the party zone prior to guest arrival to unlock party bonuses. | `Phase 2` |
+| `FR-CTR-07` | *Expansion* | Self-Ordering Kiosk & Delivery Tablets | Guests self-order at Kiosks (requiring `E` paper-jam fixes); 3PL delivery app orders arrive via counter tablet during peak hours or rain events. | `Phase 2` |
 
-### 3.4. Nhóm Bộ Phận `DINING` (`FR-DIN`)
+### 3.4. `DINING` Department (`FR-DIN`)
 
-| Mã | Vị trí tương ứng | Tên chức năng | Nghiệp vụ chi tiết trong game | Giai đoạn |
+| ID | Station | Function Name | Detailed In-Game Workflow | Stage |
 | :--- | :--- | :--- | :--- | :--- |
-| `FR-DIN-01` | **`TRỆT`** | Hỗ trợ khách & Vệ sinh sảnh Tầng Trệt | Hướng dẫn/hỗ trợ khách tầng trệt, thu dọn khay bẩn (`Bus-clearing`) giải phóng bàn ăn, lau bàn/sàn và châm vật dụng trạm gia vị (giấy ăn, tương). | `MVP` |
-| `FR-DIN-02` | **`LẦU`** | Hỗ trợ khách & Vệ sinh sảnh Tầng Lầu | Hỗ trợ khách tầng lầu, thu dọn khay bẩn giải phóng chỗ ngồi, lau dọn giữ điểm `C` và hỗ trợ bàn gia đình/tiệc trên lầu. | `MVP` |
-| `FR-DIN-03` | **`2NDTC`** *(Tùy ngày)* | Chăm sóc & Bán thêm tại bàn | Vào ngày có `2NDTC`, Crew đi tuần quanh sảnh chăm sóc khách đang dùng bữa, nhận yêu cầu gọi thêm món phụ/nước tại bàn để tăng doanh thu. | `Phase 2` |
+| `FR-DIN-01` | **`TRỆT`** *(Ground Floor)* | Ground Floor Support & Clearing | Assist ground-floor guests, clear dirty trays (`Bus-clearing`) to unlock tables, wipe tables/floors, and refill condiment stations. | `MVP` |
+| `FR-DIN-02` | **`LẦU`** *(Upper Floor)* | Upper Floor Support & Clearing | Assist upper-floor guests, clear dirty trays to free seating, maintain `C` cleanliness score, and support family/party tables. | `MVP` |
+| `FR-DIN-03` | **`2NDTC`** *(Dynamic)* | Table-Side Care & Upselling | When `2NDTC` is scheduled, Crew patrols dining tables to assist seated guests and accept add-on side/drink orders for bonus revenue. | `Phase 2` |
 
-### 3.5. Nhóm Bộ Phận `KITCHEN` (`FR-KIT`)
+### 3.5. `KITCHEN` Department (`FR-KIT`)
 
-| Mã | Vị trí tương ứng | Tên chức năng | Nghiệp vụ chi tiết trong game | Giai đoạn |
+| ID | Station | Function Name | Detailed In-Game Workflow | Stage |
 | :--- | :--- | :--- | :--- | :--- |
-| `FR-KIT-01` | **`FRYMAN`** | Tẩm bột, Chiên áp suất & Giữ nhiệt gà | Lấy gà từ kho lạnh → Tẩm bột & chờ thanh nghỉ bột (*Resting*) → Nồi chiên áp suất (đếm ngược quy đổi `9–11s`, thao tác *"Nhắc đảo gà"*, lọc dầu định kỳ; quá giờ thành `Burnt`) → Tủ giữ nhiệt. | `MVP` |
-| `FR-KIT-02` | **`PANTRY`** | Kiểm tra `HDT` & Chế biến Mì Ý / Món phụ | Thực hiện *"Check HDT / Làm sản phẩm đúng tiêu chuẩn"*, lấy nguyên liệu & hoàn thiện các phần ăn thuộc quầy Pantry theo `OrderTicket` *(chờ chốt nghĩa `HDT`)*. | `MVP` *(chờ chốt `HDT`)* |
-| `FR-KIT-03` | **`CƠM/BURGER`** | Chế biến & Ráp Cơm / Burger đạt `GS` | Chuẩn bị phần Cơm và lắp ráp Burger đúng định lượng/thành phần, *"Đảm bảo hoàn thành sản phẩm đạt GS"* theo đơn hàng *(chờ chốt nghĩa `GS`)*. | `MVP` |
-| `FR-KIT-04` | **`KHOAI`** | Chiên & Chia phần Khoai tây | Vận hành mẻ chiên khoai tây, vớt ráo dầu và chia khẩu phần khoai. | `MVP` |
-| `FR-KIT-05` | **`BACK UP`** | Tiếp liệu FIFO, Chuẩn bị cao điểm & Hủy Waste | Cấp nguyên liệu dự phòng (`FIFO`) từ kho lạnh (`< 5°C`)/kho khô cho các trạm bếp; *"Chuẩn bị sản phẩm giờ cao điểm"*; kiểm soát `Holding Time` (`60 phút` quy đổi) ở tủ giữ nhiệt và hủy thành phẩm quá hạn vào thùng `Waste`. | `MVP` |
-| `FR-KIT-06` | **`PC`** | Kiểm tra kỹ món & Sản lượng đạt `GS` | Thực hiện *"Check kỹ món / Đạt GS"*: theo dõi lượng tồn tủ giữ nhiệt, đối chiếu tốc độ đơn hàng và kiểm tra món bếp trước khi ra quầy. | `Phase 2` *(hoặc MVP nếu giữ đủ 14 trạm)* |
-| `FR-KIT-07` | **`MASCOT`** *(Tùy ngày)* | Hoạt náo Mascot | Vào ngày có tiệc/sự kiện, Crew gán `PANTRY/ MASCOT` mặc đồ Mascot gà đầu bếp lên khu vực khách/tiệc thực hiện mini-game tương tác giữ thanh *Joy*. | `Phase 2` |
+| `FR-KIT-01` | **`FRYMAN`** | Breading, Pressure Frying & Holding | Pull cold chicken (`FIFO`) → Breading station & *Resting* timer → Pressure fryer (`9–11s` scaled countdown, *"Remind to toss chicken"*, periodic oil filter; overcooking yields `Burnt`) → Holding cabinet. | `MVP` |
+| `FR-KIT-02` | **`PANTRY`** | `HDT` Check & Pasta / Side Prep | Perform *"Check HDT / Prepare items to standard"*, prep pasta & non-fried side dishes per `OrderTicket` *(meaning of `HDT` pending confirmation)*. | `MVP` *(`HDT` pending)* |
+| `FR-KIT-03` | **`CƠM/BURGER`** *(Rice/Burger)* | Rice & Burger Assembly (`GS`) | Prepare rice portions and assemble burgers accurately, *"Ensure finished items meet GS"* per order *(meaning of `GS` pending confirmation)*. | `MVP` |
+| `FR-KIT-04` | **`KHOAI`** *(Fries)* | Fry & Portion French Fries | Cook fry batches, drain oil, and portion servings per `OrderTicket`. | `MVP` |
+| `FR-KIT-05` | **`BACK UP`** | `FIFO` Replenishment, Peak Prep & `Waste` | Supply cold (`< 5°C`)/dry stock via `FIFO` to kitchen stations; *"Prepare products for peak hours"*; track `Holding Time` (`60m` scaled) and discard expired items to `Waste`. | `MVP` |
+| `FR-KIT-06` | **`PC`** | Quality & Output Control (`GS`) | Perform *"Check items thoroughly / Meet GS"*: monitor holding-cabinet stock versus incoming ticket velocity and verify dish quality before pass-through. | `Phase 2` *(or MVP if all 14 stations kept)* |
+| `FR-KIT-07` | **`MASCOT`** *(Dynamic)* | Mascot Entertainment | On party/event days, Crew assigned `PANTRY/ MASCOT` dons the baby-chick chef Mascot suit to entertain dining/party zones and boost *Joy*. | `Phase 2` |
 
-### 3.6. Nhóm Chỉ Số `F–S–C`, Sự Kiện & Bộ Phận `MANAGER` (`FR-FSC`, `FR-EVT`, `FR-MGR`)
+### 3.6. `F–S–C` Scoring, HCMC Events & `MANAGER` (`FR-FSC`, `FR-EVT`, `FR-MGR`)
 
-| Mã | Nhóm | Tên chức năng | Mô tả nghiệp vụ | Giai đoạn |
+| ID | Group | Function Name | Operational Description | Stage |
 | :--- | :--- | :--- | :--- | :--- |
-| `FR-FSC-01` | Chấm điểm | Hệ thống 3 trụ cột `F – S – C` | Chấm điểm cuối ca/ngày theo 3 thanh:<br>- **F (Food):** Tỷ lệ món đạt chuẩn, không để gà cháy hoặc bán gà quá `Holding Time`.<br>- **S (Speed & Service):** Tốc độ ra món (`SOS`), độ chính xác đơn, chỉ số hài lòng khách.<br>- **C (Cleanliness & Condition):** Vệ sinh sảnh `TRỆT`/`LẦU`, tần suất lọc dầu/vệ sinh bếp & bảo trì thiết bị. | `MVP` |
-| `FR-EVT-01` | Sự kiện | Giờ cao điểm & Mưa Sài Gòn | Giờ cao điểm (`11:30–13:00`, `18:00–20:30`) tăng khách tại quán; **Mưa Sài Gòn** làm khách tại chỗ giảm nhưng đơn giao hàng tăng đột biến. | `Phase 2` |
-| `FR-EVT-02` | Sự kiện | Tiệc Sinh Nhật (*Kids Party*) | Mở sự kiện tiệc ở `LẦU`: kết hợp `TRANG TRÍ TIỆC`, khay tiệc lớn và `MASCOT` hoạt náo giữ thanh *Joy*. | `Phase 2` |
-| `FR-EVT-03` | Sự kiện | Thanh tra `F-S-C` đột xuất | Thanh tra đi kiểm tra từng tầng: tủ hóa chất khóa riêng, tác phong nhân viên, `Holding Time` trong tủ giữ nhiệt và vệ sinh sảnh. | `Phase 2` |
-| `FR-MGR-01` | `MANAGER` | Shift Manager đa quyền & Aura | Mở khóa vai trò `MANAGER` có quyền can thiệp cả `COUNTER \| DINING \| KITCHEN`, vòng *Aura* tăng tốc Crew lân cận và xử lý khách khiếu nại. | `Phase 2` |
-| `FR-MGR-02` | `MANAGER` | Xếp ca, Báo cáo P&L & Nâng cấp | Mở giao diện quản trị để xếp `Total Hour` cho từng vị trí, bật/tắt `DailyDuty`, theo dõi P&L (`Sales`, `Waste`, `Dailies %`), đặt hàng nguyên liệu và mua nâng cấp máy móc. | `Phase 2` |
+| `FR-FSC-01` | Scoring | 3-Pillar `F – S – C` Evaluation | End-of-shift/day evaluation across 3 meters:<br>- **F (Food):** Standard compliance, zero burnt/expired `Holding Time` handoffs.<br>- **S (Speed & Service):** Turnaround time (`SOS`), order accuracy, guest satisfaction.<br>- **C (Cleanliness & Condition):** Dining floor cleanliness (`TRỆT`/`LẦU`), fryer oil filtering & equipment upkeep. | `MVP` |
+| `FR-EVT-01` | Events | Peak Rush & Saigon Rainstorm | Lunch/dinner rushes (`11:30–13:00`, `18:00–20:30`) surge walk-in queues; **Saigon Rainstorm** lowers dine-in traffic while doubling delivery app order notifications. | `Phase 2` |
+| `FR-EVT-02` | Events | Birthday Party (*Kids Party*) | Weekend/event party bookings on `LẦU`: combines `TRANG TRÍ TIỆC`, group meal trays, and `MASCOT` rhythm/interaction mini-game. | `Phase 2` |
+| `FR-EVT-03` | Events | Surprise `F-S-C` Audit | Inspector checks locked chemical storage, Crew dress code, cabinet `Holding Time`, and dining cleanliness across both floors. | `Phase 2` |
+| `FR-MGR-01` | `MANAGER` | Multi-Dept Shift Manager & Aura | Unlocks `MANAGER` with `COUNTER \| DINING \| KITCHEN` permissions, proximity speed-boost *Aura*, and complaint resolution. | `Phase 2` |
+| `FR-MGR-02` | `MANAGER` | Roster Scheduling, P&L & Upgrades | Management UI to allocate shift `Total Hour`, toggle `DailyDuty`, review P&L (`Sales`, `Waste`, `Dailies %`), order central stock, and buy equipment upgrades. | `Phase 2` |
 
 ---
 
-## 4. Yêu Cầu Phi Chức Năng (Non-Functional Requirements)
+## 4. Non-Functional Requirements
 
-| Mã | Nhóm | Yêu cầu cụ thể & Tiêu chí nghiệm thu |
+| ID | Category | Specification & Acceptance Criteria |
 | :--- | :--- | :--- |
-| `NFR-WEB-01` | Build WebGL & Custom Domain | Build Unity **WebGL** dùng nén **Brotli (`.br`)**; cấu hình HTTP Header trên máy chủ (`Content-Encoding: br`, MIME `application/wasm`) hoặc bật *Decompression Fallback* trong Player Settings. |
-| `NFR-WEB-02` | Dung lượng & Âm thanh Web | Tổng dung lượng tải lần đầu **≤ 35–40 MB**; âm thanh BGM dùng `.ogg`/`.mp3` nén tối ưu; tuyệt đối chỉ phát âm thanh sau cú click đầu tiên của người chơi. |
-| `NFR-WEB-03` | Lưu trữ Trình duyệt | Dữ liệu lưu trong `IndexedDB` không bị mất sau khi tải lại trang (`F5`) hoặc mở lại trình duyệt. |
-| `NFR-GFX-01` | Hiển thị Pixel Art Sắc nét | Dùng **URP 2D Pixel Perfect Camera** (`PPU = 16` hoặc `32`, `Reference Resolution` 16:9 như `640×360` / `480×270`), mọi Sprite đặt `Filter Mode = Point (no filter)` và `Compression = None`, CSS web gắn `image-rendering: pixelated; image-rendering: crisp-edges;`. |
-| `NFR-GFX-02` | Xếp lớp Y-Sort & Bảng màu | Cấu hình `Transparency Sort Mode = Custom Axis (0, 1, 0)`; sử dụng bảng màu 16-bit chuẩn (`#2A1D1B`, `#211314`, `#383539`, `#4A4648`, `#7A322B`, `#C93B2B`, `#8E2220`, `#F2A93B`, `#C97B22`, `#FFF6E5`, `#E6D2B5`, `#F5C45E`, `#47A89A`). |
-| `NFR-LOC-01` | Tiếng Việt & Song ngữ | Dùng **TextMeshPro (TMP)** với Font Asset nhúng từ [`prototype/assets/VT323-Regular.ttf`](./prototype/assets/VT323-Regular.ttf) đủ bảng mã tiếng Việt có dấu; hỗ trợ chuyển đổi `Tiếng Việt` / `English`. |
-| `NFR-PERF-01` | Hiệu năng trình duyệt | Đạt tối thiểu **60 FPS** trên trình duyệt desktop tầm trung khi chạy đủ 15–17 Crew và khách hàng hoạt động song song ở cả `TRỆT` và `LẦU`. |
-| `NFR-EXT-01` | Kiến trúc Mở rộng | Tách biệt `StationCode` (cố định) và `DailyDutyType` (tùy ngày); dữ liệu món ăn/thiết bị lưu bằng `ScriptableObject`; thêm `ManagerAgent` ở Phase 2 không phải sửa code xử lý các trạm Crew MVP. |
+| `NFR-WEB-01` | WebGL Build & Custom Domain | Build Unity **WebGL** with **Brotli (`.br`)** compression; configure hosting headers (`Content-Encoding: br`, MIME `application/wasm`) or enable *Decompression Fallback* in Player Settings. |
+| `NFR-WEB-02` | Bundle Size & Web Audio | Initial WebGL download target **≤ 35–40 MB**; compressed `.ogg`/`.mp3` BGM; audio playback strictly gated behind first user click. |
+| `NFR-WEB-03` | Browser Persistence | `IndexedDB` save data must persist across page reloads (`F5`) and browser restarts. |
+| `NFR-GFX-01` | Crisp Pixel Art Rendering | Use **URP 2D Pixel Perfect Camera** (`PPU = 16` or `32`, 16:9 `Reference Resolution` e.g. `640×360` / `480×270`), set all sprites to `Filter Mode = Point (no filter)` and `Compression = None`, and apply CSS `image-rendering: pixelated; image-rendering: crisp-edges;`. |
+| `NFR-GFX-02` | Y-Sort & Color Palette | Configure `Transparency Sort Mode = Custom Axis (0, 1, 0)`; adhere to locked 16-bit palette (`#2A1D1B`, `#211314`, `#383539`, `#4A4648`, `#7A322B`, `#C93B2B`, `#8E2220`, `#F2A93B`, `#C97B22`, `#FFF6E5`, `#E6D2B5`, `#F5C45E`, `#47A89A`). |
+| `NFR-LOC-01` | Vietnamese & Bilingual UI | Use **TextMeshPro (TMP)** Font Asset generated from [`prototype/assets/VT323-Regular.ttf`](./prototype/assets/VT323-Regular.ttf) covering full Vietnamese glyphs; runtime `Tiếng Việt` / `English` switching. |
+| `NFR-PERF-01` | Runtime Performance | Maintain **≥ 60 FPS** on mid-range desktop browsers (Chrome/Edge/Firefox) with 15–17 Crew agents and concurrent customers on both `TRỆT` and `LẦU`. |
+| `NFR-EXT-01` | Extensible Architecture | Decouple `StationCode` (fixed) from `DailyDutyType` (daily); store menu/equipment data in `ScriptableObject` assets; adding `ManagerAgent` in Phase 2 requires zero edits to MVP Crew station scripts. |
 
 ---
 
-## 5. Hệ Thống Sơ Đồ Phân Tích & Thiết Kế
+## 5. Analysis & Design Diagrams
 
-### 5.1. Sơ Đồ Luồng Giao Diện Ngoài Ca (Khớp `prototype/index.html`)
+### 5.1. Out-of-Shift UI Flow (Aligned with `prototype/index.html`)
 
 ```mermaid
 flowchart LR
     Boot["WebGL Click Gate"] --> Menu["Main Menu (PLAY / OPTION / CREDITS / QUIT)"]
-    Menu -->|PLAY| Dept["Chon Bo Phan (COUNTER / DINING / KITCHEN / MANAGER-Locked)"]
-    Dept -->|Chon 1 trong 3 Crew| Station["Chon Vi Tri Dung (StationCode)"]
-    Dept -.->|Bam MANAGER| LockedMsg["Canh bao: Dang phat trien"]
-    Station -->|BAT DAU CA| Shift["Man choi Da tang (TRET - LAU)"]
-    Menu -->|OPTION| Opt["Am thanh / Ngon ngu VT323 / Phu de / Do phan giai / Man hinh"]
-    Opt -->|Luu cuc bo| Menu
-    Menu -->|CREDITS| Cred["Tab Nguoi phat trien & Chinh sach Parody"]
-    Menu -->|QUIT| Quit["Pop-up Xac nhan Thoat (Web Safe)"]
+    Menu -->|PLAY| Dept["Select Department (COUNTER / DINING / KITCHEN / MANAGER-Locked)"]
+    Dept -->|Pick 1 of 3 Crew| Station["Select Station (StationCode)"]
+    Dept -.->|Click MANAGER| LockedMsg["Alert: In Development"]
+    Station -->|START SHIFT| Shift["Multi-Floor Gameplay (TRET - LAU)"]
+    Menu -->|OPTION| Opt["Audio / Language VT323 / Subtitles / Resolution / Display"]
+    Opt -->|Save Locally| Menu
+    Menu -->|CREDITS| Cred["Developer & Parody Policies Tabs"]
+    Menu -->|QUIT| Quit["Web-Safe Quit Confirmation Pop-up"]
 ```
 
-### 5.2. Sơ Đồ Use Case Theo 3 Bộ Phận & Nhiệm Vụ Tùy Ngày
+### 5.2. Use Case Diagram (3 Crew Departments, Daily Duties & Manager)
 
 ```mermaid
 flowchart LR
-    Customer(["Khach hang"])
+    Customer(["Customer"])
     CrewPlayer(["Player / Crew"])
     CrewAI(["AI Crew"])
     Manager(["Phase 2: Manager"])
 
-    subgraph CTR["Bo phan COUNTER"]
-        UC_CA["CA 1 & CA 2: Chao khach, Nhan don, Thu tien"]
-        UC_SODA["SODA: Chuan bi nuoc uong"]
-        UC_TH["TAKE HOME: Check note, Gach don, Dong goi & Giao"]
-        UC_CC_CP["CC & CP: Check Zalo, Kiem tra GS & Note bill"]
-        UC_PARTY["Tuy ngay: TRANG TRI TIEC"]
+    subgraph CTR["COUNTER Department"]
+        UC_CA["CA 1 & CA 2: Greet, Take Orders & Payment"]
+        UC_SODA["SODA: Prepare Drinks"]
+        UC_TH["TAKE HOME: Check Notes, Pack & Hand-off"]
+        UC_CC_CP["CC & CP: Check Zalo, GS & Bill Notes"]
+        UC_PARTY["Dynamic: TRANG TRI TIEC (Party Decor)"]
     end
 
-    subgraph DIN["Bo phan DINING"]
-        UC_TRET["TRET: Ho tro khach & Don tang tret"]
-        UC_LAU["LAU: Ho tro khach & Don tang lau"]
-        UC_2ND["Tuy ngay: 2NDTC cham soc ban them"]
+    subgraph DIN["DINING Department"]
+        UC_TRET["TRET: Ground Floor Support & Clearing"]
+        UC_LAU["LAU: Upper Floor Support & Clearing"]
+        UC_2ND["Dynamic: 2NDTC Table Care & Upsell"]
     end
 
-    subgraph KIT["Bo phan KITCHEN"]
-        UC_FRY["FRYMAN: Tam bot, Chien ap suat & Tu giu nhiet"]
-        UC_PAN["PANTRY: Check HDT, Mi Y & Mon phu"]
-        UC_CB["COM/BURGER: Chuan bi Com & Burger dat GS"]
-        UC_KHOAI["KHOAI: Chien & Chia khoai tay"]
-        UC_BU["BACK UP: Tiep lieu FIFO & Xu ly Waste"]
-        UC_PC["PC: Check ky mon & San luong dat GS"]
-        UC_MAS["Tuy ngay: MASCOT hoat nao"]
+    subgraph KIT["KITCHEN Department"]
+        UC_FRY["FRYMAN: Bread, Pressure Fry & Holding"]
+        UC_PAN["PANTRY: Check HDT, Pasta & Sides"]
+        UC_CB["COM/BURGER: Prep Rice & Burger to GS"]
+        UC_KHOAI["KHOAI: Fry & Portion Fries"]
+        UC_BU["BACK UP: FIFO Stock & Waste Disposal"]
+        UC_PC["PC: Thorough Item & GS Output Check"]
+        UC_MAS["Dynamic: MASCOT Entertainment"]
     end
 
     subgraph MGR["Phase 2: MANAGER"]
-        UC_MGR["Xep ca, Bat nhiem vu ngay & Xem P&L"]
+        UC_MGR["Roster Scheduling, Toggle Duties & P&L"]
     end
 
     Customer --> UC_CA
@@ -280,7 +280,7 @@ flowchart LR
     Manager -.-> UC_PC
 ```
 
-### 5.3. Sơ Đồ Kiến Trúc Lớp C# (`StationCode` + `DailyDuty` + `Manager`)
+### 5.3. C# Class Architecture (`StationCode` + `DailyDuty` + `Manager`)
 
 ```mermaid
 classDiagram
@@ -372,11 +372,11 @@ classDiagram
     StaffAgent --> TaskQueueManager : requests_task
 ```
 
-### 5.4. Sơ Đồ Tuần Tự Luồng Đơn Hàng Chính
+### 5.4. Primary Order Flow Sequence Diagram
 
 ```mermaid
 sequenceDiagram
-    actor KH as Khach hang
+    actor KH as Customer
     participant CA as COUNTER (CA 1 / CA 2)
     participant SODA as COUNTER (SODA)
     participant TH as COUNTER (TAKE HOME)
@@ -384,65 +384,65 @@ sequenceDiagram
     participant BU as KITCHEN (BACK UP / PC)
     participant DIN as DINING (TRET / LAU)
 
-    KH->>CA: Goi mon tai quay (Dine-in hoac Take-home)
-    CA->>KIT: Day don xuong KDS & cac tram Bep
-    CA->>SODA: Yeu cau chuan bi nuoc uong
+    KH->>CA: Place order at register (Dine-in or Take-home)
+    CA->>KIT: Push OrderTicket to KDS & Kitchen stations
+    CA->>SODA: Request beverages
 
-    BU-->>KIT: Tiep lieu nguyen lieu FIFO & kiem soat san luong (PC)
-    KIT-->>CA: Chuyen thanh pham chin len quay
+    BU-->>KIT: Replenish FIFO stock & pace output (PC)
+    KIT-->>CA: Deliver cooked dishes to pass counter
 
-    alt Khach an tai cho (Dine-in)
-        SODA-->>CA: Giao ly nuoc vao khay
-        CA->>KH: Tra khay an tai cho
-        KH->>DIN: Ngoi an tai TRET hoac LAU
-        KH-->>DIN: An xong de lai khay ban
-        DIN->>DIN: Crew TRET/LAU thu don & lau ban
-    else Khach mang ve (Take-home)
-        SODA-->>TH: Chuyen nuoc sang quay Take Home
-        KIT-->>TH: Chuyen mon an sang quay Take Home
-        TH->>KH: Check note, gach don, dong tui & giao khach
+    alt Dine-in
+        SODA-->>CA: Place drinks onto tray
+        CA->>KH: Hand over dine-in tray
+        KH->>DIN: Dine at TRET or LAU tables
+        KH-->>DIN: Leave dirty tray upon departure
+        DIN->>DIN: Crew TRET/LAU clear tray & wipe table
+    else Take-home
+        SODA-->>TH: Route drinks to Take Home
+        KIT-->>TH: Route food items to Take Home
+        TH->>KH: Check notes, cross off items, bag & hand off
     end
 ```
 
-### 5.5. Sơ Đồ Trạng Thái (State Machines)
+### 5.5. State Machines
 
-#### 5.5.1. Trạng Thái Lô Sản Phẩm Bếp (`FRYMAN` & `BACK UP` Kiểm Soát Holding Time)
+#### 5.5.1. Kitchen Batch Lifecycle (`FRYMAN` & `BACK UP` Holding Time Control)
 ```mermaid
 stateDiagram-v2
-    [*] --> ColdStock : BACK_UP cap tu kho lanh (FIFO)
-    ColdStock --> Prepping : FRYMAN tam bot & cho nghi
-    Prepping --> Frying : FRYMAN chien ap suat
-    Frying --> Burnt : Qua gio khong vot
-    Frying --> HotHolding : Dat tu giu nhiet
-    HotHolding --> Delivered : Giao ra CA / TAKE_HOME
-    HotHolding --> Waste : Qua han Holding Time
-    Burnt --> Waste : Loai bo
-    Waste --> [*] : BACK_UP huy & ghi hao hut
+    [*] --> ColdStock : BACK_UP supplies from cold storage (FIFO)
+    ColdStock --> Prepping : FRYMAN breads & rests batch
+    Prepping --> Frying : FRYMAN pressure-fries
+    Frying --> Burnt : Overcooked (missed pull)
+    Frying --> HotHolding : Placed in holding cabinet
+    HotHolding --> Delivered : Served via CA / TAKE_HOME
+    HotHolding --> Waste : Holding Time expired
+    Burnt --> Waste : Discarded
+    Waste --> [*] : BACK_UP logs & disposes Waste
     Delivered --> [*]
 ```
 
-#### 5.5.2. Trạng Thái Bàn Ăn Tại Khu `TRỆT` / `LẦU` (`DINING`)
+#### 5.5.2. Dining Table States (`TRỆT` / `LẦU`)
 ```mermaid
 stateDiagram-v2
-    [*] --> CleanEmpty : San sang don khach
-    CleanEmpty --> Occupied : Khach ngoi dung bua
-    Occupied --> DirtyLocked : Khach roi di de lai khay
-    DirtyLocked --> BeingCleaned : Crew TRET hoac LAU thu don
-    BeingCleaned --> CleanEmpty : Lau sach & mo ban lai
+    [*] --> CleanEmpty : Ready for guests
+    CleanEmpty --> Occupied : Guests seated & dining
+    Occupied --> DirtyLocked : Guests leave dirty tray
+    DirtyLocked --> BeingCleaned : Crew TRET or LAU clearing
+    BeingCleaned --> CleanEmpty : Wiped & reopened
 ```
 
-#### 5.5.3. Chu Kỳ Một Ca Làm Việc (`Shift Lifecycle`)
+#### 5.5.3. Shift Lifecycle
 ```mermaid
 stateDiagram-v2
-    [*] --> ShiftSetup : Chon Bo phan & StationCode
-    ShiftSetup --> OpeningPrep : Dau ca (Briefing, bat may, kiem FIFO)
-    OpeningPrep --> ActiveService : Trong ca (Nhan don, che bien, phuc vu, don ban)
-    ActiveService --> ShiftClosing : Het gio ca (Tong ket doanh thu, Waste, F-S-C)
-    ShiftClosing --> SavedSummary : Luu IndexedDB / JSON
-    SavedSummary --> [*] : Quay lai Menu hoac Sang ngay tiep theo
+    [*] --> ShiftSetup : Select Department & StationCode
+    ShiftSetup --> OpeningPrep : Opening (Briefing, power on, FIFO check)
+    OpeningPrep --> ActiveService : Active Shift (Orders, cooking, clearing)
+    ActiveService --> ShiftClosing : Shift End (Revenue, Waste, F-S-C tally)
+    ShiftClosing --> SavedSummary : Persist to IndexedDB / JSON
+    SavedSummary --> [*] : Return to Menu or Next Day
 ```
 
-### 5.6. Sơ Đồ Mô Hình Dữ Liệu (ERD — Khớp Bảng Phân Ca & Báo Cáo Ngày)
+### 5.6. Entity-Relationship Diagram (ERD)
 
 ```mermaid
 erDiagram
@@ -497,61 +497,64 @@ erDiagram
 
 ---
 
-## 6. Ma Trận Phạm Vi: MVP vs Phase 2
+## 6. Scope Matrix: MVP vs Phase 2
 
-| Hạng mục | MVP (Tháng 1–3) | Phase 2 (Tháng 4–6) | Hiện trạng |
+| Feature / Module | MVP (Months 1–3) | Phase 2 (Months 4–6) | Current Status |
 | :--- | :---: | :---: | :--- |
-| **Menu UI (`PLAY`, `OPTION`, `CREDITS`, `QUIT`)** | ✅ | ➖ | Đã có bản tương tác tại [`prototype/index.html`](./prototype/index.html). |
-| **3 Bộ phận Crew (`COUNTER`, `DINING`, `KITCHEN`)** | ✅ | ➖ | Chạy đủ luồng nhận đơn, bếp, sảnh. |
-| **Bộ phận `MANAGER` & P&L / Xếp ca** | 🔒 *(Khóa)* | ✅ | Đã thiết kế sẵn quyền trong `StaffAgent`/`ManagerAgent`. |
-| **14 `StationCode` cố định** | ✅ *(chờ chốt đủ 14 hay rút gọn)* | ➖ | Cần xác nhận danh sách trạm triển khai trước ở MVP. |
-| **3 `DailyDuty` (`TRANG TRÍ TIỆC`, `2NDTC`, `MASCOT`)** | ❌ | ✅ | Tách riêng `DailyDutyType` để bật theo sự kiện ngày. |
-| **Đa tầng (`TRỆT` – `LẦU` + Cầu thang + Thang nâng)** | ✅ | ✅ *(thêm khu Manager)* | Chạy song song trong cùng 1 Scene. |
-| **Crew AI (`NavMeshPlus` + `TaskQueue`)** | ✅ | ✅ *(thêm Aura Manager)* | Khóa việc bằng `isClaimed = true`. |
-| **Chỉ số `F – S – C` & Tổng kết ca** | ✅ *(cơ bản)* | ✅ *(thêm Thanh tra Audit)* | Cần chốt công thức/trọng số tính điểm F-S-C. |
-| **Sự kiện TP.HCM (Mưa, Shipper, Kids Party, Kiosk)** | ❌ | ✅ | Tập trung triển khai ở Tháng 5. |
-| **Build WebGL Brotli + Deploy Custom Domain** | Kiểm thử mỗi tháng | ✅ *(Tối ưu & phát hành)* | Đảm bảo ≤ 35–40 MB, `IndexedDB`, Audio Gate. |
+| **Menu UI (`PLAY`, `OPTION`, `CREDITS`, `QUIT`)** | ✅ | ➖ | Interactive HTML prototype verified at [`prototype/index.html`](./prototype/index.html). |
+| **3 Crew Departments (`COUNTER`, `DINING`, `KITCHEN`)** | ✅ | ➖ | Full order, kitchen, and dining loop. |
+| **`MANAGER` Department, Roster & P&L** | 🔒 *(Locked UI)* | ✅ | Permission hooks reserved in `StaffAgent`/`ManagerAgent`. |
+| **14 Fixed `StationCode`s** | ✅ *(confirm full 14 vs core subset)* | ➖ | Pending MVP station-subset confirmation. |
+| **3 `DailyDuty`s (`TRANG TRÍ TIỆC`, `2NDTC`, `MASCOT`)** | ❌ | ✅ | Isolated via `DailyDutyType` enum. |
+| **Multi-Floor (`TRỆT` – `LẦU` + Stairs + Dumbwaiter)** | ✅ | ✅ *(adds Manager zone)* | Concurrent simulation in a single Scene. |
+| **Crew AI (`NavMeshPlus` + `TaskQueue`)** | ✅ | ✅ *(adds Manager Aura)* | Prevents duplicate task claims via `isClaimed = true`. |
+| **`F – S – C` Score & Shift Summary** | ✅ *(baseline)* | ✅ *(adds Audit Inspector)* | Pending exact `F-S-C` scoring formula. |
+| **HCMC Events (Rain, Delivery, Kids Party, Kiosk)** | ❌ | ✅ | Scheduled for Month 5. |
+| **WebGL Brotli Build & Custom Domain Deploy** | Monthly smoke builds | ✅ *(Optimize & Launch)* | Targets ≤ 35–40 MB, `IndexedDB`, Audio Gate. |
 
 ---
 
-## 7. Lộ Trình Thực Thi & Kiểm Thử WebGL (7 Tháng)
+## 7. Execution Roadmap & WebGL Verification (7 Months)
 
 ```mermaid
 flowchart LR
-    M0["Thang 0: SRS, Diagrams, Prototype & Wireframe"] --> M1["Thang 1: Unity 2D URP, Git, Font VT323 & IInteractable"]
-    M1 --> M2["Thang 2: Counter + Kitchen (Vertical Slice Tang Tret)"]
-    M2 --> M3["Thang 3: Da tang, Dining, Crew AI & F-S-C (MVP)"]
-    M3 --> M4["Thang 4: Pixel Art (Point/NoComp), Audio & Manager"]
-    M4 --> M5["Thang 5: Shipper, Mua Sai Gon, Kids Party & Audit"]
-    M5 --> M6["Thang 6: Playtest, Brotli WebGL & Custom Domain"]
+    M0["Month 0: SRS, Diagrams, Prototype & Wireframes"] --> M1["Month 1: Unity 2D URP, Git, VT323 TMP & IInteractable"]
+    M1 --> M2["Month 2: Counter + Kitchen (Ground Floor Vertical Slice)"]
+    M2 --> M3["Month 3: Multi-Floor, Dining, Crew AI & F-S-C (MVP)"]
+    M3 --> M4["Month 4: Pixel Art (Point/NoComp), Audio & Manager"]
+    M4 --> M5["Month 5: Delivery, Saigon Rain, Kids Party & Audit"]
+    M5 --> M6["Month 6: Playtest, Brotli WebGL & Custom Domain"]
 ```
 
-* **Cổng chuyển giai đoạn Tháng 0 → Tháng 1:**
-  1. Hoàn tất cả 2 bản đặc tả `SRS.md` & `SRS.en.md` cùng sơ đồ hệ thống này.
-  2. Chốt các điểm mở ở [Mục 8](#8-danh-mục-câu-hỏi-mở-cần-chốt-trước-khi-code-unity).
-  3. Hoàn thành Wireframe ô lưới 2 tầng (`TRỆT` – `LẦU`) trên Excalidraw/LDtk/Tiled/Unity Tilemap khớp các `StationCode`.
-* **Quy tắc kiểm thử WebGL định kỳ:** Từ cuối Tháng 1 trở đi, cuối mỗi tháng phải chạy `Build & Run (WebGL)` để kiểm tra font tiếng Việt `VT323` trên `TMP`, hiệu năng FPS, `IndexedDB` và luật Autoplay Audio.
+* **Month 0 → Month 1 Exit Gate:**
+  1. Finalize [`SRS.md`](./SRS.md) and [`DESIGN.md`](./DESIGN.md).
+  2. Resolve open items in [Section 8](#8-open-questions-pending-confirmation-before-unity-coding).
+  3. Complete 2-floor grid wireframes (`TRỆT` – `LẦU`) in Excalidraw/LDtk/Tiled/Unity Tilemap covering all `StationCode`s.
+* **Monthly WebGL Smoke-Build Rule:** Starting at the end of Month 1, run `Build & Run (WebGL)` every month to verify Vietnamese `VT323` `TMP` rendering, FPS, `IndexedDB` persistence, and browser Autoplay compliance.
 
 ---
 
-## 8. Danh Mục Câu Hỏi Mở Cần Chốt Trước Khi Code Unity
+## 8. Open Questions Pending Confirmation Before Unity Coding
 
-Để đảm bảo không tự suy diễn nghiệp vụ trước khi dựng Wireframe chi tiết và lập trình C#, các điểm sau đang chờ xác nhận:
+To prevent fabricating domain logic prior to wireframe layout and C# implementation, the following items await confirmation:
 
-1. **Nghiệp vụ & cơ chế tương tác chi tiết trong game của `CC`, `CP` và giải nghĩa `GS`, `HDT`:**
-   * Đã có chú thích lõi trong prototype (`CC`: *Check Zalo / Kiểm soát hoàn thành đơn*; `CP`: *Kiểm tra GS, Số lượng / Note bill*; `PANTRY`: *Check HDT...*; `CƠM/BURGER` & `PC`: *đạt GS*).
-   * Cần xác nhận nghĩa đầy đủ của **`GS`** và **`HDT`**, đồng thời chốt thao tác gameplay cụ thể khi người chơi tương tác với trạm `CC` và `CP` trong Unity.
-2. **Chốt phạm vi trạm cho bản MVP (Tháng 1–3):**
-   * Trong 14 `StationCode` cố định, ở MVP sẽ làm **đủ cả 14 trạm** ngay từ đầu hay **rút gọn về nhóm trạm cốt lõi** trước (rồi bổ sung các trạm còn lại ở Phase 2)?
-3. **Layout mặt bằng ô lưới `TRỆT` – `LẦU`:**
-   * Cần bản mô tả hoặc phác thảo vị trí tương đối giữa cửa ra vào, cụm `COUNTER` (`CA 1`, `CA 2`, `TAKE HOME`, `SODA`, `CC`, `CP`), cầu thang/thang nâng, bếp (`FRYMAN`, `PANTRY`, `BACK UP`, `CƠM/BURGER`, `KHOAI`, `PC`) và khu bàn `TRỆT` / `LẦU`.
-4. **Thực đơn tối giản & Công thức chấm điểm `F – S – C`:**
-   * Chốt danh sách 3–4 món ăn cốt lõi cho MVP (đặt tên hư cấu an toàn bản quyền) và quy tắc cộng/trừ điểm cho 3 thanh `F – S – C`.
+1. **Definitions of `GS` & `HDT`, plus detailed Unity mechanics for `CC` and `CP`:**
+   * Core prototype notes exist (`CC`: *Check Zalo / Monitor order completion*; `CP`: *Check GS, Quantity / Bill notes*; `PANTRY`: *Check HDT...*; `CƠM/BURGER` & `PC`: *meet GS*).
+   * Need exact expansions for **`GS`** and **`HDT`**, plus the concrete player interaction rules when operating `CC` and `CP` inside Unity.
+2. **MVP Station Scope Cut (Months 1–3):**
+   * Confirm whether MVP implements **all 14 fixed `StationCode`s** upfront or starts with a **core subset** first.
+3. **Grid Floorplan Layout (`TRỆT` – `LẦU`):**
+   * Provide a rough sketch or spatial description mapping entrance, `COUNTER` stations, stairs/dumbwaiter, `KITCHEN` stations, and `TRỆT`/`LẦU` seating zones.
+4. **Minimal Menu & `F – S – C` Scoring Formula:**
+   * Confirm the 3–4 parody menu items for MVP and the exact point weights/penalties for `F`, `S`, and `C`.
 
 ---
 
-## 9. Nhật Ký Cập Nhật Tài Liệu
+## 9. Document Changelog
 
-| Ngày | Nội dung công việc / Thay đổi đã đồng bộ | Mục bị ảnh hưởng |
+| Date | Task / Change Summary | Affected Sections |
 | :--- | :--- | :--- |
-| `2026-11-28` | Phát hành bộ đặc tả song ngữ đầu tiên (`SRS.md` & `SRS.en.md`) tổng hợp phân tích vận hành, bảng phân ca, luồng UI [`prototype/index.html`](./prototype/index.html), font `VT323`, hệ thống sơ đồ Mermaid, ma trận MVP vs Phase 2 và quy tắc tự động cập nhật tài liệu hàng ngày sau mỗi task. | Toàn bộ mục (`1`–`9`) |
+| `2026-11-28` | Initial consolidated bilingual release (`SRS.md` & `SRS.en.md`) merging project operations specs, shift roster mappings, `prototype/index.html` UI flow, `VT323` font specification, Mermaid diagrams, MVP vs Phase 2 matrix, and daily sync policy. | All sections (`1`–`9`) |
+| `2026-11-28` | Promoted [`DESIGN.md`](./DESIGN.md) to the repository root in English; added workspace rules (`.agents/rules/`) and 4 project skills (`joychick95-srs-sync`, `joychick95-map-pixelart`, `joychick95-unity-architecture`, `joychick95-webgl-deploy`). | Header, Section `9` |
+| `2026-11-28` | Standardized the English specification as canonical root [`SRS.md`](./SRS.md) and kept the Vietnamese working translation local-only outside public Git tracking. | Header, Section `7`, Section `9` |
+| `2026-11-28` | Added repository-root [`AGENTS.md`](./AGENTS.md) and [`MEMORY.md`](./MEMORY.md) for public agent guidance and shared project state tracking. | Header, Section `9` |
