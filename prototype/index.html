@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JoyChick 95 — Interactive Menu Prototype</title>
+  <style>
+    @font-face {
+      font-family: 'VT323';
+      src: url('assets/VT323-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+    }
+    * { box-sizing: border-box; }
+    strong { font-weight: 400; }
+    :root {
+      --espresso: #2A1D1B;
+      --ink: #211314;
+      --red: #C93B2B;
+      --red-dark: #8E2220;
+      --gold: #F2A93B;
+      --gold-dark: #C97B22;
+      --cream: #FFF6E5;
+      --cream-dim: #E6D2B5;
+      --mint: #47A89A;
+      --charcoal: #383539;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #171011;
+      color: var(--cream);
+      font-family: 'VT323', 'Courier New', monospace;
+      font-size: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      gap: 12px;
+    }
+    .px-font {
+      font-family: 'VT323', 'Courier New', monospace;
+      font-weight: 400;
+    }
+    .toolbar {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #231817;
+      border: 2px solid #4A322C;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 18px;
+    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      font-family: 'VT323', 'Courier New', monospace;
+      background: #352421;
+      color: var(--cream);
+      border: 1px solid #5B3C33;
+      padding: 2px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 17px;
+    }
+    .pill.active {
+      background: var(--gold);
+      color: var(--ink);
+      border-color: var(--gold);
+    }
+    .viewport-wrap {
+      width: 100%;
+      max-width: 960px;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      border: 4px solid var(--ink);
+      box-shadow: 0 0 0 2px #5B3C33, 0 18px 40px rgba(0,0,0,0.65);
+      background: var(--espresso);
+      overflow: hidden;
+      user-select: none;
+    }
+    .bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      image-rendering: pixelated;
+      pointer-events: none;
+    }
+    .hidden { display: none !important; }
+
+    /* Main Menu Hotspots aligned to assets/menu_main.jpg */
+    .hotspot {
+      position: absolute;
+      left: 39.2%;
+      width: 21.6%;
+      height: 10.6%;
+      background: transparent;
+      border: 2px solid transparent;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: transform 0.08s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+    .hotspot:hover {
+      border-color: var(--cream);
+      box-shadow: 0 0 14px rgba(242, 169, 59, 0.75);
+      transform: scale(1.025);
+    }
+    .hotspot:active { transform: scale(0.98); }
+    .vi-label {
+      position: absolute;
+      top: 13%;
+      bottom: 19%;
+      left: 6%;
+      right: 6%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'VT323', 'Courier New', monospace;
+      font-size: clamp(20px, 2.8vw, 30px);
+      letter-spacing: 0.08em;
+      color: var(--cream);
+      text-shadow: 2px 2px 0 var(--ink);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+    .vi-label.play { background: #DF9826; }
+    .vi-label.wood { background: #6D422C; }
+    .hotspot-tip {
+      position: absolute;
+      left: 104%;
+      top: 50%;
+      transform: translateY(-50%);
+      white-space: nowrap;
+      background: var(--ink);
+      color: var(--cream);
+      border: 1px solid var(--gold);
+      padding: 2px 10px;
+      font-size: 17px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.12s;
+    }
+    .hotspot:hover .hotspot-tip { opacity: 1; }
+
+    /* Pixel Modal Base */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 12, 13, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .px-panel {
+      background: var(--espresso);
+      border: 4px solid var(--ink);
+      box-shadow: inset 0 0 0 3px var(--gold), 0 10px 0 rgba(18,10,10,0.8);
+      color: var(--cream);
+      width: 100%;
+    }
+    .px-btn {
+      font-family: 'VT323', 'Courier New', monospace;
+      font-weight: 400;
+      border: 3px solid var(--ink);
+      padding: 4px 14px;
+      cursor: pointer;
+      font-size: 20px;
+      line-height: 1.1;
+      letter-spacing: 0.03em;
+      transition: transform 0.06s steps(2);
+    }
+    .px-btn:active { transform: translateY(2px); }
+    .btn-gold { background: var(--gold); color: var(--ink); box-shadow: 0 3px 0 var(--gold-dark); }
+    .btn-gold:hover { background: #FFD166; }
+    .btn-brown { background: #4A322C; color: var(--cream); box-shadow: 0 3px 0 #2D1D1A; }
+    .btn-brown:hover { background: var(--red); }
+    .btn-red { background: var(--red-dark); color: var(--cream); box-shadow: 0 3px 0 #571211; }
+    .btn-red:hover { background: var(--red); }
+    .btn-mint { background: var(--mint); color: var(--ink); box-shadow: 0 3px 0 #2D756B; }
+    .btn-disabled { background: #4A4244; color: #9C9194; cursor: not-allowed; box-shadow: none; }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #5B3C33;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .panel-title { color: var(--gold); font-size: 26px; line-height: 1; margin: 0; letter-spacing: 0.04em; }
+
+    /* PLAY: Department Cards */
+    .dept-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .dept-card {
+      background: #3B2622;
+      border: 3px solid #5B3C33;
+      padding: 10px 12px;
+      text-align: left;
+      color: var(--cream);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      transition: transform 0.08s;
+    }
+    .dept-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .dept-card.selected {
+      background: #4F312A;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+    .badge {
+      font-size: 15px;
+      font-weight: 400;
+      padding: 1px 7px;
+      border-radius: 2px;
+      line-height: 1.1;
+    }
+    .mgr-locked {
+      background: #262123;
+      border: 2px dashed #6A5E60;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0.85;
+      cursor: not-allowed;
+      margin-bottom: 10px;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .shake { animation: shake 0.25s ease; }
+
+    /* OPTION Rows */
+    .opt-group {
+      background: #221615;
+      border: 2px solid #4A322C;
+      padding: 8px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .opt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 19px;
+      line-height: 1.15;
+    }
+    input[type="range"] { flex: 1; accent-color: var(--gold); cursor: pointer; }
+
+    /* Subtitle Preview Bar */
+    .sub-bar {
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      background: rgba(20, 12, 13, 0.88);
+      border: 2px solid var(--gold);
+      color: var(--cream);
+      padding: 3px 14px;
+      font-size: 18px;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    /* Gallery View */
+    .gallery-grid {
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .gallery-card {
+      background: #231817;
+      border: 2px solid #4A322C;
+      padding: 8px;
+      border-radius: 6px;
+    }
+    .gallery-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border: 2px solid var(--ink);
+      display: block;
+    }
+    .gallery-card div { margin-top: 6px; font-size: 17px; color: var(--cream-dim); }
+  </style>
+</head>
+<body>
+  <!-- Top Controls -->
+  <div class="toolbar">
+    <div class="pill-group">
+      <strong class="px-font" style="color:var(--gold)">JoyChick 95 Prototype</strong>
+      <button class="pill active" id="mode-interactive" onclick="setMode('interactive')" data-i18n="modeInter">Chế độ Tương tác</button>
+      <button class="pill" id="mode-gallery" onclick="setMode('gallery')" data-i18n="modeGallery">Xem 5 Ảnh Mockup Gốc</button>
+    </div>
+    <div class="pill-group" id="quick-jumps">
+      <span style="color:var(--cream-dim)" data-i18n="quickJump">Nhảy nhanh:</span>
+      <button class="pill active" data-jump="menu" onclick="go('menu')" data-i18n="navMenu">Menu</button>
+      <button class="pill" data-jump="play" onclick="go('play')" data-i18n="navPlay">Chơi</button>
+      <button class="pill" data-jump="option" onclick="go('option')" data-i18n="navOption">Cài đặt</button>
+      <button class="pill" data-jump="credits" onclick="go('credits')" data-i18n="navCredits">Giới thiệu</button>
+      <button class="pill" data-jump="quit" onclick="go('quit')" data-i18n="navQuit">Thoát</button>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE 16:9 PROTOTYPE -->
+  <div id="interactive-stage" class="viewport-wrap">
+    <img id="bg-image" src="assets/menu_main.jpg" alt="JoyChick 95 Storefront" class="bg-img" />
+
+    <!-- SCREEN 0: MAIN MENU HOTSPOTS OVER REAL ARTWORK -->
+    <div id="scr-menu" style="position:absolute;inset:0;">
+      <button class="hotspot" style="top:45.2%;" onclick="go('play')" aria-label="PLAY">
+        <span class="vi-label play">CHƠI</span>
+        <span class="hotspot-tip" data-i18n="tipPlay">Chọn bộ phận vào ca</span>
+      </button>
+      <button class="hotspot" style="top:58.2%;" onclick="go('option')" aria-label="OPTION">
+        <span class="vi-label wood">CÀI ĐẶT</span>
+        <span class="hotspot-tip" data-i18n="tipOption">Âm thanh, Ngôn ngữ, Màn hình</span>
+      </button>
+      <button class="hotspot" style="top:71.2%;" onclick="go('credits')" aria-label="CREDITS">
+        <span class="vi-label wood">GIỚI THIỆU</span>
+        <span class="hotspot-tip" data-i18n="tipCredits">Tác giả & Chính sách</span>
+      </button>
+      <button class="hotspot" style="top:84.2%;" onclick="go('quit')" aria-label="QUIT">
+        <span class="vi-label wood">THOÁT</span>
+        <span class="hotspot-tip" data-i18n="tipQuit">Thoát trò chơi</span>
+      </button>
+    </div>
+
+    <!-- SCREEN 1: PLAY -> SELECT DEPARTMENT -->
+    <div id="scr-play" class="overlay hidden">
+      <div class="px-panel" style="max-width:780px;padding:16px;">
+        <div class="panel-head">
+          <div>
+            <h2 class="px-font panel-title" data-i18n="playTitle">CHỌN BỘ PHẬN LÀM VIỆC</h2>
+            <div style="font-size:18px;color:var(--cream-dim);margin-top:2px;line-height:1.15;" data-i18n="playSub">Chọn 1 trong 3 bộ phận Crew đang mở để vào ca tại quán 95</div>
+          </div>
+          <button class="px-btn btn-brown" onclick="go('menu')" data-i18n="btnBack">← QUAY LẠI</button>
+        </div>
+
+        <div class="dept-grid">
+          <button class="dept-card" id="card-COUNTER" onclick="selectDept('COUNTER')" style="border-color:var(--red);">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="px-font" style="color:var(--gold);font-size:24px;line-height:1;">COUNTER</span>
+                <span class="badge" style="background:var(--red);color:var(--cream);" data-i18n="tagOpen">MỞ</span>
+              </div>
+              <p style="margin:6px 0 4px;font-size:18px;line-height:1.15;" data-i18n="ctrDesc">Quầy đơn, nước & đóng gói</p>
+              <p style="margin:0;font-size:16px;color:var(--cream-dim);line-height:1.15;">CA 1, CA 2, TAKE HOME, SODA, CC, CP</p>
+            </div>
+          </button>
+
+          <button class="dept-card" id="card-DINING" onclick="selectDept('DINING')" style="border-color:var(--gold);">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="px-font" style="color:var(--gold);font-size:24px;line-height:1;">DINING</span>
+                <span class="badge" style="background:var(--gold);color:var(--ink);" data-i18n="tagOpen">MỞ</span>
+              </div>
+              <p style="margin:6px 0 4px;font-size:18px;line-height:1.15;" data-i18n="dinDesc">Phục vụ & vệ sinh sảnh ăn</p>
+              <p style="margin:0;font-size:16px;color:var(--cream-dim);line-height:1.15;" data-i18n="dinStations">TRỆT, LẦU (dọn khay, bàn ăn)</p>
+            </div>
+          </button>
+
+          <button class="dept-card" id="card-KITCHEN" onclick="selectDept('KITCHEN')" style="border-color:var(--mint);">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="px-font" style="color:var(--mint);font-size:24px;line-height:1;">KITCHEN</span>
+                <span class="badge" style="background:var(--mint);color:var(--ink);" data-i18n="tagOpen">MỞ</span>
+              </div>
+              <p style="margin:6px 0 4px;font-size:18px;line-height:1.15;" data-i18n="kitDesc">Bếp chiên & chế biến món</p>
+              <p style="margin:0;font-size:16px;color:var(--cream-dim);line-height:1.15;" data-i18n="kitStations">FRYMAN, PANTRY, BACK UP, CƠM/BURGER, KHOAI, PC</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Locked MANAGER Slot -->
+        <div id="mgr-box" class="mgr-locked" onclick="hitLocked()">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:36px;height:36px;background:var(--charcoal);border:2px solid #6A5E60;display:flex;align-items:center;justify-content:center;font-size:18px;">🔒</div>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="px-font" style="color:#C7BFC1;font-size:21px;line-height:1;">MANAGER</span>
+                <span class="badge" style="background:#4A4244;color:#E0D6D8;" data-i18n="tagLocked">ĐÃ KHÓA</span>
+              </div>
+              <div id="mgr-msg" style="font-size:17px;color:#B8AEB0;margin-top:2px;line-height:1.1;" data-i18n="mgrNotice">Đang phát triển</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span id="dept-status" style="font-size:19px;color:var(--cream-dim);" data-i18n="deptNone">Chưa chọn bộ phận nào</span>
+          <button id="btn-start" class="px-btn btn-disabled" disabled onclick="openStationStep()" data-i18n="btnNext">TIẾP TỤC →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 1B: PLAY -> SELECT STATION -->
+    <div id="scr-station" class="overlay hidden">
+      <div class="px-panel" style="max-width:780px;padding:16px;">
+        <div class="panel-head">
+          <div>
+            <h2 class="px-font panel-title" id="station-title">CHỌN VỊ TRÍ ĐỨNG</h2>
+            <div style="font-size:18px;color:var(--cream-dim);margin-top:2px;line-height:1.15;" id="station-sub">Chọn vị trí làm việc cố định trong ca</div>
+          </div>
+          <button class="px-btn btn-brown" onclick="go('play')" data-i18n="btnChangeDept">← ĐỔI BỘ PHẬN</button>
+        </div>
+
+        <div id="station-grid" class="dept-grid" style="margin-bottom:12px;"></div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span id="station-status" style="font-size:19px;color:var(--cream-dim);" data-i18n="stationNone">Chưa chọn vị trí nào</span>
+          <button id="btn-enter-shift" class="px-btn btn-disabled" disabled onclick="startShift()" data-i18n="btnStart">BẮT ĐẦU CA →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 1C: SHIFT PREVIEW STUB (AFTER CLICKING START SHIFT) -->
+    <div id="scr-shift" class="overlay hidden">
+      <div class="px-panel" style="max-width:620px;padding:16px;">
+        <div class="panel-head">
+          <h2 class="px-font panel-title" id="shift-title">BẢN XEM TRƯỚC CA LÀM VIỆC</h2>
+          <button class="px-btn btn-brown" onclick="go('station')" data-i18n="btnChangeStation">← ĐỔI VỊ TRÍ</button>
+        </div>
+        <div style="background:#221615;border:2px solid #4A322C;padding:14px;font-size:18px;line-height:1.3;">
+          <p style="margin:0 0 8px;" id="shift-desc"></p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
+            <div style="background:#2F201E;border:2px solid var(--red);padding:10px;">
+              <strong class="px-font" style="color:var(--gold);font-size:20px;" data-i18n="shiftF1Title">TẦNG TRỆT</strong>
+              <div style="font-size:17px;color:var(--cream-dim);margin-top:4px;line-height:1.2;" data-i18n="shiftF1Desc">COUNTER • Sảnh trệt • Bếp 1 chiều • Cầu thang</div>
+            </div>
+            <div style="background:#2F201E;border:2px solid var(--gold);padding:10px;">
+              <strong class="px-font" style="color:var(--gold);font-size:20px;" data-i18n="shiftF2Title">TẦNG LẦU</strong>
+              <div style="font-size:17px;color:var(--cream-dim);margin-top:4px;line-height:1.2;" data-i18n="shiftF2Desc">DINING Lầu • Khu gia đình/tiệc • Khu MANAGER (đã khóa)</div>
+            </div>
+          </div>
+          <p style="margin:10px 0 0;font-size:17px;color:var(--mint);line-height:1.2;" data-i18n="shiftHint">* Bước tiếp theo: dựng Wireframe ô lưới chi tiết TRỆT – LẦU trong Excalidraw/LDtk/Unity Tilemap.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: OPTION -->
+    <div id="scr-option" class="overlay hidden">
+      <div class="px-panel" style="max-width:580px;padding:14px 16px;">
+        <div class="panel-head">
+          <h2 class="px-font panel-title" data-i18n="optTitle">CÀI ĐẶT</h2>
+          <button class="px-btn btn-brown" onclick="go('menu')">✕</button>
+        </div>
+
+        <div class="opt-group">
+          <div class="px-font" style="color:var(--gold);font-size:18px;" data-i18n="audioTitle">ÂM THANH</div>
+          <div class="opt-row">
+            <span style="width:165px;" data-i18n="lblMaster">Âm lượng tổng</span>
+            <input id="sl-master" type="range" min="0" max="100" value="80" oninput="onSlider()" />
+            <span id="val-master" class="px-font" style="width:48px;text-align:right;font-size:19px;">80%</span>
+          </div>
+          <div class="opt-row">
+            <span style="width:165px;" data-i18n="lblBgm">Nhạc nền</span>
+            <input id="sl-bgm" type="range" min="0" max="100" value="65" oninput="onSlider()" />
+            <span id="val-bgm" class="px-font" style="width:48px;text-align:right;font-size:19px;">65%</span>
+          </div>
+          <div class="opt-row">
+            <span style="width:165px;" data-i18n="lblSfx">Hiệu ứng âm thanh</span>
+            <input id="sl-sfx" type="range" min="0" max="100" value="90" oninput="onSlider()" />
+            <span id="val-sfx" class="px-font" style="width:48px;text-align:right;font-size:19px;">90%</span>
+          </div>
+        </div>
+
+        <div class="opt-group">
+          <div class="opt-row">
+            <span data-i18n="lblLang">Ngôn ngữ</span>
+            <button id="btn-lang" class="px-btn btn-mint" onclick="cycleLang()">◀ Tiếng Việt ▶</button>
+          </div>
+          <div class="opt-row">
+            <span data-i18n="lblSub">Phụ đề</span>
+            <button id="btn-sub" class="px-btn btn-mint" onclick="toggleSub()">BẬT</button>
+          </div>
+          <div class="opt-row">
+            <span data-i18n="lblRes">Độ phân giải (16:9)</span>
+            <button id="btn-res" class="px-btn btn-brown" onclick="cycleRes()">◀ 1920 × 1080 ▶</button>
+          </div>
+          <div class="opt-row">
+            <span data-i18n="lblWin">Chế độ màn hình</span>
+            <button id="btn-win" class="px-btn btn-brown" onclick="cycleWin()">◀ Không viền ▶</button>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span id="opt-msg" style="font-size:18px;color:var(--mint);"></span>
+          <div style="display:flex;gap:8px;">
+            <button class="px-btn btn-brown" onclick="resetOpt()" data-i18n="btnDefault">MẶC ĐỊNH</button>
+            <button class="px-btn btn-gold" onclick="saveOpt()" data-i18n="btnSave">LƯU & QUAY LẠI</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: CREDITS -->
+    <div id="scr-credits" class="overlay hidden">
+      <div class="px-panel" style="max-width:620px;padding:16px;">
+        <div class="panel-head">
+          <h2 class="px-font panel-title" data-i18n="credTitle">TÁC GIẢ & CHÍNH SÁCH</h2>
+          <button class="px-btn btn-brown" onclick="go('menu')">✕</button>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-bottom:10px;">
+          <button id="tab-dev" class="px-btn btn-gold" onclick="setCredTab('dev')" data-i18n="tabDev">NGƯỜI PHÁT TRIỂN</button>
+          <button id="tab-pol" class="px-btn btn-brown" onclick="setCredTab('pol')" data-i18n="tabPol">CHÍNH SÁCH & BẢN QUYỀN</button>
+        </div>
+
+        <div id="cred-dev" class="opt-group" style="font-size:20px;line-height:1.3;">
+          <div><strong style="color:var(--gold);" data-i18n="cGameLbl">Tên game:</strong> JoyChick 95</div>
+          <div><strong style="color:var(--gold);" data-i18n="cDevLbl">Tác giả:</strong> KaitoDeus</div>
+        </div>
+
+        <div id="cred-pol" class="opt-group hidden" style="font-size:18px;line-height:1.25;">
+          <div><strong style="color:var(--mint);" data-i18n="p1Title">1. Bản quyền & Parody:</strong> <span data-i18n="p1Body">Trò chơi hư cấu độc lập. Toàn bộ tên gọi, logo, linh vật gà đầu bếp và đồ họa được thiết kế mới, không đại diện hay liên kết với thương hiệu F&B thực tế nào.</span></div>
+          <div><strong style="color:var(--mint);" data-i18n="p2Title">2. Quyền riêng tư & Dữ liệu:</strong> <span data-i18n="p2Body">Tiến độ chơi và cài đặt chỉ lưu cục bộ trên trình duyệt người chơi (IndexedDB / LocalStorage), không thu thập dữ liệu cá nhân.</span></div>
+          <div><strong style="color:var(--mint);" data-i18n="p3Title">3. Điều khoản sử dụng:</strong> <span data-i18n="p3Body">Phiên bản trải nghiệm; không sao chép tài nguyên đồ họa/âm thanh khi chưa được phép.</span></div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;">
+          <button class="px-btn btn-gold" onclick="go('menu')" data-i18n="btnClose">ĐÓNG</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 4: QUIT POPUP -->
+    <div id="scr-quit" class="overlay hidden">
+      <div class="px-panel" style="max-width:420px;padding:3px;overflow:hidden;">
+        <div style="background:var(--red);padding:8px 14px;border-bottom:3px solid var(--ink);">
+          <span class="px-font" style="font-size:22px;" data-i18n="quitTitle">XÁC NHẬN THOÁT TRÒ CHƠI</span>
+        </div>
+        <div style="padding:18px;text-align:center;">
+          <p id="quit-body" style="margin:0 0 16px;font-size:21px;line-height:1.25;" data-i18n="quitBody">Bạn có chắc chắn muốn thoát khỏi trò chơi không?</p>
+          <div id="quit-btns" style="display:flex;justify-content:center;gap:12px;">
+            <button class="px-btn btn-gold" onclick="go('menu')" data-i18n="btnNo">KHÔNG</button>
+            <button class="px-btn btn-red" onclick="confirmQuit()" data-i18n="btnYes">CÓ</button>
+          </div>
+          <button id="btn-restart" class="px-btn btn-mint hidden" onclick="go('menu')" data-i18n="btnRestart">QUAY LẠI MENU CHÍNH</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE SUBTITLE BAR -->
+    <div id="sub-bar" class="sub-bar hidden"></div>
+  </div>
+
+  <!-- GALLERY OF 5 GENERATED CONCEPT MOCKUPS -->
+  <div id="gallery-stage" class="gallery-grid hidden">
+    <div class="gallery-card"><img src="assets/menu_main.jpg" alt="Main Menu" /><div><strong>1. Main Menu</strong> (assets/menu_main.jpg)</div></div>
+    <div class="gallery-card"><img src="assets/menu_play.jpg" alt="Play Select Dept" /><div><strong>2. Play → Chọn Bộ Phận</strong> (assets/menu_play.jpg)</div></div>
+    <div class="gallery-card"><img src="assets/menu_option.jpg" alt="Option" /><div><strong>3. Option</strong> (assets/menu_option.jpg)</div></div>
+    <div class="gallery-card"><img src="assets/menu_credits.jpg" alt="Credits" /><div><strong>4. Credits</strong> (assets/menu_credits.jpg)</div></div>
+    <div class="gallery-card"><img src="assets/menu_quit.jpg" alt="Quit Popup" /><div><strong>5. Quit Confirmation</strong> (assets/menu_quit.jpg)</div></div>
+  </div>
+
+  <script>
+    const I18N = {
+      vi: {
+        modeInter: 'Chế độ Tương tác',
+        modeGallery: 'Xem 5 Ảnh Mockup Gốc',
+        quickJump: 'Nhảy nhanh:',
+        navMenu: 'Menu',
+        navPlay: 'Chơi',
+        navOption: 'Cài đặt',
+        navCredits: 'Giới thiệu',
+        navQuit: 'Thoát',
+        tipPlay: 'Chọn bộ phận vào ca',
+        tipOption: 'Âm thanh, Ngôn ngữ, Màn hình',
+        tipCredits: 'Tác giả & Chính sách',
+        tipQuit: 'Thoát trò chơi',
+        playTitle: 'CHỌN BỘ PHẬN LÀM VIỆC',
+        playSub: 'Chọn 1 trong 3 bộ phận Crew đang mở để vào ca tại quán 95',
+        btnBack: '← QUAY LẠI',
+        tagOpen: 'MỞ',
+        tagLocked: 'ĐÃ KHÓA',
+        ctrDesc: 'Quầy đơn, nước & đóng gói',
+        dinDesc: 'Phục vụ & vệ sinh sảnh ăn',
+        dinStations: 'TRỆT, LẦU (dọn khay, bàn ăn)',
+        kitDesc: 'Bếp chiên & chế biến món',
+        kitStations: 'FRYMAN, PANTRY, BACK UP, CƠM/BURGER, KHOAI, PC',
+        mgrNotice: 'Đang phát triển',
+        deptNone: 'Chưa chọn bộ phận nào',
+        stationNone: 'Chưa chọn vị trí nào',
+        btnNext: 'TIẾP TỤC →',
+        btnStart: 'BẮT ĐẦU CA →',
+        btnChangeDept: '← ĐỔI BỘ PHẬN',
+        btnChangeStation: '← ĐỔI VỊ TRÍ',
+        shiftF1Title: 'TẦNG TRỆT',
+        shiftF1Desc: 'COUNTER • Sảnh trệt • Bếp 1 chiều • Cầu thang',
+        shiftF2Title: 'TẦNG LẦU',
+        shiftF2Desc: 'DINING Lầu • Khu gia đình/tiệc • Khu MANAGER (đã khóa)',
+        shiftHint: '* Bước tiếp theo: dựng Wireframe ô lưới chi tiết TRỆT – LẦU trong Excalidraw/LDtk/Unity Tilemap.',
+        optTitle: 'CÀI ĐẶT',
+        audioTitle: 'ÂM THANH',
+        lblMaster: 'Âm lượng tổng',
+        lblBgm: 'Nhạc nền',
+        lblSfx: 'Hiệu ứng âm thanh',
+        lblLang: 'Ngôn ngữ',
+        lblSub: 'Phụ đề',
+        lblRes: 'Độ phân giải (16:9)',
+        lblWin: 'Chế độ màn hình',
+        btnDefault: 'MẶC ĐỊNH',
+        btnSave: 'LƯU & QUAY LẠI',
+        credTitle: 'TÁC GIẢ & CHÍNH SÁCH',
+        tabDev: 'NGƯỜI PHÁT TRIỂN',
+        tabPol: 'CHÍNH SÁCH & BẢN QUYỀN',
+        cGameLbl: 'Tên game:',
+        cDevLbl: 'Tác giả:',
+        p1Title: '1. Bản quyền & Parody:',
+        p1Body: 'Trò chơi hư cấu độc lập. Toàn bộ tên gọi, logo, linh vật gà đầu bếp và đồ họa được thiết kế mới, không đại diện hay liên kết với thương hiệu F&B thực tế nào.',
+        p2Title: '2. Quyền riêng tư & Dữ liệu:',
+        p2Body: 'Tiến độ chơi và cài đặt chỉ lưu cục bộ trên trình duyệt người chơi (IndexedDB / LocalStorage), không thu thập dữ liệu cá nhân.',
+        p3Title: '3. Điều khoản sử dụng:',
+        p3Body: 'Phiên bản trải nghiệm; không sao chép tài nguyên đồ họa/âm thanh khi chưa được phép.',
+        btnClose: 'ĐÓNG',
+        quitTitle: 'XÁC NHẬN THOÁT TRÒ CHƠI',
+        quitBody: 'Bạn có chắc chắn muốn thoát khỏi trò chơi không?',
+        btnNo: 'KHÔNG',
+        btnYes: 'CÓ',
+        btnRestart: 'QUAY LẠI MENU CHÍNH',
+        subOn: 'BẬT',
+        subOff: 'TẮT',
+        langLabel: '◀ Tiếng Việt ▶',
+        savedMsg: '✓ Đã lưu cài đặt!',
+        resetMsg: 'Đã khôi phục mặc định',
+        quitDone: 'Đã gửi lệnh thoát trò chơi!'
+      },
+      en: {
+        modeInter: 'Interactive Mode',
+        modeGallery: 'View 5 Concept Mockups',
+        quickJump: 'Quick jump:',
+        navMenu: 'Menu',
+        navPlay: 'Play',
+        navOption: 'Option',
+        navCredits: 'Credits',
+        navQuit: 'Quit',
+        tipPlay: 'Select department & start shift',
+        tipOption: 'Audio, Language, Display',
+        tipCredits: 'Developer & Policies',
+        tipQuit: 'Exit game',
+        playTitle: 'SELECT DEPARTMENT',
+        playSub: 'Choose 1 of the 3 unlocked Crew departments to start your shift',
+        btnBack: '← BACK',
+        tagOpen: 'OPEN',
+        tagLocked: 'LOCKED',
+        ctrDesc: 'Orders, drinks & take-home',
+        dinDesc: 'Table service & hall cleaning',
+        dinStations: 'GROUND FLOOR, UPPER FLOOR',
+        kitDesc: 'Pressure frying & meal prep',
+        kitStations: 'FRYMAN, PANTRY, BACK UP, RICE/BURGER, FRIES, PC',
+        mgrNotice: 'In Development',
+        deptNone: 'No department selected yet',
+        stationNone: 'No station selected yet',
+        btnNext: 'NEXT →',
+        btnStart: 'START SHIFT →',
+        btnChangeDept: '← CHANGE DEPT',
+        btnChangeStation: '← CHANGE STATION',
+        shiftF1Title: 'GROUND FLOOR',
+        shiftF1Desc: 'COUNTER • Ground Dining • One-way Kitchen • Stairs',
+        shiftF2Title: 'UPPER FLOOR',
+        shiftF2Desc: 'Upper Dining • Family/Party Zone • MANAGER Slot (Locked)',
+        shiftHint: '* Next step: Build the detailed 2-floor grid wireframe in Excalidraw/LDtk/Unity Tilemap.',
+        optTitle: 'OPTIONS',
+        audioTitle: 'AUDIO',
+        lblMaster: 'Master Volume',
+        lblBgm: 'Music (BGM)',
+        lblSfx: 'Sound Effects (SFX)',
+        lblLang: 'Language',
+        lblSub: 'Subtitles',
+        lblRes: 'Resolution (16:9)',
+        lblWin: 'Display Mode',
+        btnDefault: 'DEFAULT',
+        btnSave: 'SAVE & BACK',
+        credTitle: 'CREDITS & POLICIES',
+        tabDev: 'DEVELOPER',
+        tabPol: 'POLICIES & TERMS',
+        cGameLbl: 'Game Title:',
+        cDevLbl: 'Author:',
+        p1Title: '1. Copyright & Parody:',
+        p1Body: 'Independent fictional simulation. All names, logos, baby-chick chef mascot, and art are newly designed and unaffiliated with any real-world F&B brand.',
+        p2Title: '2. Privacy & Data:',
+        p2Body: 'Progress and settings are stored locally in your browser (IndexedDB / LocalStorage); no personal data is collected.',
+        p3Title: '3. Terms of Use:',
+        p3Body: 'Prototype build for preview; do not redistribute art or audio assets without permission.',
+        btnClose: 'CLOSE',
+        quitTitle: 'QUIT GAME?',
+        quitBody: 'Are you sure you want to quit the game?',
+        btnNo: 'NO',
+        btnYes: 'YES',
+        btnRestart: 'RETURN TO MAIN MENU',
+        subOn: 'ON',
+        subOff: 'OFF',
+        langLabel: '◀ English ▶',
+        savedMsg: '✓ Settings saved!',
+        resetMsg: 'Defaults restored',
+        quitDone: 'Quit command sent!'
+      }
+    };
+
+    const STATIONS = {
+      COUNTER: {
+        color: 'var(--red)',
+        cols: 'repeat(3, 1fr)',
+        items: [
+          { code: 'CA 1', vi: 'Tươi cười chào khách', en: 'Greet customers with a smile' },
+          { code: 'CA 2', vi: 'Tươi cười chào khách', en: 'Greet customers with a smile' },
+          { code: 'TAKE HOME', vi: 'Check lại note / Gạch đơn / Đảm bảo đầy đủ món', en: 'Check notes / Cross off orders / Ensure all items' },
+          { code: 'SODA', vi: 'Chuẩn bị đồ uống tại quầy', en: 'Prepare drinks at counter' },
+          { code: 'CC', vi: 'Check Zalo / Kiểm soát hoàn thành đơn', en: 'Check Zalo / Monitor order completion' },
+          { code: 'CP', vi: 'Kiểm tra GS, Số lượng / Note bill', en: 'Check GS, Quantity / Bill notes' }
+        ]
+      },
+      KITCHEN: {
+        color: 'var(--mint)',
+        cols: 'repeat(3, 1fr)',
+        items: [
+          { code: 'PANTRY', vi: 'Check HDT / Làm sản phẩm đúng tiêu chuẩn', en: 'Check HDT / Prepare items to standard' },
+          { code: 'FRYMAN', vi: 'Nhắc đảo gà', en: 'Remind to toss chicken' },
+          { code: 'BACK UP', vi: 'Chuẩn bị sản phẩm giờ cao điểm', en: 'Prepare products for peak hours' },
+          { code: 'CƠM/BURGER', labelEn: 'RICE/BURGER', vi: 'Đảm bảo hoàn thành sản phẩm đạt GS', en: 'Ensure finished items meet GS' },
+          { code: 'KHOAI', labelEn: 'FRIES', vi: 'Chiên & chia phần khoai tây', en: 'Fry & portion French fries' },
+          { code: 'PC', vi: 'Check kỹ món / Đạt GS', en: 'Check items thoroughly / Meet GS' }
+        ]
+      },
+      DINING: {
+        color: 'var(--gold)',
+        cols: 'repeat(2, 1fr)',
+        items: [
+          { code: 'TRỆT', labelEn: 'GROUND FLOOR', vi: 'Hỗ trợ khách & dọn sảnh Tầng Trệt', en: 'Ground floor guest support & clearing' },
+          { code: 'LẦU', labelEn: 'UPPER FLOOR', vi: 'Hỗ trợ khách & dọn sảnh Tầng Lầu', en: 'Upper floor guest support & clearing' }
+        ]
+      }
+    };
+
+    const RES_LIST = ['1280 × 720', '1600 × 900', '1920 × 1080'];
+    const WIN_LABELS = {
+      vi: ['Cửa sổ', 'Không viền', 'Toàn màn hình'],
+      en: ['Windowed', 'Borderless', 'Fullscreen']
+    };
+    const WIN_LIST = ['Windowed', 'Borderless', 'Fullscreen'];
+    const state = {
+      lang: 'vi',
+      sub: true,
+      resIdx: 2,
+      winIdx: 1,
+      master: 80,
+      bgm: 65,
+      sfx: 90,
+      dept: null,
+      station: null
+    };
+
+    // Tiny WebAudio 8-bit click SFX (respects browser Autoplay rule & Option sliders)
+    let audioCtx = null;
+    function playBlip(freq = 520, dur = 0.05) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const vol = (state.master / 100) * (state.sfx / 100) * 0.14;
+        if (vol <= 0.001) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'square';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function showSub(text) {
+      const bar = document.getElementById('sub-bar');
+      if (!state.sub || !text) { bar.classList.add('hidden'); return; }
+      bar.textContent = text;
+      bar.classList.remove('hidden');
+      clearTimeout(showSub._t);
+      showSub._t = setTimeout(() => bar.classList.add('hidden'), 2200);
+    }
+
+    function applyLang() {
+      const t = I18N[state.lang];
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (t[key] !== undefined) el.textContent = t[key];
+      });
+      document.getElementById('btn-lang').textContent = t.langLabel;
+      const subBtn = document.getElementById('btn-sub');
+      subBtn.textContent = state.sub ? t.subOn : t.subOff;
+      subBtn.className = `px-btn ${state.sub ? 'btn-mint' : 'btn-brown'}`;
+      document.getElementById('btn-res').textContent = `◀ ${RES_LIST[state.resIdx]} ▶`;
+      document.getElementById('btn-win').textContent = `◀ ${WIN_LABELS[state.lang][state.winIdx]} ▶`;
+      document.querySelectorAll('.vi-label').forEach(el => {
+        el.style.display = state.lang === 'vi' ? 'flex' : 'none';
+      });
+      if (state.dept) {
+        updateDeptStatus();
+        renderStations();
+      }
+    }
+
+    function setMode(m) {
+      playBlip(640, 0.04);
+      const isInter = m === 'interactive';
+      document.getElementById('interactive-stage').classList.toggle('hidden', !isInter);
+      document.getElementById('quick-jumps').classList.toggle('hidden', !isInter);
+      document.getElementById('gallery-stage').classList.toggle('hidden', isInter);
+      document.getElementById('mode-interactive').classList.toggle('active', isInter);
+      document.getElementById('mode-gallery').classList.toggle('active', !isInter);
+    }
+
+    function go(scr) {
+      playBlip(scr === 'quit' ? 320 : 580, 0.05);
+      ['menu', 'play', 'station', 'shift', 'option', 'credits', 'quit'].forEach(id => {
+        document.getElementById('scr-' + id).classList.toggle('hidden', id !== scr);
+      });
+      document.querySelectorAll('[data-jump]').forEach(b => {
+        const active = b.dataset.jump === scr || (b.dataset.jump === 'play' && (scr === 'station' || scr === 'shift'));
+        b.classList.toggle('active', active);
+      });
+      if (scr === 'quit') {
+        document.getElementById('quit-body').textContent = I18N[state.lang].quitBody;
+        document.getElementById('quit-btns').classList.remove('hidden');
+        document.getElementById('btn-restart').classList.add('hidden');
+      }
+      if (scr === 'play') showSub(state.lang === 'vi' ? '[Phụ đề] Hãy chọn bộ phận làm việc của bạn!' : '[Subtitle] Choose your department to start!');
+      if (scr === 'station') showSub(state.lang === 'vi' ? `[Phụ đề] Chọn vị trí đứng trong bộ phận ${state.dept}` : `[Subtitle] Pick your station in ${state.dept}`);
+      if (scr === 'option') showSub(state.lang === 'vi' ? '[Phụ đề] Điều chỉnh âm thanh, ngôn ngữ & hiển thị' : '[Subtitle] Adjust audio, language & display');
+    }
+
+    function updateDeptStatus() {
+      const msg = state.lang === 'vi'
+        ? `Đã chọn bộ phận: ${state.dept}`
+        : `Selected department: ${state.dept}`;
+      document.getElementById('dept-status').innerHTML = `<strong style="color:var(--gold)">${msg}</strong>`;
+    }
+
+    function selectDept(d) {
+      playBlip(720, 0.05);
+      state.dept = d;
+      state.station = null;
+      ['COUNTER', 'DINING', 'KITCHEN'].forEach(k => {
+        document.getElementById('card-' + k).classList.toggle('selected', k === d);
+      });
+      updateDeptStatus();
+      const btn = document.getElementById('btn-start');
+      btn.disabled = false;
+      btn.className = 'px-btn btn-gold';
+    }
+
+    function renderStations() {
+      const cfg = STATIONS[state.dept];
+      if (!cfg) return;
+      const vi = state.lang === 'vi';
+      document.getElementById('station-title').textContent = vi
+        ? `CHỌN VỊ TRÍ ĐỨNG — ${state.dept}`
+        : `SELECT STATION — ${state.dept}`;
+      document.getElementById('station-sub').textContent = state.dept === 'DINING'
+        ? (vi ? 'Chọn khu vực sảnh bạn sẽ phụ trách hỗ trợ khách' : 'Choose the dining floor you will support')
+        : (vi ? `Chọn 1 vị trí đứng cố định trong bộ phận ${state.dept}` : `Choose 1 station in ${state.dept}`);
+
+      const grid = document.getElementById('station-grid');
+      grid.style.gridTemplateColumns = cfg.cols;
+      grid.innerHTML = cfg.items.map(item => {
+        const isSel = state.station === item.code;
+        const displayCode = (!vi && item.labelEn) ? item.labelEn : item.code;
+        const label = state.dept === 'DINING'
+          ? (vi ? `HỖ TRỢ KHÁCH ${item.code}` : `SUPPORT ${displayCode}`)
+          : displayCode;
+        return `<button class="dept-card ${isSel ? 'selected' : ''}" style="border-color:${cfg.color};min-height:80px;" onclick="selectStation('${item.code}')">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="px-font" style="color:var(--gold);font-size:21px;line-height:1;">${label}</span>
+          </div>
+          <p style="margin:4px 0 0;font-size:17px;color:var(--cream-dim);line-height:1.15;">${vi ? item.vi : item.en}</p>
+        </button>`;
+      }).join('');
+
+      const enterBtn = document.getElementById('btn-enter-shift');
+      if (state.station) {
+        const selItem = cfg.items.find(i => i.code === state.station);
+        const stDisplay = (!vi && selItem && selItem.labelEn) ? selItem.labelEn : state.station;
+        const stMsg = vi ? `Đã chọn vị trí: ${stDisplay}` : `Selected station: ${stDisplay}`;
+        document.getElementById('station-status').innerHTML = `<strong style="color:var(--gold)">${stMsg}</strong>`;
+        enterBtn.disabled = false;
+        enterBtn.className = 'px-btn btn-gold';
+      } else {
+        document.getElementById('station-status').textContent = I18N[state.lang].stationNone;
+        enterBtn.disabled = true;
+        enterBtn.className = 'px-btn btn-disabled';
+      }
+    }
+
+    function openStationStep() {
+      if (!state.dept) return;
+      renderStations();
+      go('station');
+    }
+
+    function selectStation(code) {
+      playBlip(760, 0.05);
+      state.station = code;
+      renderStations();
+    }
+
+    function hitLocked() {
+      playBlip(190, 0.09);
+      const box = document.getElementById('mgr-box');
+      box.classList.remove('shake');
+      void box.offsetWidth;
+      box.classList.add('shake');
+      showSub(state.lang === 'vi'
+        ? '🔒 Bộ phận MANAGER đang phát triển'
+        : '🔒 MANAGER is in development');
+    }
+
+    function startShift() {
+      if (!state.dept || !state.station) return;
+      playBlip(880, 0.07);
+      const t = state.lang === 'vi';
+      const stItem = STATIONS[state.dept].items.find(i => i.code === state.station);
+      const stDisplay = (!t && stItem && stItem.labelEn) ? stItem.labelEn : state.station;
+      const stLabel = state.dept === 'DINING'
+        ? (t ? `Hỗ trợ khách ${state.station}` : `Support ${stDisplay}`)
+        : stDisplay;
+      document.getElementById('shift-title').textContent = t
+        ? `VÀO CA: ${state.dept} • ${stLabel}`
+        : `SHIFT PREVIEW: ${state.dept} • ${stLabel}`;
+      document.getElementById('shift-desc').innerHTML = t
+        ? `Bạn đã nhận ca tại bộ phận <strong style="color:var(--gold)">${state.dept}</strong> — vị trí đứng <strong style="color:var(--mint)">${stLabel}</strong>. Trong bản Unity đầy đủ, màn chơi sẽ mở bản đồ Top-Down 2 tầng (<code>TRỆT</code> – <code>LẦU</code>) với trạm làm việc này.`
+        : `You started a shift in <strong style="color:var(--gold)">${state.dept}</strong> at station <strong style="color:var(--mint)">${stLabel}</strong>. In the full Unity build, this opens the 2-floor Top-Down store map with this station.`;
+      go('shift');
+    }
+
+    function onSlider() {
+      state.master = +document.getElementById('sl-master').value;
+      state.bgm = +document.getElementById('sl-bgm').value;
+      state.sfx = +document.getElementById('sl-sfx').value;
+      document.getElementById('val-master').textContent = state.master + '%';
+      document.getElementById('val-bgm').textContent = state.bgm + '%';
+      document.getElementById('val-sfx').textContent = state.sfx + '%';
+    }
+
+    function cycleLang() {
+      playBlip(620, 0.04);
+      state.lang = state.lang === 'vi' ? 'en' : 'vi';
+      applyLang();
+    }
+    function toggleSub() {
+      playBlip(620, 0.04);
+      state.sub = !state.sub;
+      applyLang();
+      if (state.sub) showSub(state.lang === 'vi' ? '[Phụ đề] Đã bật phụ đề!' : '[Subtitle] Subtitles enabled!');
+    }
+    function cycleRes() {
+      playBlip(540, 0.04);
+      state.resIdx = (state.resIdx + 1) % RES_LIST.length;
+      applyLang();
+    }
+    function cycleWin() {
+      playBlip(540, 0.04);
+      state.winIdx = (state.winIdx + 1) % WIN_LIST.length;
+      applyLang();
+    }
+    function resetOpt() {
+      playBlip(420, 0.05);
+      Object.assign(state, { lang: 'vi', sub: true, resIdx: 2, winIdx: 1, master: 80, bgm: 65, sfx: 90 });
+      document.getElementById('sl-master').value = 80;
+      document.getElementById('sl-bgm').value = 65;
+      document.getElementById('sl-sfx').value = 90;
+      onSlider();
+      applyLang();
+      document.getElementById('opt-msg').textContent = I18N[state.lang].resetMsg;
+    }
+    function saveOpt() {
+      playBlip(780, 0.06);
+      try { localStorage.setItem('joychick95_options', JSON.stringify(state)); } catch (e) {}
+      if (WIN_LIST[state.winIdx] === 'Fullscreen' && document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        document.getElementById('interactive-stage').requestFullscreen().catch(() => {});
+      } else if (WIN_LIST[state.winIdx] !== 'Fullscreen' && document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+      document.getElementById('opt-msg').textContent = I18N[state.lang].savedMsg;
+      setTimeout(() => { document.getElementById('opt-msg').textContent = ''; go('menu'); }, 550);
+    }
+
+    function setCredTab(tab) {
+      playBlip(580, 0.04);
+      const isDev = tab === 'dev';
+      document.getElementById('cred-dev').classList.toggle('hidden', !isDev);
+      document.getElementById('cred-pol').classList.toggle('hidden', isDev);
+      document.getElementById('tab-dev').className = `px-btn ${isDev ? 'btn-gold' : 'btn-brown'}`;
+      document.getElementById('tab-pol').className = `px-btn ${!isDev ? 'btn-gold' : 'btn-brown'}`;
+    }
+
+    function confirmQuit() {
+      playBlip(220, 0.1);
+      document.getElementById('quit-body').textContent = I18N[state.lang].quitDone;
+      document.getElementById('quit-btns').classList.add('hidden');
+      document.getElementById('btn-restart').classList.remove('hidden');
+    }
+
+    // Load saved options if any
+    try {
+      const saved = JSON.parse(localStorage.getItem('joychick95_options') || 'null');
+      if (saved) {
+        Object.assign(state, saved, { dept: null, station: null });
+        document.getElementById('sl-master').value = state.master;
+        document.getElementById('sl-bgm').value = state.bgm;
+        document.getElementById('sl-sfx').value = state.sfx;
+      }
+    } catch (e) {}
+    onSlider();
+    applyLang();
+  </script>
+</body>
+</html>
