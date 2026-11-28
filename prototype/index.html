@@ -197,24 +197,71 @@
     }
     .panel-title { color: var(--gold); font-size: 26px; line-height: 1; margin: 0; letter-spacing: 0.04em; }
 
-    /* PLAY: Department Cards */
+    /* PLAY: Department Visual Cards (matching menu_play.jpg) */
     .dept-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .dept-visual {
+      border: 3px solid var(--ink);
+      border-radius: 6px;
+      padding: 12px 10px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 174px;
+      color: var(--cream);
+      transition: transform 0.08s ease, box-shadow 0.12s ease;
+    }
+    .dept-visual:hover { transform: translateY(-3px); }
+    .dept-counter {
+      background: #BA3A2E;
+      box-shadow: inset 0 4px 0 #DC5C4F, inset 0 -5px 0 #8A241C, 0 4px 0 var(--ink);
+    }
+    .dept-dining {
+      background: #DF9828;
+      box-shadow: inset 0 4px 0 #F9C358, inset 0 -5px 0 #B17216, 0 4px 0 var(--ink);
+    }
+    .dept-kitchen {
+      background: #53B29E;
+      box-shadow: inset 0 4px 0 #7ED9C6, inset 0 -5px 0 #378776, 0 4px 0 var(--ink);
+    }
+    .dept-visual.selected {
+      transform: translateY(-4px);
+      outline: 3px solid var(--cream);
+      box-shadow: 0 0 18px rgba(242, 169, 59, 0.85), 0 6px 0 var(--ink);
+    }
+    .dept-icon {
+      height: 108px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      image-rendering: pixelated;
+      pointer-events: none;
+    }
+    .dept-label {
+      font-family: 'VT323', 'Courier New', monospace;
+      font-size: 30px;
+      line-height: 0.9;
+      letter-spacing: 0.06em;
+      color: var(--cream);
+      text-shadow: 2px 2px 0 var(--ink);
     }
     .dept-card {
       background: #3B2622;
       border: 3px solid #5B3C33;
-      padding: 10px 12px;
+      padding: 8px 10px;
       text-align: left;
       color: var(--cream);
       cursor: pointer;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 6px;
+      align-items: center;
+      gap: 10px;
       transition: transform 0.08s;
     }
     .dept-card:hover { transform: translateY(-2px); border-color: var(--gold); }
@@ -222,6 +269,24 @@
       background: #4F312A;
       border-color: var(--gold);
       box-shadow: 0 0 0 2px var(--gold);
+    }
+    .st-icon-box {
+      width: 48px;
+      height: 48px;
+      shrink: 0;
+      flex-shrink: 0;
+      background: #2A1D1B;
+      border: 2px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+    .st-canvas {
+      width: 38px;
+      height: 38px;
+      image-rendering: pixelated;
+      display: block;
     }
     .badge {
       font-size: 15px;
@@ -231,15 +296,16 @@
       line-height: 1.1;
     }
     .mgr-locked {
-      background: #262123;
-      border: 2px dashed #6A5E60;
-      padding: 8px 14px;
+      background: #3A383C;
+      border: 2px dashed #6E686C;
+      border-radius: 6px;
+      padding: 10px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      opacity: 0.85;
+      opacity: 0.9;
       cursor: not-allowed;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
@@ -349,64 +415,38 @@
       </button>
     </div>
 
-    <!-- SCREEN 1: PLAY -> SELECT DEPARTMENT -->
+    <!-- SCREEN 1: PLAY -> SELECT DEPARTMENT (Visual parity with menu_play.jpg) -->
     <div id="scr-play" class="overlay hidden">
-      <div class="px-panel" style="max-width:780px;padding:16px;">
+      <div class="px-panel" style="max-width:740px;padding:16px 18px;">
         <div class="panel-head">
-          <div>
-            <h2 class="px-font panel-title" data-i18n="playTitle">CHỌN BỘ PHẬN LÀM VIỆC</h2>
-            <div style="font-size:18px;color:var(--cream-dim);margin-top:2px;line-height:1.15;" data-i18n="playSub">Chọn 1 trong 3 bộ phận Crew đang mở để vào ca tại quán 95</div>
-          </div>
+          <h2 class="px-font panel-title" data-i18n="playTitle">CHỌN BỘ PHẬN</h2>
           <button class="px-btn btn-brown" onclick="go('menu')" data-i18n="btnBack">← QUAY LẠI</button>
         </div>
 
         <div class="dept-grid">
-          <button class="dept-card" id="card-COUNTER" onclick="selectDept('COUNTER')" style="border-color:var(--red);">
-            <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span class="px-font" style="color:var(--gold);font-size:24px;line-height:1;">COUNTER</span>
-                <span class="badge" style="background:var(--red);color:var(--cream);" data-i18n="tagOpen">MỞ</span>
-              </div>
-              <p style="margin:6px 0 4px;font-size:18px;line-height:1.15;" data-i18n="ctrDesc">Quầy đơn, nước & đóng gói</p>
-              <p style="margin:0;font-size:16px;color:var(--cream-dim);line-height:1.15;">CA 1, CA 2, TAKE HOME, SODA, CC, CP</p>
-            </div>
+          <button class="dept-visual dept-counter" id="card-COUNTER" onclick="selectDept('COUNTER')">
+            <img src="assets/icon_counter.png" alt="COUNTER" class="dept-icon" />
+            <span class="dept-label">COUNTER</span>
           </button>
 
-          <button class="dept-card" id="card-DINING" onclick="selectDept('DINING')" style="border-color:var(--gold);">
-            <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span class="px-font" style="color:var(--gold);font-size:24px;line-height:1;">DINING</span>
-                <span class="badge" style="background:var(--gold);color:var(--ink);" data-i18n="tagOpen">MỞ</span>
-              </div>
-              <p style="margin:6px 0 4px;font-size:18px;line-height:1.15;" data-i18n="dinDesc">Phục vụ & vệ sinh sảnh ăn</p>
-              <p style="margin:0;font-size:16px;color:var(--cream-dim);line-height:1.15;" data-i18n="dinStations">TRỆT, LẦU (dọn khay, bàn ăn)</p>
-            </div>
+          <button class="dept-visual dept-dining" id="card-DINING" onclick="selectDept('DINING')">
+            <img src="assets/icon_dining.png" alt="DINING" class="dept-icon" />
+            <span class="dept-label">DINING</span>
           </button>
 
-          <button class="dept-card" id="card-KITCHEN" onclick="selectDept('KITCHEN')" style="border-color:var(--mint);">
-            <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span class="px-font" style="color:var(--mint);font-size:24px;line-height:1;">KITCHEN</span>
-                <span class="badge" style="background:var(--mint);color:var(--ink);" data-i18n="tagOpen">MỞ</span>
-              </div>
-              <p style="margin:6px 0 4px;font-size:18px;line-height:1.15;" data-i18n="kitDesc">Bếp chiên & chế biến món</p>
-              <p style="margin:0;font-size:16px;color:var(--cream-dim);line-height:1.15;" data-i18n="kitStations">FRYMAN, PANTRY, BACK UP, CƠM/BURGER, KHOAI, PC</p>
-            </div>
+          <button class="dept-visual dept-kitchen" id="card-KITCHEN" onclick="selectDept('KITCHEN')">
+            <img src="assets/icon_kitchen.png" alt="KITCHEN" class="dept-icon" />
+            <span class="dept-label">KITCHEN</span>
           </button>
         </div>
 
         <!-- Locked MANAGER Slot -->
         <div id="mgr-box" class="mgr-locked" onclick="hitLocked()">
-          <div style="display:flex;align-items:center;gap:12px;">
-            <div style="width:36px;height:36px;background:var(--charcoal);border:2px solid #6A5E60;display:flex;align-items:center;justify-content:center;font-size:18px;">🔒</div>
-            <div>
-              <div style="display:flex;align-items:center;gap:8px;">
-                <span class="px-font" style="color:#C7BFC1;font-size:21px;line-height:1;">MANAGER</span>
-                <span class="badge" style="background:#4A4244;color:#E0D6D8;" data-i18n="tagLocked">ĐÃ KHÓA</span>
-              </div>
-              <div id="mgr-msg" style="font-size:17px;color:#B8AEB0;margin-top:2px;line-height:1.1;" data-i18n="mgrNotice">Đang phát triển</div>
-            </div>
+          <div style="display:flex;align-items:center;gap:14px;">
+            <img src="assets/icon_lock.png" alt="Locked" style="height:38px;width:auto;image-rendering:pixelated;" />
+            <span class="px-font" style="color:#C7BFC1;font-size:26px;line-height:1;">MANAGER</span>
           </div>
+          <span id="mgr-msg" class="px-font" style="background:#262326;border:2px solid #555054;padding:3px 12px;color:#CFC9CB;font-size:19px;" data-i18n="mgrNotice">Đang phát triển</span>
         </div>
 
         <div style="display:flex;align-items:center;justify-content:space-between;">
@@ -438,24 +478,26 @@
 
     <!-- SCREEN 1C: SHIFT PREVIEW STUB (AFTER CLICKING START SHIFT) -->
     <div id="scr-shift" class="overlay hidden">
-      <div class="px-panel" style="max-width:620px;padding:16px;">
+      <div class="px-panel" style="max-width:640px;padding:16px;">
         <div class="panel-head">
-          <h2 class="px-font panel-title" id="shift-title">BẢN XEM TRƯỚC CA LÀM VIỆC</h2>
+          <h2 class="px-font panel-title" id="shift-title">VÀO CA</h2>
           <button class="px-btn btn-brown" onclick="go('station')" data-i18n="btnChangeStation">← ĐỔI VỊ TRÍ</button>
         </div>
-        <div style="background:#221615;border:2px solid #4A322C;padding:14px;font-size:18px;line-height:1.3;">
-          <p style="margin:0 0 8px;" id="shift-desc"></p>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
-            <div style="background:#2F201E;border:2px solid var(--red);padding:10px;">
-              <strong class="px-font" style="color:var(--gold);font-size:20px;" data-i18n="shiftF1Title">TẦNG TRỆT</strong>
-              <div style="font-size:17px;color:var(--cream-dim);margin-top:4px;line-height:1.2;" data-i18n="shiftF1Desc">COUNTER • Sảnh trệt • Bếp 1 chiều • Cầu thang</div>
-            </div>
-            <div style="background:#2F201E;border:2px solid var(--gold);padding:10px;">
-              <strong class="px-font" style="color:var(--gold);font-size:20px;" data-i18n="shiftF2Title">TẦNG LẦU</strong>
-              <div style="font-size:17px;color:var(--cream-dim);margin-top:4px;line-height:1.2;" data-i18n="shiftF2Desc">DINING Lầu • Khu gia đình/tiệc • Khu MANAGER (đã khóa)</div>
+        <div style="background:#221615;border:2px solid #4A322C;padding:14px;display:flex;align-items:center;gap:16px;">
+          <img id="shift-dept-img" src="assets/icon_counter.png" alt="" style="height:68px;width:auto;image-rendering:pixelated;flex-shrink:0;" />
+          <div style="flex:1;">
+            <div id="shift-desc" style="font-size:19px;line-height:1.25;"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+              <div style="background:#2F201E;border:2px solid var(--red);padding:6px 10px;">
+                <strong class="px-font" style="color:var(--gold);font-size:19px;" data-i18n="shiftF1Title">TẦNG TRỆT</strong>
+                <div style="font-size:16px;color:var(--cream-dim);" data-i18n="shiftF1Desc">COUNTER • Sảnh • Bếp</div>
+              </div>
+              <div style="background:#2F201E;border:2px solid var(--gold);padding:6px 10px;">
+                <strong class="px-font" style="color:var(--gold);font-size:19px;" data-i18n="shiftF2Title">TẦNG LẦU</strong>
+                <div style="font-size:16px;color:var(--cream-dim);" data-i18n="shiftF2Desc">DINING Lầu • MANAGER (khóa)</div>
+              </div>
             </div>
           </div>
-          <p style="margin:10px 0 0;font-size:17px;color:var(--mint);line-height:1.2;" data-i18n="shiftHint">* Bước tiếp theo: dựng Wireframe ô lưới chi tiết TRỆT – LẦU trong Excalidraw/LDtk/Unity Tilemap.</p>
         </div>
       </div>
     </div>
@@ -529,9 +571,12 @@
           <button id="tab-pol" class="px-btn btn-brown" onclick="setCredTab('pol')" data-i18n="tabPol">CHÍNH SÁCH & BẢN QUYỀN</button>
         </div>
 
-        <div id="cred-dev" class="opt-group" style="font-size:20px;line-height:1.3;">
-          <div><strong style="color:var(--gold);" data-i18n="cGameLbl">Tên game:</strong> JoyChick 95</div>
-          <div><strong style="color:var(--gold);" data-i18n="cDevLbl">Tác giả:</strong> KaitoDeus</div>
+        <div id="cred-dev" class="opt-group" style="font-size:21px;line-height:1.3;flex-direction:row;align-items:center;gap:16px;padding:12px 16px;">
+          <img src="assets/icon_chick.png" alt="JoyChick 95" style="height:76px;width:auto;image-rendering:pixelated;flex-shrink:0;" />
+          <div>
+            <div><strong style="color:var(--gold);" data-i18n="cGameLbl">Tên game:</strong> JoyChick 95</div>
+            <div><strong style="color:var(--gold);" data-i18n="cDevLbl">Tác giả:</strong> KaitoDeus</div>
+          </div>
         </div>
 
         <div id="cred-pol" class="opt-group hidden" style="font-size:18px;line-height:1.25;">
@@ -591,16 +636,8 @@
         tipOption: 'Âm thanh, Ngôn ngữ, Màn hình',
         tipCredits: 'Tác giả & Chính sách',
         tipQuit: 'Thoát trò chơi',
-        playTitle: 'CHỌN BỘ PHẬN LÀM VIỆC',
-        playSub: 'Chọn 1 trong 3 bộ phận Crew đang mở để vào ca tại quán 95',
+        playTitle: 'CHỌN BỘ PHẬN',
         btnBack: '← QUAY LẠI',
-        tagOpen: 'MỞ',
-        tagLocked: 'ĐÃ KHÓA',
-        ctrDesc: 'Quầy đơn, nước & đóng gói',
-        dinDesc: 'Phục vụ & vệ sinh sảnh ăn',
-        dinStations: 'TRỆT, LẦU (dọn khay, bàn ăn)',
-        kitDesc: 'Bếp chiên & chế biến món',
-        kitStations: 'FRYMAN, PANTRY, BACK UP, CƠM/BURGER, KHOAI, PC',
         mgrNotice: 'Đang phát triển',
         deptNone: 'Chưa chọn bộ phận nào',
         stationNone: 'Chưa chọn vị trí nào',
@@ -609,10 +646,9 @@
         btnChangeDept: '← ĐỔI BỘ PHẬN',
         btnChangeStation: '← ĐỔI VỊ TRÍ',
         shiftF1Title: 'TẦNG TRỆT',
-        shiftF1Desc: 'COUNTER • Sảnh trệt • Bếp 1 chiều • Cầu thang',
+        shiftF1Desc: 'COUNTER • Sảnh • Bếp',
         shiftF2Title: 'TẦNG LẦU',
-        shiftF2Desc: 'DINING Lầu • Khu gia đình/tiệc • Khu MANAGER (đã khóa)',
-        shiftHint: '* Bước tiếp theo: dựng Wireframe ô lưới chi tiết TRỆT – LẦU trong Excalidraw/LDtk/Unity Tilemap.',
+        shiftF2Desc: 'DINING Lầu • MANAGER (khóa)',
         optTitle: 'CÀI ĐẶT',
         audioTitle: 'ÂM THANH',
         lblMaster: 'Âm lượng tổng',
@@ -662,15 +698,7 @@
         tipCredits: 'Developer & Policies',
         tipQuit: 'Exit game',
         playTitle: 'SELECT DEPARTMENT',
-        playSub: 'Choose 1 of the 3 unlocked Crew departments to start your shift',
         btnBack: '← BACK',
-        tagOpen: 'OPEN',
-        tagLocked: 'LOCKED',
-        ctrDesc: 'Orders, drinks & take-home',
-        dinDesc: 'Table service & hall cleaning',
-        dinStations: 'GROUND FLOOR, UPPER FLOOR',
-        kitDesc: 'Pressure frying & meal prep',
-        kitStations: 'FRYMAN, PANTRY, BACK UP, RICE/BURGER, FRIES, PC',
         mgrNotice: 'In Development',
         deptNone: 'No department selected yet',
         stationNone: 'No station selected yet',
@@ -679,10 +707,9 @@
         btnChangeDept: '← CHANGE DEPT',
         btnChangeStation: '← CHANGE STATION',
         shiftF1Title: 'GROUND FLOOR',
-        shiftF1Desc: 'COUNTER • Ground Dining • One-way Kitchen • Stairs',
+        shiftF1Desc: 'COUNTER • Hall • Kitchen',
         shiftF2Title: 'UPPER FLOOR',
-        shiftF2Desc: 'Upper Dining • Family/Party Zone • MANAGER Slot (Locked)',
-        shiftHint: '* Next step: Build the detailed 2-floor grid wireframe in Excalidraw/LDtk/Unity Tilemap.',
+        shiftF2Desc: 'Upper Dining • MANAGER (Locked)',
         optTitle: 'OPTIONS',
         audioTitle: 'AUDIO',
         lblMaster: 'Master Volume',
@@ -873,6 +900,62 @@
       btn.className = 'px-btn btn-gold';
     }
 
+    function drawStationIcon(canvas, code) {
+      const ctx = canvas.getContext('2d');
+      const r = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+      ctx.clearRect(0, 0, 16, 16);
+      const K = '#211314', C = '#FFF6E5', G = '#F2A93B', R = '#C93B2B', M = '#47A89A', W = '#8A7E82', B = '#9C6644';
+      if (code === 'CA 1' || code === 'CA 2') {
+        r(2, 9, 12, 5, K); r(3, 10, 10, 3, W);
+        r(3, 4, 10, 5, K); r(4, 5, 8, 4, C);
+        r(6, 1, 5, 3, K); r(7, 2, 3, 1, M);
+        r(5, 6, 2, 2, G); r(8, 6, 3, 2, R);
+      } else if (code === 'TAKE HOME') {
+        r(4, 2, 8, 2, K); r(5, 2, 6, 2, B);
+        r(3, 4, 10, 10, K); r(4, 5, 8, 8, '#D9A76A');
+        r(6, 6, 4, 3, R); r(7, 7, 2, 1, G);
+      } else if (code === 'SODA') {
+        r(8, 1, 4, 1, C); r(7, 2, 2, 3, C);
+        r(4, 5, 8, 2, K); r(5, 5, 6, 1, C);
+        r(5, 7, 6, 7, K); r(6, 7, 4, 6, R); r(6, 9, 4, 2, C);
+      } else if (code === 'CC') {
+        r(3, 1, 10, 14, K); r(4, 2, 8, 12, '#383539');
+        r(5, 3, 6, 9, '#E6D2B5');
+        r(6, 5, 4, 2, M); r(6, 8, 4, 2, G);
+      } else if (code === 'CP') {
+        r(3, 2, 10, 13, K); r(4, 3, 8, 11, C);
+        r(6, 1, 4, 2, G);
+        r(5, 5, 6, 1, K); r(5, 8, 4, 1, K); r(5, 11, 5, 1, M);
+      } else if (code === 'PANTRY') {
+        r(2, 7, 12, 6, K); r(3, 8, 10, 4, C);
+        r(4, 5, 8, 4, G); r(6, 4, 4, 3, R);
+      } else if (code === 'FRYMAN') {
+        r(3, 6, 10, 8, K); r(4, 7, 8, 6, '#B8B4B8');
+        r(1, 4, 4, 2, K); r(5, 4, 6, 3, G);
+      } else if (code === 'BACK UP') {
+        r(2, 3, 12, 11, K); r(3, 4, 10, 9, B);
+        r(3, 8, 10, 1, K); r(7, 4, 2, 9, G);
+      } else if (code === 'CƠM/BURGER') {
+        r(3, 3, 10, 4, K); r(4, 4, 8, 3, G);
+        r(3, 7, 10, 2, M); r(3, 9, 10, 2, R);
+        r(3, 11, 10, 3, K); r(4, 11, 8, 2, G);
+      } else if (code === 'KHOAI') {
+        r(4, 2, 2, 5, G); r(7, 1, 2, 6, G); r(10, 2, 2, 5, G);
+        r(3, 6, 10, 8, K); r(4, 7, 8, 6, R); r(6, 9, 4, 2, G);
+      } else if (code === 'PC') {
+        r(2, 2, 12, 10, K); r(3, 3, 10, 8, '#23302E');
+        r(5, 6, 2, 2, M); r(7, 7, 3, 2, M); r(9, 4, 2, 3, M);
+        r(6, 12, 4, 2, W);
+      } else if (code === 'TRỆT') {
+        r(2, 6, 12, 3, K); r(3, 7, 10, 2, B);
+        r(3, 9, 2, 5, K); r(11, 9, 2, 5, K);
+        r(5, 4, 6, 2, C); r(6, 3, 2, 2, G);
+      } else {
+        r(2, 11, 4, 3, B); r(5, 8, 4, 6, B); r(8, 5, 5, 9, B);
+        r(2, 3, 6, 2, G);
+      }
+    }
+
     function renderStations() {
       const cfg = STATIONS[state.dept];
       if (!cfg) return;
@@ -881,24 +964,30 @@
         ? `CHỌN VỊ TRÍ ĐỨNG — ${state.dept}`
         : `SELECT STATION — ${state.dept}`;
       document.getElementById('station-sub').textContent = state.dept === 'DINING'
-        ? (vi ? 'Chọn khu vực sảnh bạn sẽ phụ trách hỗ trợ khách' : 'Choose the dining floor you will support')
-        : (vi ? `Chọn 1 vị trí đứng cố định trong bộ phận ${state.dept}` : `Choose 1 station in ${state.dept}`);
+        ? (vi ? 'Chọn khu vực phục vụ' : 'Choose floor')
+        : (vi ? `Chọn 1 vị trí trong ${state.dept}` : `Pick 1 station in ${state.dept}`);
 
       const grid = document.getElementById('station-grid');
       grid.style.gridTemplateColumns = cfg.cols;
-      grid.innerHTML = cfg.items.map(item => {
+      grid.innerHTML = cfg.items.map((item, idx) => {
         const isSel = state.station === item.code;
         const displayCode = (!vi && item.labelEn) ? item.labelEn : item.code;
         const label = state.dept === 'DINING'
           ? (vi ? `HỖ TRỢ KHÁCH ${item.code}` : `SUPPORT ${displayCode}`)
           : displayCode;
-        return `<button class="dept-card ${isSel ? 'selected' : ''}" style="border-color:${cfg.color};min-height:80px;" onclick="selectStation('${item.code}')">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="px-font" style="color:var(--gold);font-size:21px;line-height:1;">${label}</span>
+        return `<button class="dept-card ${isSel ? 'selected' : ''}" style="border-color:${cfg.color};min-height:84px;" onclick="selectStation('${item.code}')">
+          <div class="st-icon-box"><canvas id="st-cv-${idx}" width="16" height="16" class="st-canvas"></canvas></div>
+          <div style="min-width:0;">
+            <div class="px-font" style="color:var(--gold);font-size:21px;line-height:1;">${label}</div>
+            <p style="margin:3px 0 0;font-size:16px;color:var(--cream-dim);line-height:1.15;">${vi ? item.vi : item.en}</p>
           </div>
-          <p style="margin:4px 0 0;font-size:17px;color:var(--cream-dim);line-height:1.15;">${vi ? item.vi : item.en}</p>
         </button>`;
       }).join('');
+
+      cfg.items.forEach((item, idx) => {
+        const cv = document.getElementById('st-cv-' + idx);
+        if (cv) drawStationIcon(cv, item.code);
+      });
 
       const enterBtn = document.getElementById('btn-enter-shift');
       if (state.station) {
@@ -947,12 +1036,13 @@
       const stLabel = state.dept === 'DINING'
         ? (t ? `Hỗ trợ khách ${state.station}` : `Support ${stDisplay}`)
         : stDisplay;
+      document.getElementById('shift-dept-img').src = `assets/icon_${state.dept.toLowerCase()}.png`;
       document.getElementById('shift-title').textContent = t
         ? `VÀO CA: ${state.dept} • ${stLabel}`
-        : `SHIFT PREVIEW: ${state.dept} • ${stLabel}`;
+        : `SHIFT: ${state.dept} • ${stLabel}`;
       document.getElementById('shift-desc').innerHTML = t
-        ? `Bạn đã nhận ca tại bộ phận <strong style="color:var(--gold)">${state.dept}</strong> — vị trí đứng <strong style="color:var(--mint)">${stLabel}</strong>. Trong bản Unity đầy đủ, màn chơi sẽ mở bản đồ Top-Down 2 tầng (<code>TRỆT</code> – <code>LẦU</code>) với trạm làm việc này.`
-        : `You started a shift in <strong style="color:var(--gold)">${state.dept}</strong> at station <strong style="color:var(--mint)">${stLabel}</strong>. In the full Unity build, this opens the 2-floor Top-Down store map with this station.`;
+        ? `<strong style="color:var(--gold)">${state.dept}</strong> → <strong style="color:var(--mint)">${stLabel}</strong>`
+        : `<strong style="color:var(--gold)">${state.dept}</strong> → <strong style="color:var(--mint)">${stLabel}</strong>`;
       go('shift');
     }
 

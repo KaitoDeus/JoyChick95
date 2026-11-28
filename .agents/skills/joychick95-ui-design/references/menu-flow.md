@@ -17,13 +17,12 @@ Tài liệu chi tiết luồng tương tác 5 màn hình đầu game đã hiện
 ## 2. Luồng `PLAY` / `CHỌN BỘ PHẬN` (2 Bước Chọn Trước Khi Vào Ca)
 
 ### Bước 1: Chọn Bộ Phận (`SELECT DEPARTMENT`)
-* **3 thẻ mở khóa (xếp 3 cột ngang):**
-  1. **`COUNTER`** *(Nhãn `MỞ` / `OPEN`)* — Quầy đơn, nước & đóng gói (`CA 1, CA 2, TAKE HOME, SODA, CC, CP`)
-  2. **`DINING`** *(Nhãn `MỞ` / `OPEN`)* — Phục vụ & vệ sinh sảnh ăn (`TRỆT, LẦU (dọn khay, bàn ăn)`)
-  3. **`KITCHEN`** *(Nhãn `MỞ` / `OPEN`)* — Bếp chiên & chế biến món (`FRYMAN, PANTRY, BACK UP, CƠM/BURGER, KHOAI, PC` | EN: `... RICE/BURGER, FRIES, PC`)
-  *(Không hiển thị dòng "Vị trí: ..." trên 3 thẻ bộ phận).*
+* **3 thẻ trực quan có icon Pixel Art (khớp 1-1 `prototype/assets/menu_play.jpg`, lược bỏ text dài):**
+  1. **`COUNTER`** *(Nền đỏ gạch `#BA3A2E` + icon máy tính tiền & ly nước `icon_counter.png`)*
+  2. **`DINING`** *(Nền vàng mật ong `#DF9828` + icon bàn ăn & khay gà `icon_dining.png`)*
+  3. **`KITCHEN`** *(Nền xanh ngọc `#53B29E` + icon nồi chiên áp suất & đùi gà `icon_kitchen.png`)*
 * **Slot bị khóa phía dưới:**
-  * **`MANAGER`** *(Nhãn `ĐÃ KHÓA` / `LOCKED`)* — chỉ hiển thị text **`Đang phát triển`** *(EN: `In Development`)*, không thêm ghi chú Phase 2 hay mở khóa sau.
+  * **`MANAGER`** *(Icon ổ khóa `icon_lock.png`)* — chỉ hiển thị nhãn **`Đang phát triển`** *(EN: `In Development`)*.
 * **Nút tiếp theo:** **`TIẾP TỤC →`** (`NEXT →`).
 
 ### Bước 2: Chọn Vị Trí Đứng (`SELECT STATION`)
