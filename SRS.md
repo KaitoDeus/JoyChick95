@@ -14,7 +14,7 @@
 | **Maintenance Policy** | Automatically updated daily upon completion of every project task or milestone. |
 | **Related Public Files** | [`README.md`](./README.md) · [`DESIGN.md`](./DESIGN.md) · [`prototype/index.html`](./prototype/index.html) · [`prototype/assets/menu_main.jpg`](./prototype/assets/menu_main.jpg) · [`prototype/assets/VT323-Regular.ttf`](./prototype/assets/VT323-Regular.ttf) |
 
-> **Word Export Notice:** This specification is formatted cleanly for Microsoft Word publication. Run `python scripts/build_srs_docs.py` to regenerate the StarUML color-coded diagrams (`assets/diagrams/en/`) and export `docs/JoyChick95_SRS_EN.docx`.
+> **Word Export Notice:** This specification is formatted to Microsoft Word document standards with embedded StarUML color-coded PNG diagrams (`assets/diagrams/en/`) and an exported `.docx` edition in `docs/`.
 
 ---
 
@@ -326,5 +326,5 @@ To prevent fabricating domain logic prior to wireframe layout and C# implementat
 | `2026-11-28` | Initial consolidated bilingual release merging project operations specs, shift roster mappings, `prototype/index.html` UI flow, `VT323` font specification, diagrams, MVP vs Phase 2 matrix, and daily sync policy. | All sections (`1`–`9`) |
 | `2026-11-28` | Promoted [`DESIGN.md`](./DESIGN.md) to the repository root in English; added workspace rules (`.agents/rules/`) and 4 project skills (`joychick95-srs-sync`, `joychick95-map-pixelart`, `joychick95-unity-architecture`, `joychick95-webgl-deploy`). | Header, Section `9` |
 | `2026-11-28` | Standardized the English specification as canonical root [`SRS.md`](./SRS.md) and kept the Vietnamese working translation local-only outside public Git tracking. | Header, Section `7`, Section `9` |
-| `2026-11-28` | Replaced all Mermaid code blocks with clean color-coded **StarUML-style PNG diagrams** (`assets/diagrams/en/`), reformatted tables and metadata to Microsoft Word document standard, and added `scripts/build_srs_docs.py` to publish `docs/JoyChick95_SRS_EN.docx` & `docs/JoyChick95_SRS_VI.docx`. | Document Control, Tables, Sections `5`, `7`, `9` |
+| `2026-11-28` | Replaced all Mermaid code blocks with clean color-coded **StarUML-style PNG diagrams** (`assets/diagrams/en/`), reformatted tables and metadata to Microsoft Word document standard, and exported `docs/JoyChick95_SRS_EN.docx` & `docs/JoyChick95_SRS_VI.docx`. | Document Control, Tables, Sections `5`, `7`, `9` |
 | `2026-11-28` | Standardized all public station, floor, and daily-duty identifiers into English (`GROUND FLOOR`, `UPPER FLOOR`, `RICE/BURGER`, `FRIES`, `PARTY DECOR`) across `SRS.md`, `AGENTS.md`, `MEMORY.md`, `DESIGN.md`, `.agents/`, and StarUML diagrams. | Sections `1`–`9` |
