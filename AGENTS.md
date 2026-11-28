@@ -4,7 +4,7 @@
 
 ## Project Summary
 
-* **Game Concept:** **JoyChick 95** — a **2D Pixel Art Top-Down**, **multi-floor** fried-chicken store operations and job simulation game (`TRỆT` Ground Floor, `LẦU` Upper Floor, and an expandable Phase-2 `MANAGER` zone).
+* **Game Concept:** **JoyChick 95** — a **2D Pixel Art Top-Down**, **multi-floor** fried-chicken store operations and job simulation game (`Ground Floor`, `Upper Floor`, and an expandable Phase-2 `MANAGER` zone).
 * **Tech Stack:** **Unity 2D (URP / C#)** targeting **WebGL on a Custom Domain** (not limited to itch.io).
 * **Author / Solo Dev:** `KaitoDeus` (`https://github.com/KaitoDeus/JoyChick95`).
 
@@ -25,6 +25,6 @@
 5. **Solo Dev Workflow & Scope Protection:** Follow the staged pipeline (`Operations & SRS → Prototype & Wireframes → Unity 2D C# → WebGL Custom Domain`), explain Unity/WebGL terms clearly, and keep `MVP` (Months 1–3) focused on the 3 Crew departments while isolating `MANAGER`, `DailyDuty`, and Phase-2 events for Months 4–6.
 6. **Unity 2D & WebGL Technical Standards:**
    * **Pixel Art:** `URP 2D Pixel Perfect Camera` (`PPU = 16` or `32`), `Filter Mode = Point`, `Compression = None`, `Transparency Sort Mode = Custom Axis (0, 1, 0)` (Y-Sort), CSS `image-rendering: pixelated`, and `#211314` / `#FFF6E5` instead of pure `#000000` / `#FFFFFF`.
-   * **Multi-Floor Scene:** Simulate `TRỆT`, `LẦU`, and the reserved `MANAGER` zone concurrently inside a single Unity Scene (`Cinemachine Confiner` per floor), with corridors and stairs at least **2 tiles** wide.
+   * **Multi-Floor Scene:** Simulate `Ground Floor`, `Upper Floor`, and the reserved `MANAGER` zone concurrently inside a single Unity Scene (`Cinemachine Confiner` per floor), with corridors and stairs at least **2 tiles** wide.
    * **C# Architecture:** Use `IInteractable`, `StationBase`, `StaffAgent`, `Department`, `StationCode`, `DailyDutyType`, `ScriptableObject`, and `TaskQueueManager` (`isClaimed = true`).
    * **WebGL Custom Domain:** Keep initial build size **≤ 35–40 MB**, embed Vietnamese `VT323` glyphs in `TextMeshPro`, gate audio behind the first click, verify `IndexedDB` persistence across `F5` reloads, and configure **Brotli (`.br`)** (`Content-Encoding: br`, `application/wasm`) or *Decompression Fallback*.

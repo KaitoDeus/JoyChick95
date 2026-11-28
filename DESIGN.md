@@ -38,7 +38,7 @@
 | Department | Accent Border / Badge | Usage in UI & Multi-Floor Wireframes |
 | :--- | :---: | :--- |
 | **`COUNTER`** | `#C93B2B` *(Brick Red)* + `#F2A93B` | Front-of-house ordering, cashiers, drinks, and take-home packing |
-| **`DINING`** | `#F2A93B` *(Honey Gold)* | Ground floor (`TRỆT`) and upper floor (`LẦU`) guest seating & clearing |
+| **`DINING`** | `#F2A93B` *(Honey Gold)* | `Ground Floor` and `Upper Floor` guest seating & clearing |
 | **`KITCHEN`** | `#47A89A` *(Mint Teal)* | One-way cooking stations (high contrast against golden fried chicken) |
 | **`MANAGER`** *(In Development)* | `#262123` / `#6A5E60` *(Locked Slate)* | Locked state on the `PLAY` department selector; reserved slot on floorplan |
 

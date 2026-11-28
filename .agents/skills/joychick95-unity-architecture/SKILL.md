@@ -14,7 +14,7 @@ Use this skill when building or modifying Unity C# scripts, Prefabs, or Scriptab
 ## Steps
 
 1. **Core Enums & Extensible Permissions:**
-   * Define `Department` (`Counter`, `Dining`, `Kitchen`, `Management`), `StationCode` (14 fixed stations), and `DailyDutyType` (`None`, `TRANG_TRI_TIEC`, `SECOND_TC`, `MASCOT`).
+   * Define `Department` (`Counter`, `Dining`, `Kitchen`, `Management`), `StationCode` (14 fixed stations), and `DailyDutyType` (`None`, `PARTY_DECOR`, `SECOND_TC`, `MASCOT`).
    * Model `StaffAgent` with `assignedDept`, `primaryStation`, `optionalDailyDuty`, and `allowedDepts` so `ManagerAgent` (Phase 2) inherits `StaffAgent` without changing existing station scripts.
 2. **Station Interaction & Data-Driven Items:**
    * Implement all interactive workstations via `IInteractable` (`CanInteract(StaffAgent)`, `Interact(StaffAgent)`) and base class `StationBase`.

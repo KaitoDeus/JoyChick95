@@ -11,7 +11,7 @@ description: Apply when writing Unity C# scripts, designing tilemaps/pixel art, 
    - Set `Transparency Sort Mode = Custom Axis (0, 1, 0)` for top-down **Y-Sort** rendering.
    - Never use pure `#000000` or `#FFFFFF`; use `#211314` (Espresso Ink) and `#FFF6E5` (Warm Cream) per `DESIGN.md`.
 2. **Concurrent Multi-Floor Architecture:**
-   - Place `TRỆT`, `LẦU`, and the reserved `MANAGER` area in a **single Unity Scene** (spatially offset with `Cinemachine Confiner`) so AI Crew and customers run continuously across floors without WebGL scene-loading stalls.
+   - Place `Ground Floor`, `Upper Floor`, and the reserved `MANAGER` area in a **single Unity Scene** (spatially offset with `Cinemachine Confiner`) so AI Crew and customers run continuously across floors without WebGL scene-loading stalls.
    - Keep corridors and staircases at least **2 tiles** wide.
 3. **Extensible C# Architecture:**
    - Implement station interactions through `IInteractable` and `StationBase`.

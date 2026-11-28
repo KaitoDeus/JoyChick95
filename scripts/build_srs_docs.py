@@ -76,6 +76,7 @@ def new_canvas(w, h, legend=None):
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 100)
     ax.axis("off")
+    ax._aspect_ratio = w / h
 
     if legend:
         x = 98.5
@@ -95,12 +96,14 @@ def save_canvas(fig, path: Path):
 
 # --- StarUML Primitives ---
 def uml_actor(ax, cx, cy, label, color=C["line"], fill=C["sys_f"]):
-    # Classic StarUML stick figure
-    ax.add_patch(Circle((cx, cy + 4.4), 1.6, facecolor=fill, edgecolor=color, linewidth=1.3, zorder=5))
+    ar = getattr(ax, "_aspect_ratio", 1.6)
+    head_h = 3.2
+    head_w = head_h / ar
+    ax.add_patch(Ellipse((cx, cy + 4.4), head_w, head_h, facecolor=fill, edgecolor=color, linewidth=1.3, zorder=5))
     ax.plot([cx, cx], [cy + 2.8, cy - 1.2], color=color, linewidth=1.3, zorder=5)
-    ax.plot([cx - 2.2, cx + 2.2], [cy + 1.5, cy + 1.5], color=color, linewidth=1.3, zorder=5)
-    ax.plot([cx, cx - 1.8], [cy - 1.2, cy - 4.2], color=color, linewidth=1.3, zorder=5)
-    ax.plot([cx, cx + 1.8], [cy - 1.2, cy - 4.2], color=color, linewidth=1.3, zorder=5)
+    ax.plot([cx - 2.0, cx + 2.0], [cy + 1.5, cy + 1.5], color=color, linewidth=1.3, zorder=5)
+    ax.plot([cx, cx - 1.6], [cy - 1.2, cy - 4.2], color=color, linewidth=1.3, zorder=5)
+    ax.plot([cx, cx + 1.6], [cy - 1.2, cy - 4.2], color=color, linewidth=1.3, zorder=5)
     ax.text(cx, cy - 6.3, label, color=C["ink"], fontsize=8.0, fontweight="bold", ha="center", va="top", zorder=6)
 
 
@@ -153,12 +156,16 @@ def uml_state(ax, x, y, w, h, title, desc, fill, hdr_fill, edge, ls="-"):
 
 
 def uml_initial(ax, cx, cy):
-    ax.add_patch(Circle((cx, cy), 1.3, facecolor=C["ink"], edgecolor=C["ink"], zorder=6))
+    ar = getattr(ax, "_aspect_ratio", 2.0)
+    h = 2.6
+    ax.add_patch(Ellipse((cx, cy), h / ar, h, facecolor=C["ink"], edgecolor=C["ink"], zorder=6))
 
 
 def uml_final(ax, cx, cy):
-    ax.add_patch(Circle((cx, cy), 1.7, facecolor="#FFFFFF", edgecolor=C["ink"], linewidth=1.3, zorder=6))
-    ax.add_patch(Circle((cx, cy), 1.0, facecolor=C["ink"], edgecolor=C["ink"], zorder=7))
+    ar = getattr(ax, "_aspect_ratio", 2.0)
+    h1, h2 = 3.6, 2.0
+    ax.add_patch(Ellipse((cx, cy), h1 / ar, h1, facecolor="#FFFFFF", edgecolor=C["ink"], linewidth=1.3, zorder=6))
+    ax.add_patch(Ellipse((cx, cy), h2 / ar, h2, facecolor=C["ink"], edgecolor=C["ink"], zorder=7))
 
 
 def uml_arrow(ax, x1, y1, x2, y2, label="", color=C["line"], ls="-", style="-|>", rad=0.0,
@@ -222,7 +229,7 @@ def gen_ui_flow(lang, out_dir):
               "Chọn StationCode\n(14 trạm cố định)" if vi else "Select StationCode\n(14 fixed stations)",
               C["kit_f"], C["kit_h"], C["kit_b"])
     uml_state(ax, 75, 43, 21, 16, "Shift Scene",
-              "Bản đồ TRỆT – LẦU\n(Scene song song)" if vi else "TRỆT – LẦU Store\n(Concurrent Scene)",
+              "Bản đồ TRỆT – LẦU\n(Scene song song)" if vi else "Ground & Upper Floor\n(Concurrent Scene)",
               C["ok_f"], C["ok_h"], C["ok_b"])
 
     # Lower secondary screens
@@ -280,20 +287,30 @@ def gen_use_case(lang, out_dir):
     uml_usecase(ax, 56, 79, 21, 7.2, "TAKE HOME\n(Check Note & Pack)", "#FFFFFF", C["ctr_b"])
     uml_usecase(ax, 81, 79, 20, 7.2, "SODA\n(Beverage Prep)", "#FFFFFF", C["ctr_b"])
     uml_usecase(ax, 39, 69, 29, 7.2, "CC & CP\n(Check Zalo, GS & Note bill)", "#FFFFFF", C["ctr_b"])
-    uml_usecase(ax, 76, 69, 30, 7.2, "TRANG TRÍ TIỆC [Dynamic]\n(Party Setup - Phase 2)", C["din_f"], C["din_b"], ls="--")
+    uml_usecase(ax, 76, 69, 30, 7.2,
+                ("TRANG TRÍ TIỆC [Dynamic]\n(Trang trí tiệc - Phase 2)" if vi else "PARTY DECOR [Dynamic]\n(Party Setup - Phase 2)"),
+                C["din_f"], C["din_b"], ls="--")
 
     # DINING Package
     uml_package(ax, 21, 44.5, 75, 14.5, "DINING", C["din_f"], C["din_b"])
-    uml_usecase(ax, 33, 51.5, 20, 7.5, "TRỆT\n(Ground Support & Clear)", "#FFFFFF", C["din_b"])
-    uml_usecase(ax, 58, 51.5, 20, 7.5, "LẦU\n(Upper Support & Clear)", "#FFFFFF", C["din_b"])
+    uml_usecase(ax, 33, 51.5, 20, 7.5,
+                ("TRỆT\n(Hỗ trợ & dọn trệt)" if vi else "GROUND FLOOR\n(Support & Clear)"),
+                "#FFFFFF", C["din_b"])
+    uml_usecase(ax, 58, 51.5, 20, 7.5,
+                ("LẦU\n(Hỗ trợ & dọn lầu)" if vi else "UPPER FLOOR\n(Support & Clear)"),
+                "#FFFFFF", C["din_b"])
     uml_usecase(ax, 83, 51.5, 21, 7.5, "2NDTC [Dynamic]\n(Upsell - Phase 2)", C["din_f"], C["din_b"], ls="--")
 
     # KITCHEN Package
     uml_package(ax, 21, 18.5, 75, 21, "KITCHEN", C["kit_f"], C["kit_b"])
     uml_usecase(ax, 31, 33.5, 17, 6.8, "FRYMAN\n(Bread & Fry)", "#FFFFFF", C["kit_b"])
     uml_usecase(ax, 50, 33.5, 17, 6.8, "PANTRY\n(Check HDT & Sides)", "#FFFFFF", C["kit_b"])
-    uml_usecase(ax, 69, 33.5, 17, 6.8, "CƠM/BURGER\n(Meet GS)", "#FFFFFF", C["kit_b"])
-    uml_usecase(ax, 87, 33.5, 15, 6.8, "KHOAI\n(Fries)", "#FFFFFF", C["kit_b"])
+    uml_usecase(ax, 69, 33.5, 17, 6.8,
+                ("CƠM/BURGER\n(Đạt GS)" if vi else "RICE/BURGER\n(Meet GS)"),
+                "#FFFFFF", C["kit_b"])
+    uml_usecase(ax, 87, 33.5, 15, 6.8,
+                ("KHOAI\n(Chiên & chia)" if vi else "FRIES\n(Fry & Portion)"),
+                "#FFFFFF", C["kit_b"])
     uml_usecase(ax, 33, 23.5, 20, 6.8, "BACK UP\n(FIFO & Waste)", "#FFFFFF", C["kit_b"])
     uml_usecase(ax, 58, 23.5, 20, 6.8, "PC\n(QC & GS Output)", "#FFFFFF", C["kit_b"])
     uml_usecase(ax, 83, 23.5, 21, 6.8, "MASCOT [Dynamic]\n(Party Joy - Phase 2)", C["din_f"], C["din_b"], ls="--")
@@ -302,9 +319,11 @@ def gen_use_case(lang, out_dir):
     uml_package(ax, 21, 7.5, 75, 7.0, "MANAGER (Phase 2)", C["mgr_f"], C["mgr_b"], ls="--")
     uml_usecase(ax, 58.5, 11.0, 56, 5.2, "Shift Scheduling (Total Hour), Toggle DailyDuty, Aura & P&L", "#FFFFFF", C["mgr_b"], ls="--")
 
-    # Associations (clean straight UML lines, zero clutter)
-    uml_line(ax, 10.5, 77, 22.5, 79, color=C["sys_b"])
-    uml_line(ax, 10.5, 78, 45.5, 81, color=C["sys_b"])
+    # Associations (clean straight/curved UML lines, zero overlap)
+    uml_line(ax, 10.5, 76.5, 22.5, 79, color=C["sys_b"])
+    arr_th = FancyArrowPatch((10.5, 78.0), (56, 82.6), connectionstyle="arc3,rad=-0.11",
+                             arrowstyle="-", color=C["sys_b"], linewidth=1.1, zorder=3)
+    ax.add_patch(arr_th)
     uml_line(ax, 10.5, 74, 23.0, 52, color=C["sys_b"])
 
     uml_line(ax, 10.5, 53, 21.0, 74, color=C["ok_b"])
@@ -338,12 +357,12 @@ def gen_class_arch(lang, out_dir):
               C["enum_f"], C["enum_h"], C["enum_b"], stereotype="«enumeration»")
 
     uml_class(ax, 25.5, 60, 25, 32, "StationCode",
-              ["CA_1, CA_2, TAKE_HOME", "SODA, CC, CP", "TRET, LAU",
-               "PANTRY, FRYMAN, BACK_UP", "COM_BURGER, KHOAI, PC"], [],
+              ["CA_1, CA_2, TAKE_HOME", "SODA, CC, CP", "GROUND_FLOOR, UPPER_FLOOR",
+               "PANTRY, FRYMAN, BACK_UP", "RICE_BURGER, FRIES, PC"], [],
               C["enum_f"], C["enum_h"], C["enum_b"], stereotype="«enumeration»")
 
     uml_class(ax, 53.5, 67, 20, 25, "DailyDutyType",
-              ["None", "TRANG_TRI_TIEC", "SECOND_TC", "MASCOT"], [],
+              ["None", "PARTY_DECOR", "SECOND_TC", "MASCOT"], [],
               C["enum_f"], C["enum_h"], C["enum_b"], stereotype="«enumeration»")
 
     uml_class(ax, 76.5, 67, 21, 25, "IInteractable",
@@ -413,7 +432,7 @@ def gen_order_sequence(lang, out_dir):
         (51, "TAKE HOME", C["ctr_f"], C["ctr_b"]),
         (67, "KITCHEN", C["kit_f"], C["kit_b"]),
         (82, "BACK UP / PC", C["kit_f"], C["kit_b"]),
-        (94, "DINING\n(TRỆT / LẦU)", C["din_f"], C["din_b"]),
+        (94, "DINING\n(TRỆT / LẦU)" if vi else "DINING\n(GROUND / UPPER)", C["din_f"], C["din_b"]),
     ]
     for cx, name, f, b in parts:
         ax.add_patch(Rectangle((cx - 5.5, 84), 11, 6.8, facecolor=f, edgecolor=b, linewidth=1.2, zorder=4))
@@ -440,7 +459,7 @@ def gen_order_sequence(lang, out_dir):
                   facecolor="#EEEEEE", edgecolor=C["line"], linewidth=1.1, zorder=5)
     ax.add_patch(tab)
     ax.text(6.6, 50.1, "alt", color=C["ink"], fontsize=7.8, fontweight="bold", ha="center", va="center", zorder=6)
-    ax.text(12.2, 50.0, "[Dine-in: TRỆT / LẦU]" if vi else "[Dine-in: TRỆT / LẦU]",
+    ax.text(12.2, 50.0, "[Dine-in: TRỆT / LẦU]" if vi else "[Dine-in: GROUND / UPPER FLOOR]",
             color=C["din_b"], fontsize=7.6, fontweight="bold", va="center",
             bbox=dict(boxstyle="square,pad=0.15", facecolor="#FFFFFF", edgecolor="none"), zorder=6)
     ax.text(5.0, 25.2, "[Take-home]", color=C["ctr_b"], fontsize=7.6, fontweight="bold", va="center",
@@ -503,7 +522,7 @@ def gen_kitchen_fsm(lang, out_dir):
 
     uml_arrow(ax, 56.5, 56.8, 56.5, 35.2, "Quá giờ" if vi else "Overdue", C["err_b"], dy=0, dx=4.2)
     uml_arrow(ax, 47.8, 26, 42.2, 26, "Hủy" if vi else "Discard", C["err_b"])
-    uml_arrow(ax, 71, 59, 42.2, 33, "Hết Holding Time" if vi else "Holding Expired", C["err_b"], lpos=0.45, dy=2.2)
+    uml_arrow(ax, 71, 59, 42.2, 33, "Hết Holding Time" if vi else "Holding Expired", C["err_b"], lpos=0.28, dy=2.2)
     uml_arrow(ax, 22.8, 25.5, 15.8, 25.5, "", C["err_b"])
 
     save_canvas(fig, out_dir / "05_kitchen_batch_fsm.png")
@@ -521,9 +540,9 @@ def gen_dining_fsm(lang, out_dir):
 
     uml_initial(ax, 3.5, 55)
     uml_state(ax, 8, 42, 17, 24, "CleanEmpty", "Sẵn sàng đón khách" if vi else "Ready for guests", C["ok_f"], C["ok_h"], C["ok_b"])
-    uml_state(ax, 31, 61, 18, 23, "Occupied", "Khách ngồi dùng bữa\n(TRỆT / LẦU)" if vi else "Guests dining\n(TRỆT / LẦU)", C["sys_f"], C["sys_h"], C["sys_b"])
+    uml_state(ax, 31, 61, 18, 23, "Occupied", "Khách ngồi dùng bữa\n(TRỆT / LẦU)" if vi else "Guests dining\n(Ground / Upper)", C["sys_f"], C["sys_h"], C["sys_b"])
     uml_state(ax, 56, 61, 18, 23, "DirtyLocked", "Khay bẩn khóa bàn" if vi else "Dirty tray locks table", C["err_f"], C["err_h"], C["err_b"])
-    uml_state(ax, 75, 26, 20, 23, "BeingCleaned", "Crew TRỆT / LẦU\nthu dọn & lau" if vi else "Crew TRỆT / LẦU\nbus & wipe", C["din_f"], C["din_h"], C["din_b"])
+    uml_state(ax, 75, 26, 20, 23, "BeingCleaned", "Crew TRỆT / LẦU\nthu dọn & lau" if vi else "Ground / Upper Crew\nbus & wipe", C["din_f"], C["din_h"], C["din_b"])
 
     uml_arrow(ax, 4.8, 55, 7.8, 55)
     uml_arrow(ax, 25.2, 58, 30.8, 70, "Khách ngồi" if vi else "Seated", C["sys_b"], dy=2.4)
@@ -607,7 +626,7 @@ def gen_erd(lang, out_dir):
     uml_line(ax, 18, 56, 18, 45, "1 : 1..* (has_assignments)", C["mgr_b"], dy=0, dx=9.2)
     uml_line(ax, 32, 72.5, 41, 72.5, "1 : 0..*", C["ctr_b"], dy=1.8)
     uml_line(ax, 55, 56, 55, 38, "1 : 1..* (includes)", C["ctr_b"], dy=0, dx=6.2)
-    uml_line(ax, 74, 42, 69, 25, "1 : 0..*", C["kit_b"], dy=1.8, dx=3.8)
+    uml_line(ax, 74, 42, 69, 25, "1 : 0..*", C["kit_b"], lpos=0.45, dx=2.5, dy=-2.0)
 
     save_canvas(fig, out_dir / "08_data_erd.png")
 
@@ -628,10 +647,10 @@ def gen_roadmap(lang, out_dir):
     nodes = [
         (2.5, "Tháng 0" if vi else "Month 0", "SRS, Diagrams,\nPrototype & Wireframe", C["sys_f"], C["sys_h"], C["sys_b"], None),
         (16.2, "Tháng 1" if vi else "Month 1", "Unity 2D URP, Git,\nVT323 & IInteractable", C["kit_f"], C["kit_h"], C["kit_b"], "WebGL #1"),
-        (29.9, "Tháng 2" if vi else "Month 2", "Counter + Kitchen\n(Slice Tầng Trệt)", C["kit_f"], C["kit_h"], C["kit_b"], "WebGL #2"),
-        (43.6, "Tháng 3" if vi else "Month 3", "Đa tầng, Dining,\nCrew AI & F-S-C (MVP)", C["kit_f"], C["kit_h"], C["kit_b"], "WebGL #3 (MVP)"),
+        (29.9, "Tháng 2" if vi else "Month 2", "Counter + Kitchen\n(Slice Tầng Trệt)" if vi else "Counter + Kitchen\n(Ground Floor Slice)", C["kit_f"], C["kit_h"], C["kit_b"], "WebGL #2"),
+        (43.6, "Tháng 3" if vi else "Month 3", "Đa tầng, Dining,\nCrew AI & F-S-C (MVP)" if vi else "Multi-Floor, Dining,\nCrew AI & F-S-C (MVP)", C["kit_f"], C["kit_h"], C["kit_b"], "WebGL #3 (MVP)"),
         (57.3, "Tháng 4" if vi else "Month 4", "Pixel Art (Point),\nAudio & Manager", C["din_f"], C["din_h"], C["din_b"], "WebGL #4"),
-        (71.0, "Tháng 5" if vi else "Month 5", "Shipper, Mưa SG,\nKids Party & Audit", C["din_f"], C["din_h"], C["din_b"], "WebGL #5"),
+        (71.0, "Tháng 5" if vi else "Month 5", "Shipper, Mưa SG,\nKids Party & Audit" if vi else "Delivery, Rainstorm,\nKids Party & Audit", C["din_f"], C["din_h"], C["din_b"], "WebGL #5"),
         (84.7, "Tháng 6" if vi else "Month 6", "Playtest, Brotli (.br)\n& Custom Domain", C["ok_f"], C["ok_h"], C["ok_b"], "LAUNCH"),
     ]
     for x, t, b, f, h, e, badge in nodes:
@@ -848,9 +867,9 @@ def md_to_docx(md_path: Path, docx_path: Path, lang: str):
 
     doc.add_page_break()
 
-    # Body parsing: start from Table of Contents or Section 1
+    # Body parsing: start cleanly from Section 1 (since Cover Page already holds Document Control)
     i = 0
-    while i < len(lines) and not lines[i].startswith("## "):
+    while i < len(lines) and not (lines[i].startswith("## 1.")):
         i += 1
 
     while i < len(lines):

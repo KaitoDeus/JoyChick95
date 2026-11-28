@@ -9,7 +9,7 @@
 ## 1. Confirmed Context & Decisions
 
 1. **Game Concept & Architecture:**
-   * **Genre:** 2D Pixel Art Top-Down (subtle 3/4 view), multi-floor store & job simulation (`TRỆT` Ground Floor, `LẦU` Upper Floor, expandable `MANAGER` zone).
+   * **Genre:** 2D Pixel Art Top-Down (subtle 3/4 view), multi-floor store & job simulation (`Ground Floor`, `Upper Floor`, expandable `MANAGER` zone).
    * **Engine & Target Platform:** **Unity 2D (URP / C#)** → **WebGL** deployed on a **Custom Domain** (Cloudflare Pages / Vercel / Netlify / VPS with Brotli `.br` headers or Decompression Fallback, `IndexedDB` saves, ≤ 35–40 MB payload).
    * **Development Pipeline:** Solo Dev staged workflow — Operations & SRS → Interactive Prototype & Grid Wireframes (Excalidraw / LDtk / Tiled / Unity Tilemap) → Unity C# Vertical Slice → WebGL Custom Domain Polish.
 2. **Brand Identity & Visual System (`DESIGN.md`):**
@@ -23,9 +23,9 @@
 4. **Department & Roster Mapping (`SRS.md`):**
    * **14 Fixed `StationCode`s (MVP Crew):**
      * `COUNTER`: `CA 1`, `CA 2`, `TAKE HOME`, `SODA`, `CC`, `CP`
-     * `DINING`: `TRỆT`, `LẦU`
-     * `KITCHEN`: `PANTRY`, `FRYMAN`, `BACK UP`, `CƠM/BURGER`, `KHOAI`, `PC`
-   * **3 `DailyDutyType`s (Phase 2):** `TRANG TRÍ TIỆC` (`COUNTER`), `2NDTC` (`DINING`), `MASCOT` (`KITCHEN`).
+     * `DINING`: `GROUND FLOOR`, `UPPER FLOOR`
+     * `KITCHEN`: `PANTRY`, `FRYMAN`, `BACK UP`, `RICE/BURGER`, `FRIES`, `PC`
+   * **3 `DailyDutyType`s (Phase 2):** `PARTY DECOR` (`COUNTER`), `2NDTC` (`DINING`), `MASCOT` (`KITCHEN`).
    * **`MANAGER` Role (Phase 2):** Cross-department control via `ManagerAgent : StaffAgent`.
    * **Scorecard Pillars:** **`F – S – C`** (*Food Quality*, *Speed & Service*, *Cleanliness & Condition*).
 
@@ -35,7 +35,7 @@
 
 * [ ] **Clarify `GS` & `HDT` + `CC`/`CP` mechanics:** Core task notes are captured in `prototype/index.html` and `SRS.md`, while exact expansions for `GS`/`HDT` and Unity station mini-game rules for `CC`/`CP` remain pending.
 * [ ] **Confirm MVP Station Scope (Months 1–3):** Decide whether MVP launches with all 14 fixed `StationCode`s or a core subset first.
-* [ ] **Grid Floorplan Layout (`TRỆT` – `LẦU`):** Provide rough spatial layout mapping entrance, `COUNTER`, stairs/dumbwaiter, one-way `KITCHEN`, and `TRỆT`/`LẦU` seating zones.
+* [ ] **Grid Floorplan Layout (`Ground Floor` – `Upper Floor`):** Provide rough spatial layout mapping entrance, `COUNTER`, stairs/dumbwaiter, one-way `KITCHEN`, and `Ground Floor` / `Upper Floor` seating zones.
 * [ ] **MVP Menu & `F – S – C` Formula:** Confirm 3–4 parody menu items and exact point weights/penalties.
 
 ---
@@ -46,3 +46,4 @@
 * `2026-11-28`: Locked `JoyChick 95` parody identity, Baby Chick Chef mascot, `VT323` typography, and interactive menu prototype (`prototype/index.html`).
 * `2026-11-28`: Standardized root `SRS.md` (English), promoted `DESIGN.md` to root (English), and added workspace `.agents/rules/` and `.agents/skills/`.
 * `2026-11-28`: Added root `AGENTS.md` and `MEMORY.md` for repository-wide agent instructions and public shared project state.
+* `2026-11-28`: Standardized all public station, floor, and daily-duty identifiers into English (`GROUND FLOOR`, `UPPER FLOOR`, `RICE/BURGER`, `FRIES`, `PARTY DECOR`).

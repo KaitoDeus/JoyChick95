@@ -15,7 +15,7 @@ Use this workflow after any project decision or implementation task to keep publ
 ## Steps
 
 1. **Audit Domain & Station Consistency:**
-   * Verify the 3 Crew departments (`COUNTER`, `DINING`, `KITCHEN`), 14 fixed `StationCode`s, 3 `DailyDutyType`s (`TRANG TRÍ TIỆC`, `2NDTC`, `MASCOT`), and locked `MANAGER` slot match across [`SRS.md`](../../../SRS.md), [`DESIGN.md`](../../../DESIGN.md), and [`prototype/index.html`](../../../prototype/index.html).
+   * Verify the 3 Crew departments (`COUNTER`, `DINING`, `KITCHEN`), 14 fixed `StationCode`s, 3 `DailyDutyType`s (`PARTY DECOR`, `2NDTC`, `MASCOT`), and locked `MANAGER` slot match across [`SRS.md`](../../../SRS.md), [`DESIGN.md`](../../../DESIGN.md), and [`prototype/index.html`](../../../prototype/index.html).
    * Keep unconfirmed abbreviations (`GS`, `HDT`, detailed `CC`/`CP` gameplay mechanics) flagged in **Section 8 (Open Questions)** unless explicitly confirmed by the user.
 2. **Enforce Copyright & Repo Privacy:**
    * Confirm zero real-world brand names, proprietary dish names, external addresses, private `docs/` links, or local machine paths appear in public files (`SRS.md`, `DESIGN.md`, `.agents/`).
