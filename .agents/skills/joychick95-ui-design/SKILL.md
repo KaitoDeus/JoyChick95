@@ -18,7 +18,7 @@ Use this skill whenever building or modifying UI screens, Pixel Art assets, Unit
 4. **No Invented Store Lore:** Keep internal codes (`GS`, `HDT`, `CC`, `CP`) faithful to user-confirmed operational notes without fabricating unconfirmed mechanics.
 
 ## Reference Documents
-* **[design.md](./design.md)** — Master visual design spec: 60–30–10 palette, hex tokens, typography scale, component styling, logo/mascot rules, and department color coding.
+* **[DESIGN.md](../../../DESIGN.md)** — Master visual design spec (English): 60–30–10 palette, hex tokens, typography scale, component styling, logo/mascot rules, and department color coding.
 * **[references/menu-flow.md](./references/menu-flow.md)** — Complete interactive Menu & Sub-screen flow (`Main Menu`, `PLAY` 2-step Dept/Station selection, `OPTION`, `CREDITS`, `QUIT`), bilingual `VI/EN` strings, and WebGL notes.
 
 ## Quick File Map
