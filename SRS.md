@@ -7,7 +7,7 @@
 | **Document ID** | `JC95-SRS-001` |
 | **Project Title** | **JoyChick 95** |
 | **Document Version** | `1.0` — Month 0 Baseline (Analysis & Specification prior to Unity coding) |
-| **Effective / Last Updated** | `2026-11-28` |
+| **Effective / Last Updated** | `2026-11-29` |
 | **Author / Solo Dev** | `KaitoDeus` |
 | **Target Technology** | Unity 2D (URP / C#) → WebGL on Custom Domain (Brotli `.br`) |
 | **Public Repository** | `https://github.com/KaitoDeus/JoyChick95` |
@@ -167,7 +167,7 @@ Reference shift parameters from the store shift roster:
 | ID | Station | Function Name | Detailed In-Game Workflow | Stage |
 | :--- | :--- | :--- | :--- | :--- |
 | `FR-CTR-01` | **`CA 1`**, **`CA 2`** | Greet, Order Entry & Payment | Perform *"Greet customers with a smile"*, take dine-in (`Ground Floor`/`Upper Floor`) or `TAKE HOME` orders from queues, collect payment, and emit `OrderTicket` to `KDS`. | `MVP` |
-| `FR-CTR-02` | **`TAKE HOME`** | Note Verification, Packing & Hand-off | Receive cooked food & drinks; perform *"Check notes / Cross off orders / Ensure all items"*, pack take-away bags, and hand off to take-home customers. | `MVP` |
+| `FR-CTR-02` | **`TAKE HOME`** | Note Verification, Packing & Hand-off | Receive cooked food & drinks; perform *"Check notes / Cross off orders / Ensure all items"* (always carrying a chest-clipped pen), pack take-away bags, and hand off to take-home customers. | `MVP` |
 | `FR-CTR-03` | **`SODA`** | Counter Beverage Prep | Scoop ice and dispense drinks matching `OrderTicket` types/quantities; pass to `CA 1`/`CA 2` or `TAKE HOME`. | `MVP` |
 | `FR-CTR-04` | **`CC`** | Counter Coordination & Completion Control | Perform *"Check Zalo / Monitor order completion"* to track Counter readiness; may dual-hat `PARTY DECOR` on party days *(detailed Unity mini-game/interaction pending confirmation)*. | `MVP` *(details pending)* |
 | `FR-CTR-05` | **`CP`** | `GS`, Quantity & Bill Note Check | Perform *"Check GS, Quantity / Bill notes"* during evening shift (`15.0–23.0`) to prevent order inaccuracies at peak load *(meaning of `GS` & mechanics pending confirmation)*. | `MVP` *(details pending)* |
@@ -180,8 +180,8 @@ Reference shift parameters from the store shift roster:
 
 | ID | Station | Function Name | Detailed In-Game Workflow | Stage |
 | :--- | :--- | :--- | :--- | :--- |
-| `FR-DIN-01` | **`GROUND FLOOR`** | Ground Floor Support & Clearing | Assist ground-floor guests, clear dirty trays (`Bus-clearing`) to unlock tables, wipe tables/floors, and refill condiment stations. | `MVP` |
-| `FR-DIN-02` | **`UPPER FLOOR`** | Upper Floor Support & Clearing | Assist upper-floor guests, clear dirty trays to free seating, maintain `C` cleanliness score, and support family/party tables. | `MVP` |
+| `FR-DIN-01` | **`GROUND FLOOR`** | Ground Floor Support & Clearing | Assist ground-floor guests, clear dirty trays (`Bus-clearing`) to unlock tables, sanitize/wipe tables with the 3-pouch utility belt (APS spray, white cloth, pink cloth), and refill condiment stations. | `MVP` |
+| `FR-DIN-02` | **`UPPER FLOOR`** | Upper Floor Support & Clearing | Assist upper-floor guests, clear dirty trays to free seating, sanitize/wipe tables with the 3-pouch utility belt, maintain `C` cleanliness score, and support family/party tables. | `MVP` |
 | `FR-DIN-03` | **`2NDTC`** *(Dynamic)* | Table-Side Care & Upselling | When `2NDTC` is scheduled, Crew patrols dining tables to assist seated guests and accept add-on side/drink orders for bonus revenue. | `Phase 2` |
 
 ### 3.5. `KITCHEN` Department (`FR-KIT`)
@@ -329,3 +329,7 @@ To prevent fabricating domain logic prior to wireframe layout and C# implementat
 | `2026-11-28` | Replaced all Mermaid code blocks with clean color-coded **StarUML-style PNG diagrams** (`assets/diagrams/en/`), reformatted tables and metadata to Microsoft Word document standard, and exported `docs/JoyChick95_SRS_EN.docx` & `docs/JoyChick95_SRS_VI.docx`. | Document Control, Tables, Sections `5`, `7`, `9` |
 | `2026-11-28` | Standardized all public station, floor, and daily-duty identifiers into English (`GROUND FLOOR`, `UPPER FLOOR`, `RICE/BURGER`, `FRIES`, `PARTY DECOR`) across `SRS.md`, `AGENTS.md`, `MEMORY.md`, `DESIGN.md`, `.agents/`, and StarUML diagrams. | Sections `1`–`9` |
 | `2026-11-28` | Updated [`prototype/index.html`](./prototype/index.html) and `menu-flow.md` with custom pixel-art department icons (`icon_chick`, `icon_counter`, `icon_dining`, `icon_kitchen`, `icon_lock`) and station canvas icons; removed obsolete local export notice from `SRS.md`. | Header, Section `9` |
+| `2026-11-29` | Designed and generated 16-bit pixel-art 3-view character turnaround sheets (`Down`/`Right`/`Up`) for `COUNTER`, `DINING`, and `KITCHEN` (`assets/characters/*`), documented in [`DESIGN.md`](./DESIGN.md) Section 2.3. | `DESIGN.md`, Section `9` |
+| `2026-11-29` | Revised `COUNTER` crew character models into Male & Female variants (full black cap + hairnet, red collared polo, no apron, black trousers/shoes, chest-clipped pen for `TAKE HOME`). | `DESIGN.md`, `FR-CTR-02`, Section `9` |
+| `2026-11-29` | Revised `DINING` crew character models into Male & Female variants (`dining_male_sheet.jpg`, `dining_female_sheet.jpg`: shared base uniform + 3-pouch belt holding APS spray bottle, white cloth, and pink cloth). | `DESIGN.md`, `FR-DIN-01/02`, Section `9` |
+| `2026-11-29` | Updated `KITCHEN` uniform specification to 2 tiers: Regular Crew (shared black cap/hairnet + red polo + gray apron with upper-right brand emblem) and Master Chef (white chef hat + white apron with brand emblem & Master Chef badge; generated [`kitchen_masterchef_male_sheet.jpg`](./assets/characters/kitchen_masterchef_male_sheet.jpg)). | `DESIGN.md`, Section `9` |

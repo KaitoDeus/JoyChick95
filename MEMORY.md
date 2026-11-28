@@ -1,6 +1,6 @@
 # JoyChick 95 — Shared Project Memory (`MEMORY.md`)
 
-* **Last Updated:** `2026-11-28`
+* **Last Updated:** `2026-11-29`
 * **Repository:** `https://github.com/KaitoDeus/JoyChick95`
 * **Canonical Docs:** [`AGENTS.md`](./AGENTS.md) · [`SRS.md`](./SRS.md) · [`DESIGN.md`](./DESIGN.md) · [`prototype/index.html`](./prototype/index.html)
 
@@ -48,3 +48,7 @@
 * `2026-11-28`: Added root `AGENTS.md` and `MEMORY.md` for repository-wide agent instructions and public shared project state.
 * `2026-11-28`: Standardized all public station, floor, and daily-duty identifiers into English (`GROUND FLOOR`, `UPPER FLOOR`, `RICE/BURGER`, `FRIES`, `PARTY DECOR`).
 * `2026-11-28`: Upgraded `prototype/index.html` and `menu-flow.md` with pixel-art department icon cards (`icon_chick.png`, `icon_counter.png`, `icon_dining.png`, `icon_kitchen.png`, `icon_lock.png`) and per-station pixel icons.
+* `2026-11-29`: Designed and generated 3-department 16-bit pixel-art character turnaround sheets (`assets/characters/counter_crew_sheet.jpg`, `dining_crew_sheet.jpg`, `kitchen_crew_sheet.jpg`) with distinct top-down headgear silhouettes and `DESIGN.md` palette colors.
+* `2026-11-29`: Revised `COUNTER` character sheets to Male & Female variants (`counter_male_sheet.jpg`, `counter_female_sheet.jpg`) with black full-coverage cap + hairnet, red polo, no apron, black trousers/shoes, and `TAKE HOME` chest pen.
+* `2026-11-29`: Revised `DINING` character sheets to Male & Female variants (`dining_male_sheet.jpg`, `dining_female_sheet.jpg`) keeping the same base uniform plus a 3-pouch waist belt (APS spray bottle, white cloth, pink cloth).
+* `2026-11-29`: Specified 2 `KITCHEN` character tiers (`Regular`: gray apron with upper-right JoyChick 95 emblem; `Master Chef`: white hat & white apron with emblem + Master Chef badge) and saved `kitchen_masterchef_male_sheet.jpg` (3 remaining Kitchen sheets paused on image quota limit).

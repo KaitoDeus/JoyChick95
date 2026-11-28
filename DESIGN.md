@@ -42,6 +42,19 @@
 | **`KITCHEN`** | `#47A89A` *(Mint Teal)* | One-way cooking stations (high contrast against golden fried chicken) |
 | **`MANAGER`** *(In Development)* | `#262123` / `#6A5E60` *(Locked Slate)* | Locked state on the `PLAY` department selector; reserved slot on floorplan |
 
+### 2.3. Crew Character Models & Silhouettes (3 MVP Departments)
+
+Each Crew department is designed with a **distinct top-down headgear silhouette** and department-accented apron so players can identify staff roles at a glance at `16×16` or `32×32` sprite scale (`Down`, `Up`, `Right`, with `Left` mirrored via `SpriteRenderer.flipX`):
+
+| Department | Headgear Silhouette | Uniform & Apron | Signature Prop / Sheet |
+| :--- | :--- | :--- | :--- |
+| **`COUNTER`** *(Male & Female)* | Full-coverage black service cap + black mesh hairnet (`#211314` / `#2A1D1B` / `#383539`; neat hairnet bun for Female) | Tucked **red collared polo shirt** (`#C93B2B` / `#8E2220`), **no apron**, black dress trousers, black shoes | Pen clipped on chest (`TAKE HOME` always carries a pen) + paper bag ([`counter_male_sheet.jpg`](./assets/characters/counter_male_sheet.jpg) · [`counter_female_sheet.jpg`](./assets/characters/counter_female_sheet.jpg)) |
+| **`DINING`** *(Male & Female)* | Full-coverage black service cap + black mesh hairnet (matching `COUNTER`; neat hairnet bun for Female) | Tucked **red collared polo shirt** (`#C93B2B` / `#8E2220`), **no apron**, black dress trousers & shoes, plus a **3-pouch utility waist belt** | Belt holds **APS sanitizer spray bottle + white wiping cloth + pink wiping cloth** + serving tray ([`dining_male_sheet.jpg`](./assets/characters/dining_male_sheet.jpg) · [`dining_female_sheet.jpg`](./assets/characters/dining_female_sheet.jpg)) |
+| **`KITCHEN` — Regular Crew** *(Male & Female)* | Full-coverage black service cap + black mesh hairnet (matching `COUNTER`/`DINING`) | Red collared polo, black trousers/shoes + **medium-gray full bib apron** (`#6E6A6D`/`#4A4648`) with the **JoyChick 95 Baby Chick Chef emblem** on the upper-right chest | Stainless steel frying tongs *(Male/Female sheets pending image quota reset)* |
+| **`KITCHEN` — Master Chef** *(Male & Female)* | Crisp **white chef hat** (`#FFF6E5`/`#E6D2B5`) with nape hairnet | Red collared polo, black trousers/shoes + **white full bib apron** (`#FFF6E5`/`#E6D2B5`) with the **JoyChick 95 emblem** on the upper-right chest and a **gold/red Master Chef badge** | Stainless steel frying tongs ([`kitchen_masterchef_male_sheet.jpg`](./assets/characters/kitchen_masterchef_male_sheet.jpg); Female sheet pending quota reset) |
+
+*(All character sprites strictly use `#211314` espresso-ink outlines and `#FFF6E5` warm butter-cream highlights instead of pure `#000000` / `#FFFFFF`.)*
+
 ---
 
 ## 3. Typography System (`VT323`)
