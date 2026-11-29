@@ -7,7 +7,7 @@
 | **Document ID** | `JC95-SRS-001` |
 | **Project Title** | **JoyChick 95** |
 | **Document Version** | `1.0` — Month 0 Baseline (Analysis & Specification prior to Unity coding) |
-| **Effective / Last Updated** | `2026-11-29` |
+| **Effective / Last Updated** | `2026-11-30` |
 | **Author / Solo Dev** | `KaitoDeus` |
 | **Target Technology** | Unity 2D (URP / C#) → WebGL on Custom Domain (Brotli `.br`) |
 | **Public Repository** | `https://github.com/KaitoDeus/JoyChick95` |
@@ -333,3 +333,6 @@ To prevent fabricating domain logic prior to wireframe layout and C# implementat
 | `2026-11-29` | Revised `COUNTER` crew character models into Male & Female variants (full black cap + hairnet, red collared polo, no apron, black trousers/shoes, chest-clipped pen for `TAKE HOME`). | `DESIGN.md`, `FR-CTR-02`, Section `9` |
 | `2026-11-29` | Revised `DINING` crew character models into Male & Female variants (`dining_male_sheet.jpg`, `dining_female_sheet.jpg`: shared base uniform + 3-pouch belt holding APS spray bottle, white cloth, and pink cloth). | `DESIGN.md`, `FR-DIN-01/02`, Section `9` |
 | `2026-11-29` | Updated `KITCHEN` uniform specification to 2 tiers: Regular Crew (shared black cap/hairnet + red polo + gray apron with upper-right brand emblem) and Master Chef (white chef hat + white apron with brand emblem & Master Chef badge; generated [`kitchen_masterchef_male_sheet.jpg`](./assets/characters/kitchen_masterchef_male_sheet.jpg)). | `DESIGN.md`, Section `9` |
+| `2026-11-30` | Completed the remaining 3 `KITCHEN` character turnaround sheets ([`kitchen_regular_male_sheet.jpg`](./assets/characters/kitchen_regular_male_sheet.jpg), [`kitchen_regular_female_sheet.jpg`](./assets/characters/kitchen_regular_female_sheet.jpg), [`kitchen_masterchef_female_sheet.jpg`](./assets/characters/kitchen_masterchef_female_sheet.jpg)), finalizing all 8 Crew model sheets across the 3 departments. | `DESIGN.md`, Section `9` |
+| `2026-11-30` | Regenerated both `KITCHEN` Master Chef sheets (`kitchen_masterchef_male_sheet.jpg`, `kitchen_masterchef_female_sheet.jpg`) to wear a **white peaked service cap + mesh hairnet** (replacing the chef toque). | `DESIGN.md`, Section `9` |
+| `2026-11-30` | Color-coded Ground Floor wireframe V2 (`assets/maps/floor1_ground_wireframe_v1.png`) and confirmed Floor 1 furniture/zones: red sofa benches, red backless stools, kids high chair, combined `COUNTER` zone (`ORDER`/`TAKE HOME`/`SODA`/`FILL SAUCE`), `SERVICE STATION`, `SINK`, `STAIR`, and `STAFF ONLY` back entrance & locker nook. | `DESIGN.md`, Section `9` |

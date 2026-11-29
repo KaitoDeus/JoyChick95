@@ -1,6 +1,6 @@
 # JoyChick 95 — Shared Project Memory (`MEMORY.md`)
 
-* **Last Updated:** `2026-11-29`
+* **Last Updated:** `2026-11-30`
 * **Repository:** `https://github.com/KaitoDeus/JoyChick95`
 * **Canonical Docs:** [`AGENTS.md`](./AGENTS.md) · [`SRS.md`](./SRS.md) · [`DESIGN.md`](./DESIGN.md) · [`prototype/index.html`](./prototype/index.html)
 
@@ -52,3 +52,6 @@
 * `2026-11-29`: Revised `COUNTER` character sheets to Male & Female variants (`counter_male_sheet.jpg`, `counter_female_sheet.jpg`) with black full-coverage cap + hairnet, red polo, no apron, black trousers/shoes, and `TAKE HOME` chest pen.
 * `2026-11-29`: Revised `DINING` character sheets to Male & Female variants (`dining_male_sheet.jpg`, `dining_female_sheet.jpg`) keeping the same base uniform plus a 3-pouch waist belt (APS spray bottle, white cloth, pink cloth).
 * `2026-11-29`: Specified 2 `KITCHEN` character tiers (`Regular`: gray apron with upper-right JoyChick 95 emblem; `Master Chef`: white hat & white apron with emblem + Master Chef badge) and saved `kitchen_masterchef_male_sheet.jpg` (3 remaining Kitchen sheets paused on image quota limit).
+* `2026-11-30`: Generated and saved the remaining 3 `KITCHEN` character sheets (`kitchen_regular_male_sheet.jpg`, `kitchen_regular_female_sheet.jpg`, `kitchen_masterchef_female_sheet.jpg`), completing all 8 Male/Female Crew model sheets.
+* `2026-11-30`: Updated both `KITCHEN` Master Chef sheets (`kitchen_masterchef_male_sheet.jpg`, `kitchen_masterchef_female_sheet.jpg`) to use a white peaked service cap + mesh hairnet.
+* `2026-11-30`: Color-coded Ground Floor wireframe (`assets/maps/floor1_ground_wireframe_v1.png`) and locked Floor 1 object definitions (red sofa benches, red backless stools, kids high chair, `COUNTER` zone, `STAFF ONLY` back door & lockers, `SERVICE STATION`, `SINK`, `STAIR`).
