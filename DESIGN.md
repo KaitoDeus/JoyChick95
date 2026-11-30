@@ -38,7 +38,7 @@
 | Department | Accent Border / Badge | Usage in UI & Multi-Floor Wireframes |
 | :--- | :---: | :--- |
 | **`COUNTER`** | `#C93B2B` *(Brick Red)* + `#F2A93B` | Front-of-house ordering, cashiers, drinks, and take-home packing |
-| **`DINING`** | `#F2A93B` *(Honey Gold)* | `Ground Floor` and `Upper Floor` guest seating & clearing *(note: dining sofa benches, backless stools, and the 3 long sofa-table sets near the Ground Floor entrance use Brick Red `#C93B2B`; all other dining chairs use Wood-Gold `#D49A45` / `#9B6218`)* |
+| **`DINING`** | `#F2A93B` *(Honey Gold)* | `Ground Floor` and `Upper Floor` guest seating & clearing *(note: dining sofa benches, backless stools, and the 3 long 4p sofa-booth sets along the bottom wall of both floors use Brick Red `#C93B2B`; the 2 chairs at the bottom-left round table on `Upper Floor` use Leaf Green `#4D9E63` / `#2E6B40`; all other dining chairs use Wood-Gold `#D49A45` / `#9B6218`)* |
 | **`KITCHEN`** | `#47A89A` *(Mint Teal)* | One-way cooking stations (high contrast against golden fried chicken) |
 | **`MANAGER`** *(In Development)* | `#262123` / `#6A5E60` *(Locked Slate)* | Locked state on the `PLAY` department selector; reserved slot on floorplan |
 
