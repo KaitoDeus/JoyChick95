@@ -1,6 +1,6 @@
 # JoyChick 95 — Shared Project Memory (`MEMORY.md`)
 
-* **Last Updated:** `2026-12-01`
+* **Last Updated:** `2026-12-02`
 * **Repository:** `https://github.com/KaitoDeus/JoyChick95`
 * **Canonical Docs:** [`AGENTS.md`](./AGENTS.md) · [`SRS.md`](./SRS.md) · [`DESIGN.md`](./DESIGN.md) · [`prototype/index.html`](./prototype/index.html)
 
@@ -59,3 +59,5 @@
 * `2026-11-30`: Provisionally finalized Upper Floor wireframe (`assets/maps/floor2_upper_wireframe_v1.png`) with `3x 4p Booth` red sofas, Leaf Green chairs at the bottom-left round table, 3-seat round table tucked against `PARTY ROOM`, elongated left wing with corner `FILL SAUCE` near `STAIR`/`LAB`, `DRY STORAGE ROOM` shown as an enclosed room with `Door`, expanded dining walkways, and a balanced top utility corridor.
 * `2026-12-01`: Created `PARTY ROOM` interior wireframe (`assets/maps/party_room_wireframe_v1.png`) featuring 2 speakers, 2-way sliding `Party Door`, `PARTY DECOR BANNER`, `STORAGE NOOK`, `LOVE TABLE (Cake, Gift & Props)`, and brown square tables with pink/green backless round sofa stools in a compact layout.
 * `2026-12-01`: Added `PARTY ROOM` 10+ guests U-shape banquet variant (`assets/maps/party_room_u_shape_v1.png`) with 13 brown square tables in a U-shape and 15 outer pink/green backless round sofa stools.
+* `2026-12-01`: Drafted `DRY STORAGE ROOM` interior wireframe (`assets/maps/dry_storage_wireframe_v1.png`) featuring 5 dry-goods racks and a vestibule corridor with `DOOR 1 (KEY)`, `OUTSIDE WINDOW`, and `DOOR 2 (KEY)`.
+* `2026-12-02`: Completed full-scale English `KITCHEN` wireframe V2 (`assets/maps/kitchen_wireframe_v1.png`) matching sketch proportions with `WALK-IN FREEZER`, `MOP SINK`/`PREP NOOK`, 3-bay wash zone, `UTENSIL/TRAY RACK`, `OFFICE` + `BREAKER PANEL` + `PREP/EQUIP COUNTER`, `JACK TABLE`, `SHELF RACK 1–2`, `THAWING CABINET`, 2 `NOODLE STOVE`s, split `RICE/BURGER PREP` & `NOODLE PREP`, `BREADING TABLE`, 4+2 fryers, rice cookers, `PC PASS-THROUGH` to `CP`, and 4 floor drains (`DRAIN 1–4`).

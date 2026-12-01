@@ -7,7 +7,7 @@
 | **Document ID** | `JC95-SRS-001` |
 | **Project Title** | **JoyChick 95** |
 | **Document Version** | `1.0` — Month 0 Baseline (Analysis & Specification prior to Unity coding) |
-| **Effective / Last Updated** | `2026-12-01` |
+| **Effective / Last Updated** | `2026-12-02` |
 | **Author / Solo Dev** | `KaitoDeus` |
 | **Target Technology** | Unity 2D (URP / C#) → WebGL on Custom Domain (Brotli `.br`) |
 | **Public Repository** | `https://github.com/KaitoDeus/JoyChick95` |
@@ -340,3 +340,5 @@ To prevent fabricating domain logic prior to wireframe layout and C# implementat
 | `2026-11-30` | Provisionally finalized Upper Floor (Floor 2) wireframe (`assets/maps/floor2_upper_wireframe_v1.png`): converted bottom row to `3x 4p Booth` red sofas, updated bottom-left round-table chairs to Leaf Green (`#4D9E63`), tucked 3-seat round table against `PARTY ROOM`, elongated the left wing with a corner `FILL SAUCE` station near `STAIR`/`LAB`, represented `DRY STORAGE ROOM` as an enclosed room with `Door`, expanded dining walkways, and balanced the top utility corridor. | `DESIGN.md`, Section `9` |
 | `2026-12-01` | Created `PARTY ROOM` interior wireframe (`assets/maps/party_room_wireframe_v1.png`) for Phase 2: 2 speakers, 2-way sliding `Party Door`, `PARTY DECOR BANNER`, `Balloons`/`Decor Props`, balloon/pump/letter `STORAGE NOOK`, `LOVE TABLE (Cake, Gift & Props)`, and 5 paired brown square tables with pink/green backless round sofa stools in a compact ~50%-narrowed layout. | Section `9` |
 | `2026-12-01` | Added `PARTY ROOM` 10+ guests U-shape banquet variant (`assets/maps/party_room_u_shape_v1.png`) keeping the same room shell/props while reconfiguring the brown square tables into a 13-table U-shape surrounded by 15 pink/green backless round sofa stools. | Section `9` |
+| `2026-12-01` | Drafted `DRY STORAGE ROOM` interior wireframe (`assets/maps/dry_storage_wireframe_v1.png`) on Floor 2: 5 dry-goods racks (wall-mounted + center island with walkable loops) and a right-side vestibule corridor with `DOOR 1 (KEY)`, `OUTSIDE WINDOW`, and `DOOR 2 (KEY)`. | Section `9` |
+| `2026-12-02` | Completed full-scale English `KITCHEN` wireframe V2 (`assets/maps/kitchen_wireframe_v1.png`) matching the user's sketch proportions: `WALK-IN FREEZER`, `STAFF ONLY` utility nook, `MOP SINK`, `PREP NOOK`, `BACK UP TABLE 1`, 3-bay sink (`Sanitize`/`Wash & Rinse`/`Pre-Rinse`), `DISHWASHER`, `UTENSIL / TRAY RACK`, `COUNTER SUPPLY`, `SAUCE CABINET`, `CHICKEN FRIDGE`, `HAND WASH`, `OFFICE` + `BREAKER PANEL` + `PREP / EQUIP COUNTER`, `JACK TABLE`, `SHELF RACK 1–2`, `TO COUNTER`, `THAWING CABINET`, 2 `NOODLE STOVE`s, `BACK UP TABLE 2` + `VEGGIE SINK & PREP`, `FRIES FREEZER`, split `RICE/BURGER PREP` & `NOODLE PREP`, `BREADING TABLE`, `FRYER 1–4` + `SMALL FRYER 1–2`, rice pots, `PC PASS-THROUGH`, and all 4 floor drains (`DRAIN 1–4`). | Section `9` |
