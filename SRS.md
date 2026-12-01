@@ -7,7 +7,7 @@
 | **Document ID** | `JC95-SRS-001` |
 | **Project Title** | **JoyChick 95** |
 | **Document Version** | `1.0` — Month 0 Baseline (Analysis & Specification prior to Unity coding) |
-| **Effective / Last Updated** | `2026-11-30` |
+| **Effective / Last Updated** | `2026-12-01` |
 | **Author / Solo Dev** | `KaitoDeus` |
 | **Target Technology** | Unity 2D (URP / C#) → WebGL on Custom Domain (Brotli `.br`) |
 | **Public Repository** | `https://github.com/KaitoDeus/JoyChick95` |
@@ -337,4 +337,6 @@ To prevent fabricating domain logic prior to wireframe layout and C# implementat
 | `2026-11-30` | Regenerated both `KITCHEN` Master Chef sheets (`kitchen_masterchef_male_sheet.jpg`, `kitchen_masterchef_female_sheet.jpg`) to wear a **white peaked service cap + mesh hairnet** (replacing the chef toque). | `DESIGN.md`, Section `9` |
 | `2026-11-30` | Color-coded Ground Floor wireframe V2 (`assets/maps/floor1_ground_wireframe_v1.png`) and confirmed Floor 1 furniture/zones: red sofa benches, red backless stools, kids high chair, combined `COUNTER` zone (`ORDER`/`TAKE HOME`/`SODA`/`FILL SAUCE`), `SERVICE STATION`, `SINK`, `STAIR`, and `STAFF ONLY` back entrance & locker nook. | `DESIGN.md`, Section `9` |
 | `2026-11-30` | Restructured and color-coded Upper Floor (Floor 2) wireframe (`assets/maps/floor2_upper_wireframe_v1.png`) including `Dry Storage`, `SERVICE STATION`, `SINK`, `Kids Chair`, `STAIR`, locked `LAB`, `FIRE EXT.`, `Toilet Female/Male`, `TOOL ROOM`, and Phase-2 `PARTY ROOM`. | Section `9` |
-| `2026-11-30` | Provisionally finalized Upper Floor (Floor 2) wireframe (`assets/maps/floor2_upper_wireframe_v1.png`): converted bottom row to `3x 4p Booth` red sofas, updated bottom-left round-table chairs to Leaf Green (`#4D9E63`), tucked 3-seat round table against `PARTY ROOM`, elongated the left wing with a corner `FILL SAUCE` station near `STAIR`/`LAB`, expanded dining walkways, and balanced the top utility corridor. | `DESIGN.md`, Section `9` |
+| `2026-11-30` | Provisionally finalized Upper Floor (Floor 2) wireframe (`assets/maps/floor2_upper_wireframe_v1.png`): converted bottom row to `3x 4p Booth` red sofas, updated bottom-left round-table chairs to Leaf Green (`#4D9E63`), tucked 3-seat round table against `PARTY ROOM`, elongated the left wing with a corner `FILL SAUCE` station near `STAIR`/`LAB`, represented `DRY STORAGE ROOM` as an enclosed room with `Door`, expanded dining walkways, and balanced the top utility corridor. | `DESIGN.md`, Section `9` |
+| `2026-12-01` | Created `PARTY ROOM` interior wireframe (`assets/maps/party_room_wireframe_v1.png`) for Phase 2: 2 speakers, 2-way sliding `Party Door`, `PARTY DECOR BANNER`, `Balloons`/`Decor Props`, balloon/pump/letter `STORAGE NOOK`, `LOVE TABLE (Cake, Gift & Props)`, and 5 paired brown square tables with pink/green backless round sofa stools in a compact ~50%-narrowed layout. | Section `9` |
+| `2026-12-01` | Added `PARTY ROOM` 10+ guests U-shape banquet variant (`assets/maps/party_room_u_shape_v1.png`) keeping the same room shell/props while reconfiguring the brown square tables into a 13-table U-shape surrounded by 15 pink/green backless round sofa stools. | Section `9` |

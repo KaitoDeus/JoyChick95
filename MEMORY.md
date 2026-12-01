@@ -1,6 +1,6 @@
 # JoyChick 95 — Shared Project Memory (`MEMORY.md`)
 
-* **Last Updated:** `2026-11-30`
+* **Last Updated:** `2026-12-01`
 * **Repository:** `https://github.com/KaitoDeus/JoyChick95`
 * **Canonical Docs:** [`AGENTS.md`](./AGENTS.md) · [`SRS.md`](./SRS.md) · [`DESIGN.md`](./DESIGN.md) · [`prototype/index.html`](./prototype/index.html)
 
@@ -56,4 +56,6 @@
 * `2026-11-30`: Updated both `KITCHEN` Master Chef sheets (`kitchen_masterchef_male_sheet.jpg`, `kitchen_masterchef_female_sheet.jpg`) to use a white peaked service cap + mesh hairnet.
 * `2026-11-30`: Color-coded Ground Floor wireframe (`assets/maps/floor1_ground_wireframe_v1.png`) and locked Floor 1 object definitions (red sofa benches, red backless stools, kids high chair, `COUNTER` zone, `STAFF ONLY` back door & lockers, `SERVICE STATION`, `SINK`, `STAIR`).
 * `2026-11-30`: Restructured and color-coded Upper Floor wireframe (`assets/maps/floor2_upper_wireframe_v1.png`) with `Dry Storage`, `SERVICE STATION`, `SINK`, `STAIR`, locked `LAB`, `FIRE EXT.`, `Toilet Female/Male`, `TOOL ROOM`, and Phase-2 `PARTY ROOM`.
-* `2026-11-30`: Provisionally finalized Upper Floor wireframe (`assets/maps/floor2_upper_wireframe_v1.png`) with `3x 4p Booth` red sofas, Leaf Green chairs at the bottom-left round table, 3-seat round table tucked against `PARTY ROOM`, elongated left wing with corner `FILL SAUCE` near `STAIR`/`LAB`, expanded dining walkways, and a balanced top utility corridor.
+* `2026-11-30`: Provisionally finalized Upper Floor wireframe (`assets/maps/floor2_upper_wireframe_v1.png`) with `3x 4p Booth` red sofas, Leaf Green chairs at the bottom-left round table, 3-seat round table tucked against `PARTY ROOM`, elongated left wing with corner `FILL SAUCE` near `STAIR`/`LAB`, `DRY STORAGE ROOM` shown as an enclosed room with `Door`, expanded dining walkways, and a balanced top utility corridor.
+* `2026-12-01`: Created `PARTY ROOM` interior wireframe (`assets/maps/party_room_wireframe_v1.png`) featuring 2 speakers, 2-way sliding `Party Door`, `PARTY DECOR BANNER`, `STORAGE NOOK`, `LOVE TABLE (Cake, Gift & Props)`, and brown square tables with pink/green backless round sofa stools in a compact layout.
+* `2026-12-01`: Added `PARTY ROOM` 10+ guests U-shape banquet variant (`assets/maps/party_room_u_shape_v1.png`) with 13 brown square tables in a U-shape and 15 outer pink/green backless round sofa stools.
