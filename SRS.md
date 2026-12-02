@@ -7,7 +7,7 @@
 | **Document ID** | `JC95-SRS-001` |
 | **Project Title** | **JoyChick 95** |
 | **Document Version** | `1.0` — Month 0 Baseline (Analysis & Specification prior to Unity coding) |
-| **Effective / Last Updated** | `2026-12-02` |
+| **Effective / Last Updated** | `2026-12-03` |
 | **Author / Solo Dev** | `KaitoDeus` |
 | **Target Technology** | Unity 2D (URP / C#) → WebGL on Custom Domain (Brotli `.br`) |
 | **Public Repository** | `https://github.com/KaitoDeus/JoyChick95` |
@@ -342,3 +342,4 @@ To prevent fabricating domain logic prior to wireframe layout and C# implementat
 | `2026-12-01` | Added `PARTY ROOM` 10+ guests U-shape banquet variant (`assets/maps/party_room_u_shape_v1.png`) keeping the same room shell/props while reconfiguring the brown square tables into a 13-table U-shape surrounded by 15 pink/green backless round sofa stools. | Section `9` |
 | `2026-12-01` | Drafted `DRY STORAGE ROOM` interior wireframe (`assets/maps/dry_storage_wireframe_v1.png`) on Floor 2: 5 dry-goods racks (wall-mounted + center island with walkable loops) and a right-side vestibule corridor with `DOOR 1 (KEY)`, `OUTSIDE WINDOW`, and `DOOR 2 (KEY)`. | Section `9` |
 | `2026-12-02` | Completed full-scale English `KITCHEN` wireframe V2 (`assets/maps/kitchen_wireframe_v1.png`) matching the user's sketch proportions: `WALK-IN FREEZER`, `STAFF ONLY` utility nook, `MOP SINK`, `PREP NOOK`, `BACK UP TABLE 1`, 3-bay sink (`Sanitize`/`Wash & Rinse`/`Pre-Rinse`), `DISHWASHER`, `UTENSIL / TRAY RACK`, `COUNTER SUPPLY`, `SAUCE CABINET`, `CHICKEN FRIDGE`, `HAND WASH`, `OFFICE` + `BREAKER PANEL` + `PREP / EQUIP COUNTER`, `JACK TABLE`, `SHELF RACK 1–2`, `TO COUNTER`, `THAWING CABINET`, 2 `NOODLE STOVE`s, `BACK UP TABLE 2` + `VEGGIE SINK & PREP`, `FRIES FREEZER`, split `RICE/BURGER PREP` & `NOODLE PREP`, `BREADING TABLE`, `FRYER 1–4` + `SMALL FRYER 1–2`, rice pots, `PC PASS-THROUGH`, and all 4 floor drains (`DRAIN 1–4`). | Section `9` |
+| `2026-12-03` | Refined `KITCHEN` wireframe (`assets/maps/kitchen_wireframe_v1.png`): opened the South-facing `TO COUNTER (Floor 1)` passage through the bottom wall, converted `STAFF ONLY` into a wall door, centered the `WALK-IN FREEZER` door, detailed the top-left utility nook with `UR SINK`, `DRAIN`, and enclosed `STAFF ROOM` (door, hooks, 3 lockers), removed `WALL / UNUSED`, stretched `BREAKER PANEL` across the full width above `OFFICE` with a left-side pull door (`Pull <->`), placed `HAND WASH` + `PREP / EQUIP COUNTER` above `BREAKER PANEL`, and expanded spacing between all objects. | Section `9` |

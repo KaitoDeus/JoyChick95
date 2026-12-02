@@ -1,6 +1,6 @@
 # JoyChick 95 — Shared Project Memory (`MEMORY.md`)
 
-* **Last Updated:** `2026-12-02`
+* **Last Updated:** `2026-12-03`
 * **Repository:** `https://github.com/KaitoDeus/JoyChick95`
 * **Canonical Docs:** [`AGENTS.md`](./AGENTS.md) · [`SRS.md`](./SRS.md) · [`DESIGN.md`](./DESIGN.md) · [`prototype/index.html`](./prototype/index.html)
 
@@ -61,3 +61,4 @@
 * `2026-12-01`: Added `PARTY ROOM` 10+ guests U-shape banquet variant (`assets/maps/party_room_u_shape_v1.png`) with 13 brown square tables in a U-shape and 15 outer pink/green backless round sofa stools.
 * `2026-12-01`: Drafted `DRY STORAGE ROOM` interior wireframe (`assets/maps/dry_storage_wireframe_v1.png`) featuring 5 dry-goods racks and a vestibule corridor with `DOOR 1 (KEY)`, `OUTSIDE WINDOW`, and `DOOR 2 (KEY)`.
 * `2026-12-02`: Completed full-scale English `KITCHEN` wireframe V2 (`assets/maps/kitchen_wireframe_v1.png`) matching sketch proportions with `WALK-IN FREEZER`, `MOP SINK`/`PREP NOOK`, 3-bay wash zone, `UTENSIL/TRAY RACK`, `OFFICE` + `BREAKER PANEL` + `PREP/EQUIP COUNTER`, `JACK TABLE`, `SHELF RACK 1–2`, `THAWING CABINET`, 2 `NOODLE STOVE`s, split `RICE/BURGER PREP` & `NOODLE PREP`, `BREADING TABLE`, 4+2 fryers, rice cookers, `PC PASS-THROUGH` to `CP`, and 4 floor drains (`DRAIN 1–4`).
+* `2026-12-03`: Refined `KITCHEN` wireframe (`assets/maps/kitchen_wireframe_v1.png`) with an unblocked South-facing `TO COUNTER` passage, `STAFF ONLY DOOR`, centered `WALK-IN FREEZER` door, `UR SINK`, single confirmed `DRAIN`, enclosed `STAFF ROOM` (hooks + 3 lockers), full-width `BREAKER PANEL` above `OFFICE` (left-side `Pull <->` door) topped by `HAND WASH` + `PREP / EQUIP COUNTER`, and wider spacing across all objects.
