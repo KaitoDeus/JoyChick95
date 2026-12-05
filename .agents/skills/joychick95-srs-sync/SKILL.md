@@ -19,9 +19,9 @@ Use this workflow after any project decision or implementation task to keep publ
    * Keep unconfirmed abbreviations (`GS`, `HDT`, detailed `CC`/`CP` gameplay mechanics) flagged in **Section 8 (Open Questions)** unless explicitly confirmed by the user.
 2. **Enforce Copyright & Repo Privacy:**
    * Confirm zero real-world brand names, proprietary dish names, external addresses, private `docs/` links, or local machine paths appear in public files (`SRS.md`, `DESIGN.md`, `.agents/`).
-3. **Update Public English `SRS.md` & Local Vietnamese Copy:**
+3. **Update Public English `SRS.md`, `HISTORY.md` & Local Vietnamese Copy:**
    * Update canonical English [`SRS.md`](../../../SRS.md) at the repository root and mirror the semantic update to local `docs/SRS.md` (git-ignored) when present.
-   * Update `Last Updated` at the top and append a row to **Section 9 (Document Changelog)**.
+   * Update `Last Updated` at the top, append a row to **Section 9 (Document Changelog)**, and prepend the dated milestone summary to [`HISTORY.md`](../../../HISTORY.md).
 4. **Sync Visual Spec if UI/Colors Changed:**
    * Mirror any palette, typography (`VT323`), or component changes in [`DESIGN.md`](../../../DESIGN.md).
 
