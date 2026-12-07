@@ -10,13 +10,21 @@
 
 | Phase | Period | Key Deliverables Reached | Status |
 | :--- | :--- | :--- | :--- |
-| **Month 0 — Analysis, UI Prototype & BA Architecture** | `2026-11-28` – `2026-12-05` | Canonical `SRS.md`, `DESIGN.md`, interactive `prototype/index.html` (`VT323`), 8 Crew character turnaround sheets, 6 multi-floor map wireframes, 9 StarUML + 4 BPMN 2.0 diagrams, full Senior BA Suite (`PRD.md`, `FRD.md`, `USER_STORIES.md`, `BPMN.md`), and GitHub governance (`CONTRIBUTING.md`, `LICENSE`, `SECURITY.md`). | **Near Exit Gate** *(pending `OQ-01..04` confirmation)* |
+| **Month 0 — Analysis, UI Prototype & BA Architecture** | `2026-11-28` – `2026-12-07` | Canonical `SRS.md`, `DESIGN.md`, interactive `prototype/index.html` + playable 5-map `prototype/gameplay.html` (`VT323`), 8 Crew character sheets + transparent sprite strips (`prototype/assets/sprites/*`), 6 multi-floor map wireframes, 9 StarUML + 4 BPMN 2.0 diagrams, full Senior BA Suite (`PRD.md`, `FRD.md`, `USER_STORIES.md`, `BPMN.md`), and GitHub governance (`CONTRIBUTING.md`, `LICENSE`, `SECURITY.md`). | **Near Exit Gate** *(pending `OQ-01..04` confirmation)* |
 | **Months 1–3 — Unity 2D URP `MVP`** | Planned | Single-scene `Floor 1` + `Floor 2`, 3 Crew departments, `NavMeshPlus` + `TaskQueueManager`, `PressureFryerFSM`, `Holding Time`, `IndexedDB` + monthly WebGL Brotli smoke builds (`≤ 40 MB`). | **Scheduled** |
 | **Months 4–6 — `Phase 2` & Custom Domain Launch** | Planned | `DailyDutyType` (`PARTY DECOR`, `2NDTC`, `MASCOT`), `<10`/`>=10` `PARTY ROOM`, HCMC Events (Rain, Kiosk, 3PL Delivery, Audit), `MANAGER` unlock & P&L, Custom Domain launch. | **Scheduled** |
 
 ---
 
 ## Detailed Chronological History *(Newest First)*
+
+### `2026-12-07` — Playable 2D Top-Down 5-Map Gameplay Prototype & Extracted Sprites
+* Extracted clean transparent 3-pose (`Down | Right | Up`, `192×96` px) PNG sprite strips for all 8 Crew models into `prototype/assets/sprites/` (`counter_male/female`, `dining_male/female`, `kitchen_regular_male/female`, `kitchen_masterchef_male/female`), preserving white aprons/caps and crisp pixel edges.
+* Built interactive 16:9 HTML5 Canvas gameplay prototype ([`prototype/gameplay.html`](./prototype/gameplay.html)) implementing all 5 connected wireframe spaces:
+  * **Maps & Live Variant:** `Floor 1` (Counter Zone, `FILL SAUCE`, `STAIR`, Dining), `Kitchen` (`BREAKER PANEL Pull <->`, `STAFF ROOM`, `WALK-IN FREEZER`, `3-Bay Sink`, `FRYER 1–4`, `NOODLE STOVE 1–2`, `PC PASS-THROUGH`), `Floor 2` (`LAB` locked, `SERVICE STATION`, `DRY STORAGE DOOR`, `TOOL ROOM`, `PARTY DOOR`), `Dry Storage` (5 racks + `DOOR 1/2 (KEY)`), and `Party Room` with live toggle between `<10` Standard and `>=10` 13-table U-Shape layouts.
+  * **Systems:** Y-Sort depth rendering, AABB collision, cross-map doors/stairs teleportation, `WASD`/Arrow/Touch D-pad movement, `E`/`Space` interactive station loops (`F–S–C`, `Waste`, Fryer timer/toss/burn, Hot-Holding countdown), live character sprite switching, and patrolling AI Crew.
+* Wired direct launch integration into [`prototype/index.html`](./prototype/index.html) (toolbar shortcut pill + `START SHIFT` Screen `1C` CTA forwarding `?dept=&station=&lang=&map=`), and locked Screen `1C` floor assignment so `COUNTER` and `KITCHEN` always stay fixed on `Ground Floor` (`Floor 1`), while only `DINING` selects between `Ground Floor` and `Upper Floor`.
+* Designed [`assets/ui/key_mapping_wireframe_v1.png`](./assets/ui/key_mapping_wireframe_v1.png) and implemented shared `event.code` Key Mapping ([`prototype/assets/keybinds.js`](./prototype/assets/keybinds.js)) across `OPTIONS` (`ĐỔI PHÍM ▶` / `KEY MAPPING ▶` in [`prototype/index.html`](./prototype/index.html)) and gameplay (`KEYS` bar pill + Pause menu in [`prototype/gameplay.html`](./prototype/gameplay.html)) with Primary/Alt slots, conflict auto-swap, reserved-key guard, `LocalStorage` sync, and dynamic world/HUD key prompts.
 
 ### `2026-12-05` — GitHub Community Health, Security Policy & Project History
 * Added repository governance and community standard files at root:

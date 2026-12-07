@@ -318,33 +318,34 @@
     .opt-group {
       background: #221615;
       border: 2px solid #4A322C;
-      padding: 8px 14px;
-      margin-bottom: 8px;
+      padding: 5px 12px;
+      margin-bottom: 5px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 3px;
     }
     .opt-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      font-size: 19px;
-      line-height: 1.15;
+      gap: 10px;
+      font-size: 17px;
+      line-height: 1.08;
     }
+    #scr-option .px-btn { padding: 2px 11px; font-size: 18px; }
     input[type="range"] { flex: 1; accent-color: var(--gold); cursor: pointer; }
 
     /* Subtitle Preview Bar */
     .sub-bar {
       position: absolute;
       left: 50%;
-      bottom: 10px;
+      bottom: 6px;
       transform: translateX(-50%);
       background: rgba(20, 12, 13, 0.88);
       border: 2px solid var(--gold);
       color: var(--cream);
-      padding: 3px 14px;
-      font-size: 18px;
+      padding: 1px 12px;
+      font-size: 16px;
       pointer-events: none;
       z-index: 30;
     }
@@ -380,6 +381,7 @@
       <strong class="px-font" style="color:var(--gold)">JoyChick 95 Prototype</strong>
       <button class="pill active" id="mode-interactive" onclick="setMode('interactive')" data-i18n="modeInter">Chế độ Tương tác</button>
       <button class="pill" id="mode-gallery" onclick="setMode('gallery')" data-i18n="modeGallery">Xem 5 Ảnh Mockup Gốc</button>
+      <a class="pill" id="lnk-gameplay" href="gameplay.html" style="text-decoration:none;border-color:var(--mint);color:var(--mint);" data-i18n="modeGameplay">▶ Chơi thử Gameplay (5 Map)</a>
     </div>
     <div class="pill-group" id="quick-jumps">
       <span style="color:var(--cream-dim)" data-i18n="quickJump">Nhảy nhanh:</span>
@@ -487,24 +489,21 @@
           <img id="shift-dept-img" src="assets/icon_counter.png" alt="" style="height:68px;width:auto;image-rendering:pixelated;flex-shrink:0;" />
           <div style="flex:1;">
             <div id="shift-desc" style="font-size:19px;line-height:1.25;"></div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
-              <div style="background:#2F201E;border:2px solid var(--red);padding:6px 10px;">
-                <strong class="px-font" style="color:var(--gold);font-size:19px;" data-i18n="shiftF1Title">TẦNG TRỆT</strong>
-                <div style="font-size:16px;color:var(--cream-dim);" data-i18n="shiftF1Desc">COUNTER • Sảnh • Bếp</div>
-              </div>
-              <div style="background:#2F201E;border:2px solid var(--gold);padding:6px 10px;">
-                <strong class="px-font" style="color:var(--gold);font-size:19px;" data-i18n="shiftF2Title">TẦNG LẦU</strong>
-                <div style="font-size:16px;color:var(--cream-dim);" data-i18n="shiftF2Desc">DINING Lầu • MANAGER (khóa)</div>
-              </div>
+            <div id="shift-zone-card" style="background:#2F201E;border:2px solid var(--red);padding:8px 12px;margin-top:10px;">
+              <strong id="shift-zone-title" class="px-font" style="color:var(--gold);font-size:20px;">TẦNG TRỆT (Cố định)</strong>
+              <div id="shift-zone-desc" style="font-size:17px;color:var(--cream-dim);">Khu vực COUNTER luôn làm việc tại Tầng Trệt.</div>
             </div>
           </div>
+        </div>
+        <div style="margin-top:12px;display:flex;justify-content:flex-end;">
+          <a id="btn-launch-gameplay" class="px-btn btn-mint" href="gameplay.html" style="text-decoration:none;display:inline-flex;align-items:center;font-size:20px;" data-i18n="btnEnterPlayable">▶ VÀO CA CHƠI THỬ (2D TOP-DOWN) →</a>
         </div>
       </div>
     </div>
 
     <!-- SCREEN 2: OPTION -->
     <div id="scr-option" class="overlay hidden">
-      <div class="px-panel" style="max-width:580px;padding:14px 16px;">
+      <div class="px-panel" style="max-width:580px;padding:10px 14px;">
         <div class="panel-head">
           <h2 class="px-font panel-title" data-i18n="optTitle">CÀI ĐẶT</h2>
           <button class="px-btn btn-brown" onclick="go('menu')">✕</button>
@@ -545,6 +544,10 @@
           <div class="opt-row">
             <span data-i18n="lblWin">Chế độ màn hình</span>
             <button id="btn-win" class="px-btn btn-brown" onclick="cycleWin()">◀ Không viền ▶</button>
+          </div>
+          <div class="opt-row">
+            <span data-i18n="lblKeybinds">Điều khiển / Phím tắt</span>
+            <button id="btn-keybinds" class="px-btn btn-brown" style="border-color:var(--mint);color:var(--gold);" onclick="openKeybinds()" data-i18n="btnKeybinds">ĐỔI PHÍM ▶</button>
           </div>
         </div>
 
@@ -614,13 +617,14 @@
 
   <!-- GALLERY OF 5 GENERATED CONCEPT MOCKUPS -->
   <div id="gallery-stage" class="gallery-grid hidden">
-    <div class="gallery-card"><img src="assets/menu_main.jpg" alt="Main Menu" /><div><strong>1. Main Menu</strong> (assets/menu_main.jpg)</div></div>
-    <div class="gallery-card"><img src="assets/menu_play.jpg" alt="Play Select Dept" /><div><strong>2. Play → Chọn Bộ Phận</strong> (assets/menu_play.jpg)</div></div>
-    <div class="gallery-card"><img src="assets/menu_option.jpg" alt="Option" /><div><strong>3. Option</strong> (assets/menu_option.jpg)</div></div>
-    <div class="gallery-card"><img src="assets/menu_credits.jpg" alt="Credits" /><div><strong>4. Credits</strong> (assets/menu_credits.jpg)</div></div>
-    <div class="gallery-card"><img src="assets/menu_quit.jpg" alt="Quit Popup" /><div><strong>5. Quit Confirmation</strong> (assets/menu_quit.jpg)</div></div>
+    <div class="gallery-card"><img src="assets/menu_main.jpg" loading="lazy" alt="Main Menu" /><div><strong>1. Main Menu</strong> (assets/menu_main.jpg)</div></div>
+    <div class="gallery-card"><img src="assets/menu_play.jpg" loading="lazy" alt="Play Select Dept" /><div><strong>2. Play → Chọn Bộ Phận</strong> (assets/menu_play.jpg)</div></div>
+    <div class="gallery-card"><img src="assets/menu_option.jpg" loading="lazy" alt="Option" /><div><strong>3. Option</strong> (assets/menu_option.jpg)</div></div>
+    <div class="gallery-card"><img src="assets/menu_credits.jpg" loading="lazy" alt="Credits" /><div><strong>4. Credits</strong> (assets/menu_credits.jpg)</div></div>
+    <div class="gallery-card"><img src="assets/menu_quit.jpg" loading="lazy" alt="Quit Popup" /><div><strong>5. Quit Confirmation</strong> (assets/menu_quit.jpg)</div></div>
   </div>
 
+  <script src="assets/keybinds.js"></script>
   <script>
     const I18N = {
       vi: {
@@ -632,6 +636,8 @@
         navOption: 'Cài đặt',
         navCredits: 'Giới thiệu',
         navQuit: 'Thoát',
+        modeGameplay: '▶ Chơi thử Gameplay (5 Map)',
+        btnEnterPlayable: '▶ VÀO CA CHƠI THỬ (2D TOP-DOWN) →',
         tipPlay: 'Chọn bộ phận vào ca',
         tipOption: 'Âm thanh, Ngôn ngữ, Màn hình',
         tipCredits: 'Tác giả & Chính sách',
@@ -645,10 +651,6 @@
         btnStart: 'BẮT ĐẦU CA →',
         btnChangeDept: '← ĐỔI BỘ PHẬN',
         btnChangeStation: '← ĐỔI VỊ TRÍ',
-        shiftF1Title: 'TẦNG TRỆT',
-        shiftF1Desc: 'COUNTER • Sảnh • Bếp',
-        shiftF2Title: 'TẦNG LẦU',
-        shiftF2Desc: 'DINING Lầu • MANAGER (khóa)',
         optTitle: 'CÀI ĐẶT',
         audioTitle: 'ÂM THANH',
         lblMaster: 'Âm lượng tổng',
@@ -658,6 +660,8 @@
         lblSub: 'Phụ đề',
         lblRes: 'Độ phân giải (16:9)',
         lblWin: 'Chế độ màn hình',
+        lblKeybinds: 'Điều khiển / Phím tắt',
+        btnKeybinds: 'ĐỔI PHÍM ▶',
         btnDefault: 'MẶC ĐỊNH',
         btnSave: 'LƯU & QUAY LẠI',
         credTitle: 'TÁC GIẢ & CHÍNH SÁCH',
@@ -693,6 +697,8 @@
         navOption: 'Option',
         navCredits: 'Credits',
         navQuit: 'Quit',
+        modeGameplay: '▶ Playable Demo (5 Maps)',
+        btnEnterPlayable: '▶ ENTER PLAYABLE SHIFT (2D TOP-DOWN) →',
         tipPlay: 'Select department & start shift',
         tipOption: 'Audio, Language, Display',
         tipCredits: 'Developer & Policies',
@@ -706,10 +712,6 @@
         btnStart: 'START SHIFT →',
         btnChangeDept: '← CHANGE DEPT',
         btnChangeStation: '← CHANGE STATION',
-        shiftF1Title: 'GROUND FLOOR',
-        shiftF1Desc: 'COUNTER • Hall • Kitchen',
-        shiftF2Title: 'UPPER FLOOR',
-        shiftF2Desc: 'Upper Dining • MANAGER (Locked)',
         optTitle: 'OPTIONS',
         audioTitle: 'AUDIO',
         lblMaster: 'Master Volume',
@@ -719,6 +721,8 @@
         lblSub: 'Subtitles',
         lblRes: 'Resolution (16:9)',
         lblWin: 'Display Mode',
+        lblKeybinds: 'Controls / Keybinds',
+        btnKeybinds: 'KEY MAPPING ▶',
         btnDefault: 'DEFAULT',
         btnSave: 'SAVE & BACK',
         credTitle: 'CREDITS & POLICIES',
@@ -845,9 +849,13 @@
       document.querySelectorAll('.vi-label').forEach(el => {
         el.style.display = state.lang === 'vi' ? 'flex' : 'none';
       });
+      const gLink = document.getElementById('lnk-gameplay');
+      if (gLink) gLink.href = `gameplay.html?lang=${state.lang}`;
+      if (typeof kbModal !== 'undefined' && kbModal.isOpen()) kbModal.render();
       if (state.dept) {
         updateDeptStatus();
         renderStations();
+        if (state.station) renderShiftSummary();
       }
     }
 
@@ -877,7 +885,8 @@
       }
       if (scr === 'play') showSub(state.lang === 'vi' ? '[Phụ đề] Hãy chọn bộ phận làm việc của bạn!' : '[Subtitle] Choose your department to start!');
       if (scr === 'station') showSub(state.lang === 'vi' ? `[Phụ đề] Chọn vị trí đứng trong bộ phận ${state.dept}` : `[Subtitle] Pick your station in ${state.dept}`);
-      if (scr === 'option') showSub(state.lang === 'vi' ? '[Phụ đề] Điều chỉnh âm thanh, ngôn ngữ & hiển thị' : '[Subtitle] Adjust audio, language & display');
+      if (scr === 'option') showSub(state.lang === 'vi' ? '[Phụ đề] Điều chỉnh âm thanh, ngôn ngữ & phím' : '[Subtitle] Audio, language & controls');
+      document.getElementById('sub-bar').style.display = scr === 'option' ? 'none' : '';
     }
 
     function updateDeptStatus() {
@@ -1027,9 +1036,18 @@
         : '🔒 MANAGER is in development');
     }
 
-    function startShift() {
+    function buildGameplayUrl(overrideMap = null) {
+      const qs = new URLSearchParams({
+        dept: state.dept || 'COUNTER',
+        station: state.station || 'CA 1',
+        lang: state.lang || 'vi'
+      });
+      if (overrideMap) qs.set('map', overrideMap);
+      return `gameplay.html?${qs.toString()}`;
+    }
+
+    function renderShiftSummary() {
       if (!state.dept || !state.station) return;
-      playBlip(880, 0.07);
       const t = state.lang === 'vi';
       const stItem = STATIONS[state.dept].items.find(i => i.code === state.station);
       const stDisplay = (!t && stItem && stItem.labelEn) ? stItem.labelEn : state.station;
@@ -1040,9 +1058,43 @@
       document.getElementById('shift-title').textContent = t
         ? `VÀO CA: ${state.dept} • ${stLabel}`
         : `SHIFT: ${state.dept} • ${stLabel}`;
-      document.getElementById('shift-desc').innerHTML = t
-        ? `<strong style="color:var(--gold)">${state.dept}</strong> → <strong style="color:var(--mint)">${stLabel}</strong>`
-        : `<strong style="color:var(--gold)">${state.dept}</strong> → <strong style="color:var(--mint)">${stLabel}</strong>`;
+      document.getElementById('shift-desc').innerHTML =
+        `<strong style="color:var(--gold)">${state.dept}</strong> → <strong style="color:var(--mint)">${stLabel}</strong>`;
+
+      const card = document.getElementById('shift-zone-card');
+      const zTitle = document.getElementById('shift-zone-title');
+      const zDesc = document.getElementById('shift-zone-desc');
+      if (state.dept === 'COUNTER') {
+        card.style.borderColor = 'var(--red)';
+        zTitle.textContent = t ? 'TẦNG TRỆT (Cố định)' : 'GROUND FLOOR (Fixed)';
+        zDesc.textContent = t
+          ? 'Bộ phận COUNTER luôn làm việc cố định ở Tầng Trệt (Floor 1).'
+          : 'COUNTER always operates on the Ground Floor (Floor 1).';
+      } else if (state.dept === 'KITCHEN') {
+        card.style.borderColor = 'var(--mint)';
+        zTitle.textContent = t ? 'TẦNG TRỆT — KHU BẾP (Cố định)' : 'GROUND FLOOR — KITCHEN (Fixed)';
+        zDesc.textContent = t
+          ? 'Bộ phận KITCHEN luôn nằm cố định ở Tầng Trệt (Floor 1, nối với Kho khô khi cần).'
+          : 'KITCHEN (One-way Kitchen) always operates on the Ground Floor (Floor 1).';
+      } else {
+        card.style.borderColor = 'var(--gold)';
+        const isUpper = state.station === 'LẦU' || state.station === 'UPPER FLOOR';
+        zTitle.textContent = isUpper
+          ? (t ? 'TẦNG LẦU (Theo vị trí đã chọn)' : 'UPPER FLOOR (Selected Station)')
+          : (t ? 'TẦNG TRỆT (Theo vị trí đã chọn)' : 'GROUND FLOOR (Selected Station)');
+        zDesc.textContent = isUpper
+          ? (t ? 'Khu vực phục vụ & dọn bàn Sảnh Lầu (Floor 2).' : 'Guest support & clearing in Upper Floor Dining (Floor 2).')
+          : (t ? 'Khu vực phục vụ & dọn bàn Sảnh Trệt (Floor 1).' : 'Guest support & clearing in Ground Floor Dining (Floor 1).');
+      }
+
+      const btn = document.getElementById('btn-launch-gameplay');
+      if (btn) btn.href = buildGameplayUrl();
+    }
+
+    function startShift() {
+      if (!state.dept || !state.station) return;
+      playBlip(880, 0.07);
+      renderShiftSummary();
       go('shift');
     }
 
@@ -1114,7 +1166,7 @@
       document.getElementById('btn-restart').classList.remove('hidden');
     }
 
-    // Load saved options if any
+    // Load saved options if any (plus ?lang= override from gameplay toolbar)
     try {
       const saved = JSON.parse(localStorage.getItem('joychick95_options') || 'null');
       if (saved) {
@@ -1123,7 +1175,24 @@
         document.getElementById('sl-bgm').value = state.bgm;
         document.getElementById('sl-sfx').value = state.sfx;
       }
+      const qLang = new URLSearchParams(location.search).get('lang');
+      if (qLang === 'vi' || qLang === 'en') state.lang = qLang;
     } catch (e) {}
+    const kbModal = JoyChickKeybinds.createController({
+      hostEl: document.getElementById('interactive-stage'),
+      getLang: () => state.lang,
+      onBlip: playBlip,
+      onSave: () => {
+        const el = document.getElementById('opt-msg');
+        if (el) el.textContent = state.lang === 'vi' ? '✓ Đã lưu cấu hình phím!' : '✓ Keybinds saved!';
+      }
+    });
+
+    function openKeybinds() {
+      playBlip(680, 0.05);
+      kbModal.open();
+    }
+
     onSlider();
     applyLang();
   </script>

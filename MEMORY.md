@@ -1,8 +1,8 @@
 # JoyChick 95 — Shared Project Memory (`MEMORY.md`)
 
-* **Last Updated:** `2026-12-05`
+* **Last Updated:** `2026-12-07`
 * **Repository:** `https://github.com/KaitoDeus/JoyChick95`
-* **Canonical Docs:** [`AGENTS.md`](./AGENTS.md) · [`CONTRIBUTING.md`](./CONTRIBUTING.md) · [`LICENSE`](./LICENSE) · [`SECURITY.md`](./SECURITY.md) · [`HISTORY.md`](./HISTORY.md) · [`SRS.md`](./SRS.md) · [`PRD.md`](./PRD.md) · [`FRD.md`](./FRD.md) · [`USER_STORIES.md`](./USER_STORIES.md) · [`BPMN.md`](./BPMN.md) · [`DESIGN.md`](./DESIGN.md) · [`prototype/index.html`](./prototype/index.html)
+* **Canonical Docs:** [`AGENTS.md`](./AGENTS.md) · [`CONTRIBUTING.md`](./CONTRIBUTING.md) · [`LICENSE`](./LICENSE) · [`SECURITY.md`](./SECURITY.md) · [`HISTORY.md`](./HISTORY.md) · [`SRS.md`](./SRS.md) · [`PRD.md`](./PRD.md) · [`FRD.md`](./FRD.md) · [`USER_STORIES.md`](./USER_STORIES.md) · [`BPMN.md`](./BPMN.md) · [`DESIGN.md`](./DESIGN.md) · [`prototype/index.html`](./prototype/index.html) · [`prototype/gameplay.html`](./prototype/gameplay.html)
 
 ---
 
@@ -64,3 +64,4 @@
 * `2026-12-03`: Refined `KITCHEN` wireframe (`assets/maps/kitchen_wireframe_v1.png`) with an unblocked South-facing `TO COUNTER` passage, `STAFF ONLY DOOR`, centered `WALK-IN FREEZER` door, `UR SINK`, single confirmed `DRAIN`, enclosed `STAFF ROOM` (hooks + 3 lockers), full-width `BREAKER PANEL` above `OFFICE` (left-side `Pull <->` door) topped by `HAND WASH` + `PREP / EQUIP COUNTER`, and wider spacing across all objects.
 * `2026-12-05`: Synthesized GitHub Senior BA frameworks into `.agents/skills/joychick95-ba-suite/SKILL.md` and added full BA documentation suite: `PRD.md`, `FRD.md` (EARS + RTM), `USER_STORIES.md` (`US-001`–`US-038` INVEST + Gherkin AC), `BPMN.md`, and 4 BPMN 2.0 PNG diagrams (`10_bpmn_*.png` – `13_bpmn_*.png`).
 * `2026-12-05`: Added GitHub community health & governance files (`CONTRIBUTING.md`, MIT `LICENSE`, `SECURITY.md`) plus chronological project changelog `HISTORY.md` wired into automatic SRS/Memory sync rules.
+* `2026-12-07`: Extracted transparent `192×96` 3-pose (`Down`/`Right`/`Up`) sprite strips for all 8 Crew character models (`prototype/assets/sprites/*`), delivered the playable 5-map 2D top-down HTML5 Canvas gameplay prototype (`prototype/gameplay.html`), locked `COUNTER` & `KITCHEN` to Ground Floor (`Floor 1`) in `prototype/index.html` Screen `1C` (only `DINING` selects between `GROUND FLOOR` and `UPPER FLOOR`), designed `assets/ui/key_mapping_wireframe_v1.png`, and implemented shared rebindable `event.code` Key Mapping (`prototype/assets/keybinds.js`) across `OPTIONS`, gameplay toolbar `[KEYS]`, and Pause menu with conflict auto-swap and `LocalStorage` persistence.

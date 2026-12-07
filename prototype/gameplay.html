@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JoyChick 95 — Multi-Floor Playable Prototype</title>
+  <style>
+    @font-face {
+      font-family: 'VT323';
+      src: url('assets/VT323-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+    }
+    * { box-sizing: border-box; }
+    strong { font-weight: 400; }
+    :root {
+      --espresso: #2A1D1B;
+      --ink: #211314;
+      --red: #C93B2B;
+      --red-dark: #8E2220;
+      --gold: #F2A93B;
+      --gold-dark: #C97B22;
+      --cream: #FFF6E5;
+      --cream-dim: #E6D2B5;
+      --mint: #47A89A;
+      --mint-dark: #2D756B;
+      --green: #4D9E63;
+      --pink: #E06C88;
+      --slate: #4A4648;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #171011;
+      color: var(--cream);
+      font-family: 'VT323', 'Courier New', monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      gap: 8px;
+    }
+    .bar {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #231817;
+      border: 2px solid #4A322C;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 18px;
+    }
+    .group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill, .btn-px {
+      font-family: 'VT323', 'Courier New', monospace;
+      background: #352421;
+      color: var(--cream);
+      border: 2px solid #5B3C33;
+      padding: 2px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1.15;
+    }
+    .pill:hover, .btn-px:hover { border-color: var(--gold); }
+    .pill.active {
+      background: var(--gold);
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+    .btn-red { background: var(--red); border-color: var(--ink); }
+    .btn-mint { background: var(--mint); color: var(--ink); border-color: var(--ink); }
+    select.px-sel {
+      font-family: 'VT323', 'Courier New', monospace;
+      background: #2A1D1B;
+      color: var(--gold);
+      border: 2px solid #5B3C33;
+      padding: 2px 8px;
+      font-size: 18px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .stage-wrap {
+      width: 100%;
+      max-width: 1120px;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      border: 4px solid var(--ink);
+      box-shadow: 0 0 0 2px #5B3C33, 0 18px 40px rgba(0,0,0,0.7);
+      background: var(--espresso);
+      overflow: hidden;
+      user-select: none;
+    }
+    canvas#game {
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    /* HUD Overlays */
+    .hud-top {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      gap: 8px;
+    }
+    .hud-card {
+      background: rgba(33, 19, 20, 0.9);
+      border: 2px solid var(--gold);
+      padding: 4px 10px;
+      box-shadow: 3px 3px 0 var(--ink);
+      font-size: 18px;
+      line-height: 1.15;
+      pointer-events: auto;
+    }
+    .fsc-row { display: flex; gap: 10px; align-items: center; }
+    .fsc-pill { padding: 1px 6px; border: 1px solid #5B3C33; background: #2A1D1B; }
+    .toast-box {
+      position: absolute;
+      bottom: 48px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(33, 19, 20, 0.94);
+      border: 2px solid var(--gold);
+      color: var(--cream);
+      padding: 4px 14px;
+      font-size: 20px;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .controls-hint {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(33, 19, 20, 0.88);
+      border: 2px solid #5B3C33;
+      padding: 3px 10px;
+      font-size: 16px;
+      color: var(--cream-dim);
+      pointer-events: none;
+    }
+    .alert-badge {
+      background: var(--red);
+      color: var(--cream);
+      border: 2px solid var(--gold);
+      padding: 2px 8px;
+      animation: blink 0.9s infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .touch-pad {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 38px);
+      grid-template-rows: repeat(2, 34px);
+      gap: 3px;
+      opacity: 0.85;
+    }
+    .tbtn {
+      font-family: 'VT323', monospace;
+      background: #2A1D1B;
+      color: var(--gold);
+      border: 2px solid var(--gold);
+      font-size: 19px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .tbtn:active { background: var(--gold); color: var(--ink); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP TOOLBAR: Map switcher, Character sprite switcher, Party variant, Language, Return to Menu -->
+  <div class="bar">
+    <div class="group">
+      <a href="index.html" class="pill" style="text-decoration:none;border-color:var(--red);" id="lnk-menu">◀ MENU</a>
+      <span style="color:var(--gold);">MAP:</span>
+      <button class="pill active" id="m-floor1" onclick="teleportMap('floor1')">1. Ground Floor</button>
+      <button class="pill" id="m-kitchen" onclick="teleportMap('kitchen')">2. Kitchen</button>
+      <button class="pill" id="m-floor2" onclick="teleportMap('floor2')">3. Upper Floor</button>
+      <button class="pill" id="m-dry_storage" onclick="teleportMap('dry_storage')">4. Dry Storage</button>
+      <button class="pill" id="m-party_room" onclick="teleportMap('party_room')">5. Party Room</button>
+    </div>
+
+    <div class="group">
+      <span style="color:var(--mint);">CHAR:</span>
+      <select id="sel-sprite" class="px-sel" onchange="changePlayerSprite(this.value)">
+        <option value="counter_male">COUNTER (Male)</option>
+        <option value="counter_female">COUNTER (Female)</option>
+        <option value="dining_male">DINING (Male)</option>
+        <option value="dining_female">DINING (Female)</option>
+        <option value="kitchen_regular_male">KITCHEN Crew (Male)</option>
+        <option value="kitchen_regular_female">KITCHEN Crew (Female)</option>
+        <option value="kitchen_masterchef_male">Master Chef (Male)</option>
+        <option value="kitchen_masterchef_female">Master Chef (Female)</option>
+      </select>
+      <button class="pill hidden" id="btn-party-mode" onclick="togglePartyMode()">Party: &lt;10 Std</button>
+      <button class="pill" style="border-color:var(--mint);color:var(--gold);" id="btn-keys" onclick="openKeybindsModal()">KEYS</button>
+      <button class="pill" id="btn-ai-toggle" onclick="toggleAI()">AI Crew: ON</button>
+      <button class="pill btn-mint" id="btn-lang" onclick="toggleLang()">VI / EN</button>
+    </div>
+  </div>
+
+  <!-- 16:9 GAMEPLAY VIEWPORT -->
+  <div class="stage-wrap">
+    <canvas id="game" width="960" height="540"></canvas>
+
+    <!-- HUD Top -->
+    <div class="hud-top">
+      <div class="hud-card" style="border-color:var(--mint);">
+        <div id="hud-zone" style="color:var(--gold);font-size:21px;">GROUND FLOOR</div>
+        <div id="hud-role" style="color:var(--cream-dim);">Role: COUNTER (CA 1) • Hands: Empty</div>
+        <div id="hud-facilities" style="color:var(--mint);font-size:16px;">Power: ON | Key: YES | Tickets: 0</div>
+      </div>
+
+      <div class="hud-card">
+        <div class="fsc-row">
+          <span style="color:var(--gold);" id="hud-cash">$0</span>
+          <span class="fsc-pill" style="color:#7CE38B;">F:<b id="sc-f">100</b></span>
+          <span class="fsc-pill" style="color:var(--gold);">S:<b id="sc-s">100</b></span>
+          <span class="fsc-pill" style="color:var(--mint);">C:<b id="sc-c">100</b></span>
+          <span class="fsc-pill" style="color:#FF7B72;">Waste:<b id="sc-w">0</b></span>
+        </div>
+        <div id="hud-kds" style="font-size:16px;color:var(--cream-dim);margin-top:2px;">KDS: No active tickets — walk to [CA 1] + press [E]</div>
+        <div id="hud-alert" class="alert-badge hidden" style="margin-top:4px;"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast-box hidden"></div>
+    <div class="controls-hint" id="hud-controls">
+      [WASD / Arrows] Move • [E / Space] Interact • Walk through Doors/Stairs to switch maps • [1–5] Quick Map
+    </div>
+
+    <!-- Compact touch / mouse D-pad + Interact -->
+    <div class="touch-pad">
+      <div></div>
+      <button class="tbtn" onmousedown="vkey.up=true" onmouseup="vkey.up=false" onmouseleave="vkey.up=false" ontouchstart="vkey.up=true" ontouchend="vkey.up=false">▲</button>
+      <button class="tbtn" id="btn-touch-e" style="background:var(--red);color:var(--cream);" onclick="triggerInteract()">E</button>
+      <button class="tbtn" onmousedown="vkey.left=true" onmouseup="vkey.left=false" onmouseleave="vkey.left=false" ontouchstart="vkey.left=true" ontouchend="vkey.left=false">◀</button>
+      <button class="tbtn" onmousedown="vkey.down=true" onmouseup="vkey.down=false" onmouseleave="vkey.down=false" ontouchstart="vkey.down=true" ontouchend="vkey.down=false">▼</button>
+      <button class="tbtn" onmousedown="vkey.right=true" onmouseup="vkey.right=false" onmouseleave="vkey.right=false" ontouchstart="vkey.right=true" ontouchend="vkey.right=false">▶</button>
+    </div>
+
+    <!-- Pause Modal Overlay -->
+    <div id="pause-ov" class="hidden" style="position:absolute;inset:0;background:rgba(20,12,13,0.8);display:flex;align-items:center;justify-content:center;z-index:45;">
+      <div style="width:100%;max-width:420px;background:#2A1D1B;border:4px solid #211314;box-shadow:inset 0 0 0 3px #F2A93B;padding:16px;text-align:center;">
+        <h2 id="pause-title" style="margin:0 0 12px;color:var(--gold);font-size:28px;font-weight:400;">TẠM DỪNG</h2>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button id="pause-resume" class="btn-px btn-mint" style="font-size:22px;padding:6px;" onclick="togglePause(false)">▶ TIẾP TỤC CA</button>
+          <button id="pause-keys" class="btn-px" style="font-size:22px;padding:6px;border-color:var(--gold);color:var(--gold);" onclick="openKeybindsFromPause()">ĐỔI PHÍM (KEY MAPPING)</button>
+          <a id="pause-menu" href="index.html" class="btn-px btn-red" style="font-size:22px;padding:6px;text-decoration:none;">◀ QUAY LẠI MENU</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/keybinds.js"></script>
+  <script>
+    // =========================================================================
+    // 1. PARAMS, STATE, SOUND & ASSETS (8 Real Extracted Sprite Strips)
+    // =========================================================================
+    const params = new URLSearchParams(location.search);
+    let savedOpts = {};
+    try { savedOpts = JSON.parse(localStorage.getItem('joychick95_options') || '{}'); } catch (e) {}
+
+    function defaultMapFor(dept, station, explicitMap) {
+      if (explicitMap && ['floor1', 'kitchen', 'floor2', 'dry_storage', 'party_room'].includes(explicitMap)) return explicitMap;
+      if (dept === 'KITCHEN') return 'kitchen';
+      if (dept === 'DINING' && (station === 'LẦU' || station === 'UPPER FLOOR')) return 'floor2';
+      return 'floor1';
+    }
+
+    const gs = {
+      lang: params.get('lang') || savedOpts.lang || 'vi',
+      dept: params.get('dept') || 'COUNTER',
+      station: params.get('station') || 'CA 1',
+      mapId: defaultMapFor(params.get('dept') || 'COUNTER', params.get('station') || 'CA 1', params.get('map')),
+      partyUShape: false, // < 10 guests Standard vs >= 10 guests U-Shape
+      aiEnabled: true,
+      powerOn: true,      // BREAKER PANEL state
+      hasKey: true,       // DRY STORAGE KEY state
+      uniformEquipped: true,
+      cash: 0,
+      fScore: 100,
+      sScore: 100,
+      cScore: 100,
+      wasteCount: 0,
+      holdingChicken: 2,  // Batches in hot-holding
+      holdingTimer: 60,   // 60s scaled (60m real-time)
+      sauceLevel: 100,
+      f1Dirty: false,
+      f2Dirty: false,
+      kdsOrders: 0,
+      sodaReady: 0,
+      fryerState: 'EMPTY', // EMPTY | BREADED | FRYING | READY | BURNT
+      fryerTimer: 0,
+      fryerTossed: false,
+      audioUnlocked: false
+    };
+
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+
+    const SPRITE_KEYS = [
+      'counter_male', 'counter_female',
+      'dining_male', 'dining_female',
+      'kitchen_regular_male', 'kitchen_regular_female',
+      'kitchen_masterchef_male', 'kitchen_masterchef_female'
+    ];
+    const sprites = {};
+    SPRITE_KEYS.forEach(k => {
+      const img = new Image();
+      img.src = `assets/sprites/${k}.png`;
+      sprites[k] = img;
+    });
+
+    // Pick initial player sprite matching chosen dept/station
+    function defaultSpriteFor(dept, station) {
+      if (dept === 'DINING') return station === 'LẦU' || station === 'UPPER FLOOR' ? 'dining_female' : 'dining_male';
+      if (dept === 'KITCHEN') return (station === 'FRYMAN' || station === 'BACK UP') ? 'kitchen_masterchef_male' : 'kitchen_regular_female';
+      return station === 'TAKE HOME' ? 'counter_female' : 'counter_male';
+    }
+    let playerSpriteKey = defaultSpriteFor(gs.dept, gs.station);
+    document.getElementById('sel-sprite').value = playerSpriteKey;
+
+    // WebAudio 8-bit feedback respecting saved Master/SFX volume
+    let audioCtx = null;
+    function sfx(freq = 560, dur = 0.06, type = 'square') {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        gs.audioUnlocked = true;
+        const m = (savedOpts.master ?? 80) / 100;
+        const s = (savedOpts.sfx ?? 90) / 100;
+        const vol = m * s * 0.12;
+        if (vol <= 0.002) return;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        g.gain.setValueAtTime(vol, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    let toastTimer = 0;
+    function toast(msg, sec = 2.6) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      toastTimer = sec;
+    }
+
+    // =========================================================================
+    // 2. COLOR & DRAWING PRIMITIVES (Matching Wireframes + DESIGN.md)
+    // =========================================================================
+    const PAL = {
+      bg: '#211314',
+      floor: '#322826',
+      tileLine: '#2B2220',
+      wall: '#FFF6E5',
+      red: '#C93B2B',
+      redDark: '#8E2220',
+      gold: '#F2A93B',
+      goldFill: '#B17216',
+      woodSeat: '#D49A45',
+      woodDark: '#9B6218',
+      brownTable: '#7A4B1E',
+      mint: '#47A89A',
+      mintFill: '#2D756B',
+      mintDeep: '#1E4D47',
+      green: '#4D9E63',
+      greenDark: '#2E6B40',
+      pink: '#E06C88',
+      pinkDark: '#B84763',
+      slate: '#4A4648',
+      stair: '#5C4B48',
+      locked: '#262123',
+      partyBg: '#6B201E',
+      cream: '#FFF6E5'
+    };
+
+    // Helper constructors for furniture/walls/triggers
+    function box(id, x, y, w, h, label, fill, edge, opt = {}) {
+      return {
+        kind: opt.kind || 'box',
+        id, x, y, w, h, label, fill, edge,
+        solid: opt.solid !== false,
+        dashed: !!opt.dashed,
+        textColor: opt.textColor || PAL.cream,
+        fs: opt.fs || 17,
+        interact: opt.interact || null,
+        portal: opt.portal || null,
+        drawLayer: opt.drawLayer || 'y', // 'floor' | 'y' | 'wall'
+        footY: opt.footY ?? (y + h)
+      };
+    }
+
+    function chairObj(x, y, facing, style = 'wood', w = 32, h = 32) {
+      return {
+        kind: 'chair', x, y, w, h, facing, style, solid: true,
+        drawLayer: 'y', footY: y + h
+      };
+    }
+
+    function roundTableObj(cx, cy, r, label = '', fill = PAL.goldFill, edge = PAL.gold) {
+      return {
+        kind: 'circleTable', x: cx - r, y: cy - r, w: r * 2, h: r * 2,
+        cx, cy, r, label, fill, edge, solid: true, drawLayer: 'y', footY: cy + r
+      };
+    }
+
+    function roundStoolObj(cx, cy, style = 'pink', r = 16) {
+      return {
+        kind: 'roundStool', x: cx - r, y: cy - r, w: r * 2, h: r * 2,
+        cx, cy, r, style, solid: true, drawLayer: 'y', footY: cy + r
+      };
+    }
+
+    function drainObj(cx, cy, label = 'DRAIN') {
+      return {
+        kind: 'drain', x: cx - 14, y: cy - 14, w: 28, h: 28,
+        cx, cy, label, solid: false, drawLayer: 'floor', footY: cy
+      };
+    }
+
+    function stoveObj(id, x, y, w, h, label) {
+      return {
+        kind: 'stove', id, x, y, w, h, label, solid: true,
+        drawLayer: 'y', footY: y + h, interact: 'stoves'
+      };
+    }
+
+    // Add booth (table + left/right red sofa chairs) quickly
+    function addBooth(objs, bx, by, w = 52, h = 76, label = '4p\nBooth') {
+      objs.push(box(label + bx, bx, by, w, h, label, PAL.goldFill, PAL.gold, { fs: 16 }));
+      objs.push(chairObj(bx - 36, by + 4, 'right', 'sofa', 32, h - 8));
+      objs.push(chairObj(bx + w + 4, by + 4, 'left', 'sofa', 32, h - 8));
+    }
+
+    // Add 8-seat horizontal table with 4 top + 4 bottom chairs
+    function addEightSeat(objs, x, y, w = 220, h = 110) {
+      objs.push(box('table_8p', x, y, w, h, 'DINING 8-Seat Table', PAL.goldFill, PAL.gold, { fs: 19, interact: 'table8p' }));
+      for (let i = 0; i < 4; i++) {
+        const cx = x + 16 + i * 50;
+        objs.push(chairObj(cx, y - 36, 'down', 'wood', 32, 32));
+        objs.push(chairObj(cx, y + h + 4, 'up', 'wood', 32, 32));
+      }
+    }
+
+    // =========================================================================
+    // 3. ALL 5 INTERCONNECTED LEVEL MAPS (Matched 1-to-1 to Wireframes)
+    // =========================================================================
+    function buildFloor1() {
+      // Matches floor1_ground_wireframe_v1.png (1280 x 880 world space)
+      const objs = [];
+      // Outer boundary polygon-style rects (left alcove indent at bottom left)
+      const floorRects = [
+        { x: 40, y: 110, w: 150, h: 360 }, // left SINK + sofa bay
+        { x: 185, y: 70, w: 1040, h: 770 } // main hall
+      ];
+      // Invisible wall colliders framing Floor 1
+      const walls = [
+        { x: 0, y: 70, w: 185, h: 40 },
+        { x: 0, y: 70, w: 40, h: 420 },
+        { x: 40, y: 470, w: 145, h: 380 },
+        { x: 185, y: 30, w: 1040, h: 40 },
+        { x: 1225, y: 30, w: 40, h: 830 },
+        { x: 185, y: 840, w: 1080, h: 40 },
+      ];
+
+      // Top zone
+      objs.push(box('f1_sink', 54, 126, 92, 74, 'SINK', PAL.goldFill, PAL.gold, { interact: 'sink_f1' }));
+      objs.push(box('f1_srv', 210, 86, 134, 60, 'SERVICE\nSTATION', PAL.goldFill, PAL.gold, { interact: 'dumbwaiter_f1' }));
+      objs.push(box('f1_staff', 420, 96, 128, 78, 'STAFF ONLY\nDoor -> Kitchen', PAL.slate, PAL.mint, {
+        fs: 16, solid: false, portal: { to: 'kitchen', tx: 100, ty: 258 }, interact: 'portal_kitchen'
+      }));
+
+      // Center props & STAIR to Floor 2
+      objs.push(box('f1_kids', 436, 224, 62, 54, 'Kids\nChair', PAL.goldFill, PAL.gold, { fs: 15 }));
+      objs.push(box('f1_stool', 506, 224, 52, 54, 'Red\nStool', PAL.red, PAL.cream, { fs: 15 }));
+      objs.push(box('f1_stair', 576, 210, 68, 225, 'STAIR\n^\nFLOOR 2', PAL.stair, PAL.gold, {
+        fs: 16, solid: false, portal: { to: 'floor2', tx: 465, ty: 385 }, interact: 'portal_f2'
+      }));
+      objs.push(box('f1_sauce', 658, 360, 88, 76, 'FILL\nSAUCE', PAL.red, PAL.cream, { fs: 17, interact: 'sauce' }));
+
+      // Kitchen Zone Block (portal directly to Kitchen map)
+      objs.push(box('f1_kitchen_zone', 840, 88, 345, 232, 'KITCHEN ZONE\n(Walk in / Interact -> Enter Kitchen)', PAL.mintDeep, PAL.mint, {
+        dashed: true, fs: 18, solid: false, portal: { to: 'kitchen', tx: 610, ty: 905 }, interact: 'portal_kitchen'
+      }));
+
+      // COUNTER ZONE (Combined Cashier, Take Home, Soda, CC, CP)
+      objs.push(box('f1_counter', 780, 495, 390, 56, 'COUNTER ZONE (CA 1/2 • TAKE HOME • SODA • CC • CP)', PAL.red, PAL.cream, {
+        fs: 17, interact: 'counter_zone'
+      }));
+      objs.push(box('f1_crew_marker', 804, 466, 95, 22, 'Crew Side', PAL.espresso, PAL.gold, { fs: 14, solid: false, drawLayer: 'floor' }));
+
+      // Entrance Double Door (bottom-right)
+      objs.push(box('f1_entrance', 965, 800, 165, 42, 'ENTRANCE (Double Door)', PAL.slate, PAL.cream, { fs: 16, solid: false }));
+
+      // Left Wing Red Sofa Bench + Round & Square Tables
+      objs.push(box('f1_sofa', 56, 214, 50, 238, 'RED\nSOFA\nBENCH', PAL.red, PAL.gold, { fs: 16 }));
+      objs.push(roundTableObj(146, 238, 22, '2p'));
+      objs.push(chairObj(178, 222, 'left', 'wood'));
+      objs.push(box('f1_2p1', 124, 276, 46, 36, '', PAL.goldFill, PAL.gold));
+      objs.push(chairObj(178, 278, 'left', 'wood'));
+      objs.push(box('f1_2p2', 124, 322, 46, 36, '', PAL.goldFill, PAL.gold));
+      objs.push(chairObj(178, 324, 'left', 'wood'));
+      objs.push(box('f1_4p', 120, 376, 52, 78, '4p', PAL.goldFill, PAL.gold));
+      objs.push(chairObj(178, 382, 'left', 'wood'));
+      objs.push(chairObj(178, 420, 'left', 'wood'));
+
+      // Lower-left 2 table columns beside 8-Seat Table
+      objs.push(chairObj(210, 504, 'down', 'wood'));
+      objs.push(box('f1_s1', 210, 542, 44, 42, '', PAL.goldFill, PAL.gold));
+      objs.push(chairObj(210, 590, 'up', 'wood'));
+      objs.push(chairObj(210, 636, 'down', 'wood'));
+      objs.push(box('f1_s2', 210, 674, 44, 42, '', PAL.goldFill, PAL.gold));
+      objs.push(chairObj(210, 722, 'up', 'wood'));
+
+      // Center 8-Seat Table
+      addEightSeat(objs, 370, 520, 140, 210);
+
+      // Bottom Row: 3x 4p Booths with Red Sofas
+      addBooth(objs, 265, 766, 52, 68);
+      addBooth(objs, 500, 766, 52, 68);
+      addBooth(objs, 735, 766, 52, 68);
+
+      return {
+        id: 'floor1',
+        nameEn: 'GROUND FLOOR (Floor 1)',
+        nameVi: 'TẦNG TRỆT (Floor 1)',
+        w: 1280, h: 890,
+        floorRects, walls, objs,
+        spawn: { x: 860, y: 465 }
+      };
+    }
+
+    function buildFloor2() {
+      // Matches floor2_upper_wireframe_v1.png (1520 x 1060 world space)
+      const floorRects = [
+        { x: 20, y: 400, w: 410, h: 150 },   // Elongated left wing (round tables + FIRE EXT + FILL SAUCE)
+        { x: 420, y: 200, w: 180, h: 350 },  // LAB + STAIR alcove
+        { x: 590, y: 40, w: 460, h: 480 },   // Top spine (DRY STORAGE, SERVICE, SINK, TOILETS, TOOL ROOM)
+        { x: 350, y: 400, w: 1120, h: 610 }, // Main dining hall + PARTY ROOM
+      ];
+      const walls = [
+        { x: 0, y: 370, w: 420, h: 30 },
+        { x: 0, y: 370, w: 20, h: 210 },
+        { x: 0, y: 550, w: 350, h: 30 },
+        { x: 320, y: 550, w: 30, h: 490 },
+        { x: 320, y: 1010, w: 1180, h: 30 },
+        { x: 1470, y: 370, w: 30, h: 670 },
+        { x: 1050, y: 370, w: 450, h: 30 },
+        { x: 1050, y: 40, w: 30, h: 360 },
+        { x: 560, y: 10, w: 520, h: 30 },
+        { x: 560, y: 10, w: 30, h: 190 },
+        { x: 390, y: 170, w: 200, h: 30 },
+        { x: 390, y: 170, w: 30, h: 230 },
+      ];
+      const objs = [];
+
+      // Left wing (round tables + FIRE EXT + FILL SAUCE at corner)
+      for (const rx of [100, 260]) {
+        objs.push(roundTableObj(rx, 434, 20, '2p'));
+        objs.push(chairObj(rx - 58, 418, 'right', 'wood'));
+        objs.push(chairObj(rx + 26, 418, 'left', 'wood'));
+      }
+      objs.push(box('f2_fire', 48, 495, 76, 40, 'FIRE EXT.', PAL.redDark, PAL.gold, { fs: 15 }));
+      objs.push(box('f2_sauce', 346, 412, 74, 42, 'FILL SAUCE', PAL.red, PAL.gold, { fs: 15, interact: 'sauce' }));
+
+      // LAB (LOCKED) & STAIR -> FLOOR 1
+      objs.push(box('f2_lab', 425, 290, 58, 68, 'LAB\n(LOCKED)', PAL.locked, '#6A5E60', { dashed: true, fs: 14, interact: 'locked_lab' }));
+      objs.push(box('f2_stair', 494, 215, 74, 150, 'STAIR\nv\nFLOOR 1', PAL.stair, PAL.gold, {
+        fs: 16, solid: false, portal: { to: 'floor1', tx: 592, ty: 448 }, interact: 'portal_f1'
+      }));
+
+      // Top spine: DRY STORAGE ROOM (enclosed + Door -> dry_storage) + SERVICE STATION + SINK + Kids Chair
+      objs.push(box('f2_dry_room', 610, 54, 175, 114, 'DRY STORAGE\nROOM', PAL.mintDeep, PAL.mint, {
+        dashed: true, fs: 17, interact: 'portal_dry'
+      }));
+      objs.push(box('f2_dry_door', 780, 88, 48, 46, 'Door', PAL.mintFill, PAL.cream, {
+        fs: 15, solid: false, portal: { to: 'dry_storage', tx: 965, ty: 250 }, interact: 'portal_dry'
+      }));
+      objs.push(box('f2_srv', 625, 195, 128, 124, 'SERVICE\nSTATION', PAL.goldFill, PAL.gold, { interact: 'dumbwaiter_f2' }));
+      objs.push(box('f2_sink', 625, 336, 128, 72, 'SINK', PAL.goldFill, PAL.gold, { interact: 'sink_f2' }));
+      objs.push(box('f2_kids', 618, 426, 62, 46, 'Kids\nChair', PAL.goldFill, PAL.gold, { fs: 15 }));
+
+      // Top-right restrooms & chemical TOOL ROOM
+      objs.push(box('f2_tf', 900, 56, 134, 62, 'Toilet Female', PAL.slate, PAL.cream, { fs: 16 }));
+      objs.push(box('f2_tm', 900, 134, 134, 62, 'Toilet Male', PAL.slate, PAL.cream, { fs: 16 }));
+      objs.push(box('f2_tool', 900, 216, 134, 78, 'TOOL ROOM\n(Chem Lock)', PAL.mintFill, PAL.mint, { fs: 15, interact: 'tool_room' }));
+
+      // PARTY ROOM (Mid-right + 2-way Party Door + 3-seat round table tucked beside it)
+      objs.push(box('f2_party', 1070, 420, 380, 360, 'PARTY ROOM (Phase 2)\nWalk in Party Door ->', PAL.partyBg, PAL.red, {
+        dashed: true, fs: 19, solid: false, portal: { to: 'party_room', tx: 145, ty: 235 }, interact: 'portal_party'
+      }));
+      objs.push(box('f2_pdoor', 1040, 446, 60, 54, 'Party\nDoor', PAL.red, PAL.cream, {
+        fs: 15, solid: false, portal: { to: 'party_room', tx: 145, ty: 235 }, interact: 'portal_party'
+      }));
+      objs.push(roundTableObj(1038, 568, 22, '3p'));
+      objs.push(chairObj(1022, 514, 'down', 'wood'));
+      objs.push(chairObj(1022, 594, 'up', 'wood'));
+      objs.push(chairObj(980, 552, 'right', 'wood'));
+
+      // Left Column Dining (Red Sofa Bench + 2x 2p + 4p)
+      objs.push(box('f2_sofa', 376, 566, 48, 250, 'RED\nSOFA\nBENCH', PAL.red, PAL.gold, { fs: 15 }));
+      objs.push(box('f2_t1', 444, 574, 44, 38, '', PAL.goldFill, PAL.gold));
+      objs.push(chairObj(494, 576, 'left', 'wood'));
+      objs.push(box('f2_t2', 444, 636, 44, 38, '', PAL.goldFill, PAL.gold));
+      objs.push(chairObj(494, 638, 'left', 'wood'));
+      objs.push(box('f2_t4', 440, 706, 52, 98, '4p', PAL.goldFill, PAL.gold));
+      objs.push(chairObj(498, 712, 'left', 'wood'));
+      objs.push(chairObj(498, 756, 'left', 'wood'));
+
+      // Center 8-Seat Horizontal Table (spacious walkways)
+      objs.push(box('f2_8p', 605, 650, 225, 110, 'DINING 8-Seat Table', PAL.goldFill, PAL.gold, { fs: 18, interact: 'table8p' }));
+      for (let i = 0; i < 4; i++) {
+        const cx = 622 + i * 54;
+        objs.push(chairObj(cx, 610, 'down', 'wood'));
+        objs.push(chairObj(cx, 766, 'up', 'wood'));
+      }
+
+      // Bottom-left Round Table with 2 Leaf Green Chairs (#4D9E63)
+      objs.push(roundTableObj(470, 932, 24, '2p'));
+      objs.push(chairObj(404, 916, 'right', 'green'));
+      objs.push(chairObj(500, 916, 'left', 'green'));
+
+      // Bottom Row 3x 4p Booths (Red Sofas)
+      addBooth(objs, 725, 902, 56, 84);
+      addBooth(objs, 975, 902, 56, 84);
+      addBooth(objs, 1225, 902, 56, 84);
+
+      return {
+        id: 'floor2',
+        nameEn: 'UPPER FLOOR (Floor 2)',
+        nameVi: 'TẦNG LẦU (Floor 2)',
+        w: 1520, h: 1060,
+        floorRects, walls, objs,
+        spawn: { x: 520, y: 455 }
+      };
+    }
+
+    function buildKitchen() {
+      // Matches kitchen_wireframe_v1.png V2 (1480 x 1060 world space)
+      const floorRects = [
+        { x: 30, y: 40, w: 220, h: 340 },    // Top-left freezer + UR SINK + STAFF ROOM nook
+        { x: 240, y: 40, w: 1200, h: 720 },  // Main upper/mid kitchen
+        { x: 500, y: 740, w: 940, h: 270 }   // Lower kitchen + South TO COUNTER corridor
+      ];
+      const walls = [
+        { x: 0, y: 10, w: 1470, h: 30 },     // top wall
+        { x: 0, y: 10, w: 30, h: 380 },      // top-left outer wall
+        { x: 0, y: 380, w: 240, h: 30 },     // below STAFF ROOM
+        { x: 210, y: 380, w: 30, h: 390 },   // left of OFFICE / JACK TABLE
+        { x: 210, y: 740, w: 290, h: 30 },   // below JACK TABLE
+        { x: 470, y: 740, w: 30, h: 280 },   // left of TO COUNTER gap
+        { x: 740, y: 990, w: 730, h: 30 },   // bottom wall right of TO COUNTER gap
+        { x: 1440, y: 10, w: 30, h: 1010 }   // right wall
+      ];
+      const objs = [];
+
+      // Top row
+      objs.push(box('kit_freezer', 44, 52, 146, 134, 'WALK-IN\nFREEZER', PAL.mintDeep, PAL.mint, { fs: 18, interact: 'freezer' }));
+      objs.push(box('kit_fdoor', 184, 98, 36, 40, 'Door', PAL.mintFill, PAL.cream, { fs: 14, interact: 'freezer' }));
+      objs.push(box('kit_mop', 238, 52, 46, 78, 'MOP\nSINK', PAL.slate, PAL.cream, { fs: 14 }));
+      objs.push(box('kit_nook', 292, 52, 46, 78, 'PREP\nNOOK', PAL.slate, PAL.cream, { fs: 14 }));
+      objs.push(box('kit_bu1', 352, 52, 84, 78, 'BACK UP\nTABLE 1', PAL.mintFill, PAL.mint, { fs: 15, interact: 'backup' }));
+      objs.push(box('kit_s1', 452, 52, 68, 78, '1.\nSanitize', PAL.slate, PAL.cream, { fs: 14, interact: 'sink3bay' }));
+      objs.push(box('kit_s2', 524, 52, 68, 78, '2. Wash\n& Rinse', PAL.slate, PAL.cream, { fs: 14, interact: 'sink3bay' }));
+      objs.push(box('kit_s3', 596, 52, 68, 78, '3. Pre-\nRinse', PAL.slate, PAL.cream, { fs: 14, interact: 'sink3bay' }));
+      objs.push(box('kit_dish', 684, 52, 110, 78, 'DISHWASHER', PAL.mintFill, PAL.mint, { fs: 16, interact: 'dishwasher' }));
+      objs.push(box('kit_csup', 812, 52, 110, 78, 'COUNTER\nSUPPLY', PAL.mintFill, PAL.mint, { fs: 16 }));
+      objs.push(box('kit_sauce', 940, 52, 108, 78, 'SAUCE\nCABINET', PAL.mintFill, PAL.mint, { fs: 16 }));
+      objs.push(box('kit_chk', 1066, 52, 142, 78, 'CHICKEN\nFRIDGE', PAL.mintDeep, PAL.mint, { fs: 16, interact: 'freezer' }));
+      objs.push(box('kit_hand', 1344, 52, 82, 78, 'HAND\nWASH', PAL.slate, PAL.mint, { fs: 16, interact: 'handwash' }));
+      objs.push(box('kit_utensil', 452, 162, 212, 36, 'UTENSIL / TRAY RACK', '#3D3537', PAL.mint, { dashed: true, fs: 15 }));
+
+      // Left nook below FREEZER: UR SINK, STAFF ONLY DOOR, STAFF ROOM (door, hooks, 3 lockers) & single DRAIN
+      objs.push(box('kit_ur', 68, 210, 106, 40, 'UR SINK', PAL.slate, PAL.cream, { fs: 15, interact: 'handwash' }));
+      objs.push(box('kit_staffdoor', 24, 212, 40, 54, 'STAFF\nONLY\nDOOR', PAL.stair, PAL.gold, {
+        fs: 12, solid: false, portal: { to: 'floor1', tx: 465, ty: 192 }, interact: 'portal_f1'
+      }));
+      objs.push(box('kit_staffroom', 44, 286, 146, 86, 'STAFF ROOM\n(3 Lockers)', PAL.locked, '#6A5E60', {
+        dashed: true, fs: 14, interact: 'staff_room'
+      }));
+      objs.push(box('kit_sr_door', 96, 276, 40, 20, 'Door', PAL.slate, PAL.cream, { fs: 13, solid: false }));
+      objs.push(drainObj(230, 232, 'DRAIN'));
+
+      // BREAKER PANEL (full-width above OFFICE + Pull <-> on left) + HAND WASH + PREP/EQUIP COUNTER
+      objs.push(box('kit_pull', 268, 288, 32, 46, 'Pull\n<->', PAL.red, PAL.cream, { fs: 13, interact: 'breaker' }));
+      objs.push(box('kit_breaker', 300, 284, 360, 52, 'BREAKER PANEL (Power: ON)', PAL.redDark, PAL.gold, { fs: 17, interact: 'breaker' }));
+      objs.push(box('kit_hw2', 300, 218, 86, 54, 'HAND\nWASH', PAL.slate, PAL.mint, { fs: 15, interact: 'handwash' }));
+      objs.push(box('kit_prep', 404, 218, 256, 54, 'PREP / EQUIP COUNTER', PAL.mintFill, PAL.mint, { fs: 16 }));
+
+      // OFFICE + Door + JACK TABLE
+      objs.push(box('kit_office', 280, 354, 380, 198, 'OFFICE', PAL.locked, '#6A5E60', { dashed: true, fs: 22 }));
+      objs.push(box('kit_off_door', 642, 422, 38, 56, 'Door', PAL.slate, PAL.cream, { fs: 14, solid: false }));
+      objs.push(box('kit_jack', 356, 574, 138, 154, 'JACK TABLE', PAL.mintFill, PAL.gold, { fs: 18 }));
+
+      // SHELF RACK 1 & SHELF RACK 2
+      objs.push(box('kit_sr1', 720, 364, 46, 224, 'SHELF\nRACK\n1', '#3D3537', PAL.mint, { dashed: true, fs: 14 }));
+      objs.push(box('kit_sr2', 1170, 446, 46, 256, 'SHELF\nRACK\n2', '#3D3537', PAL.mint, { dashed: true, fs: 14 }));
+
+      // Middle Column: THAWING, NOODLE STOVES 1-2, BACK UP TABLE 2, VEGGIE SINK
+      objs.push(box('kit_thaw', 820, 226, 120, 128, 'THAWING\nCABINET', PAL.mintDeep, PAL.mint, { fs: 16, interact: 'freezer' }));
+      objs.push(stoveObj('kit_ns1', 820, 376, 120, 112, 'NOODLE\nSTOVE 1\n(20 + -)'));
+      objs.push(stoveObj('kit_ns2', 820, 508, 120, 112, 'NOODLE\nSTOVE 2\n(20 + -)'));
+      objs.push(box('kit_bu2', 820, 642, 120, 112, 'BACK UP\nTABLE 2\n(Noodles)', PAL.mintFill, PAL.mint, { fs: 16, interact: 'noodle' }));
+      objs.push(box('kit_veg', 820, 772, 120, 76, 'VEGGIE SINK\n& PREP', PAL.slate, PAL.mint, { fs: 15, interact: 'noodle' }));
+
+      // Center-Right Split Table: FRIES FREEZER -> RICE/BURGER -> NOODLE PREP -> COOKED RICE POT
+      objs.push(box('kit_fries_frz', 1000, 226, 116, 110, 'FRIES\nFREEZER', PAL.mintDeep, PAL.mint, { fs: 16, interact: 'fries' }));
+      objs.push(box('kit_rb', 1000, 358, 92, 222, 'RICE /\nBURGER\nPREP', PAL.mintFill, PAL.mint, { fs: 16, interact: 'rice_burger' }));
+      objs.push(box('kit_np', 1000, 600, 92, 212, 'NOODLE\nPREP', PAL.mintFill, PAL.mint, { fs: 16, interact: 'noodle' }));
+      objs.push(roundTableObj(1046, 868, 34, 'COOKED\nRICE POT', PAL.goldFill, PAL.gold));
+
+      // Right Frying Line: BREADING TABLE + FRYER 1..4 + SMALL FRYER 1..2 + RICE COOKER
+      objs.push(box('kit_bread', 1280, 226, 132, 152, 'BREADING\nTABLE', PAL.mintFill, PAL.mint, { fs: 17, interact: 'breading' }));
+      for (let i = 0; i < 4; i++) {
+        objs.push(box(`kit_fry${i + 1}`, 1280, 396 + i * 86, 132, 72, `FRYER ${i + 1}`, PAL.redDark, PAL.red, { fs: 17, interact: 'fryer' }));
+      }
+      objs.push(box('kit_sf1', 1280, 744, 132, 48, 'SMALL FRYER 1', PAL.redDark, PAL.gold, { fs: 15, interact: 'fries' }));
+      objs.push(box('kit_sf2', 1280, 804, 132, 48, 'SMALL FRYER 2', PAL.redDark, PAL.gold, { fs: 15, interact: 'fries' }));
+      objs.push(roundTableObj(1366, 892, 30, 'RICE\nCOOKER', PAL.goldFill, PAL.gold));
+
+      // Bottom: PC PASS-THROUGH + South TO COUNTER passage
+      objs.push(box('kit_pc', 920, 944, 490, 44, 'PC PASS-THROUGH  <--->  CP (COUNTER OUTSIDE)', PAL.goldFill, PAL.gold, { fs: 17, interact: 'pass_through' }));
+      objs.push(box('kit_to_counter', 515, 960, 210, 56, 'TO COUNTER (Floor 1)\nv', PAL.espresso, PAL.gold, {
+        dashed: true, fs: 17, solid: false, portal: { to: 'floor1', tx: 980, ty: 345 }, interact: 'portal_f1'
+      }));
+
+      return {
+        id: 'kitchen',
+        nameEn: 'GROUND FLOOR — KITCHEN (One-Way)',
+        nameVi: 'TẦNG TRỆT — BẾP MỘT CHIỀU',
+        w: 1480, h: 1050,
+        floorRects, walls, objs,
+        spawn: { x: 1180, y: 310 }
+      };
+    }
+
+    function buildDryStorage() {
+      // Matches dry_storage_wireframe_v1.png (1140 x 720 world space)
+      const floorRects = [
+        { x: 60, y: 60, w: 460, h: 600 },   // main rack storage room
+        { x: 520, y: 180, w: 540, h: 160 }  // vestibule corridor
+      ];
+      const walls = [
+        { x: 30, y: 30, w: 490, h: 30 },
+        { x: 30, y: 30, w: 30, h: 660 },
+        { x: 30, y: 660, w: 490, h: 30 },
+        { x: 500, y: 30, w: 30, h: 160 },
+        { x: 500, y: 340, w: 30, h: 350 },
+        { x: 500, y: 150, w: 590, h: 30 },
+        { x: 500, y: 340, w: 590, h: 30 },
+        { x: 1060, y: 150, w: 30, h: 220 }
+      ];
+      const objs = [];
+      objs.push(box('ds_top', 145, 76, 280, 54, 'DRY GOODS RACK', PAL.mintFill, PAL.mint, { interact: 'dry_rack' }));
+      objs.push(box('ds_bot', 145, 592, 280, 54, 'DRY GOODS RACK', PAL.mintFill, PAL.mint, { interact: 'dry_rack' }));
+      objs.push(box('ds_left', 78, 152, 54, 420, 'DRY\nRACK', PAL.mintFill, PAL.mint, { interact: 'dry_rack' }));
+      objs.push(box('ds_mid', 260, 182, 54, 360, 'DRY\nRACK', PAL.mintFill, PAL.mint, { interact: 'dry_rack' }));
+      objs.push(box('ds_right', 432, 345, 54, 232, 'DRY\nRACK', PAL.mintFill, PAL.mint, { interact: 'dry_rack' }));
+
+      // Door 2 (KEY), Outside Window, Door 1 (KEY -> returns to Floor 2)
+      objs.push(box('ds_door2', 494, 210, 44, 100, 'DOOR 2\n(KEY)', PAL.red, PAL.gold, { fs: 15, solid: false, interact: 'key_door' }));
+      objs.push(box('ds_win', 705, 148, 150, 34, 'OUTSIDE WINDOW', PAL.slate, PAL.cream, { fs: 15 }));
+      objs.push(box('ds_door1', 1020, 200, 44, 120, 'DOOR 1\n(KEY)', PAL.red, PAL.gold, {
+        fs: 15, solid: false, portal: { to: 'floor2', tx: 842, ty: 105 }, interact: 'portal_f2'
+      }));
+
+      return {
+        id: 'dry_storage',
+        nameEn: 'DRY STORAGE ROOM (Floor 2)',
+        nameVi: 'KHO KHÔ (Tầng 2)',
+        w: 1120, h: 720,
+        floorRects, walls, objs,
+        spawn: { x: 960, y: 260 }
+      };
+    }
+
+    function buildPartyRoom() {
+      // Matches BOTH party_room_wireframe_v1.png (<10 Std) & party_room_u_shape_v1.png (>=10 U-Shape)
+      const floorRects = [{ x: 90, y: 50, w: 680, h: 760 }];
+      const walls = [
+        { x: 60, y: 20, w: 740, h: 30 },
+        { x: 60, y: 810, w: 740, h: 30 },
+        { x: 60, y: 20, w: 30, h: 820 },
+        { x: 770, y: 20, w: 30, h: 820 },
+      ];
+      const objs = [];
+
+      // Fixed top equipment & decor + 2-Way Sliding Party Door
+      objs.push(box('pr_spkl', 120, 70, 42, 80, 'SPK\nL', PAL.slate, PAL.cream, { fs: 15, interact: 'speakers' }));
+      objs.push(box('pr_spkr', 178, 70, 42, 80, 'SPK\nR', PAL.slate, PAL.cream, { fs: 15, interact: 'speakers' }));
+      objs.push(box('pr_pdoor', 84, 200, 44, 86, 'Party\nDoor\n<->', PAL.red, PAL.cream, {
+        fs: 14, solid: false, portal: { to: 'floor2', tx: 970, ty: 455 }, interact: 'portal_f2'
+      }));
+
+      objs.push(box('pr_banner', 270, 68, 240, 54, 'PARTY DECOR BANNER', PAL.partyBg, PAL.red, { dashed: true, fs: 17, interact: 'party_decor' }));
+      objs.push(box('pr_bal', 265, 146, 94, 52, 'Balloons', PAL.red, PAL.gold, { fs: 16, interact: 'party_decor' }));
+      objs.push(box('pr_dec', 418, 146, 94, 52, 'Decor Props', PAL.red, PAL.gold, { fs: 16, interact: 'party_decor' }));
+      objs.push(box('pr_nook', 574, 68, 168, 118, 'STORAGE NOOK\n(Balloons, Pump,\nLetter Boards)', PAL.mintDeep, PAL.mint, { dashed: true, fs: 14, interact: 'party_decor' }));
+      objs.push(box('pr_love', 586, 206, 156, 134, 'LOVE TABLE\n(Cake, Gift\n& Props)', PAL.brownTable, PAL.gold, { fs: 16, interact: 'love_table' }));
+
+      if (!gs.partyUShape) {
+        // STANDARD (< 10 Guests): 5 paired brown square tables + pink/green backless sofa stools
+        const addSquarePair = (px, py) => {
+          objs.push(box('pt' + px + py, px, py, 56, 54, '', PAL.brownTable, PAL.woodSeat));
+          objs.push(box('pt2' + px + py, px + 66, py, 56, 54, '', PAL.brownTable, PAL.woodSeat));
+          objs.push(roundStoolObj(px + 28, py - 24, 'pink'));
+          objs.push(roundStoolObj(px + 94, py - 24, 'pink'));
+          objs.push(roundStoolObj(px + 28, py + 78, 'green'));
+          objs.push(roundStoolObj(px + 94, py + 78, 'green'));
+        };
+        for (const ly of [395, 558, 720]) addSquarePair(122, ly);
+        for (const ry of [430, 710]) addSquarePair(606, ry);
+      } else {
+        // U-SHAPE (>= 10 Guests): 13 brown square tables in U-Shape + 15 outer pink/green stools
+        const xs = [268, 326, 384, 442, 500];
+        const ys = [444, 502, 560, 618];
+        xs.forEach((tx, idx) => {
+          objs.push(box('pu_b' + idx, tx, 676, 54, 52, '', PAL.brownTable, PAL.woodSeat));
+          objs.push(roundStoolObj(tx + 27, 752, idx % 2 === 0 ? 'pink' : 'green'));
+        });
+        ys.forEach((ty, idx) => {
+          objs.push(box('pu_l' + idx, xs[0], ty, 54, 52, '', PAL.brownTable, PAL.woodSeat));
+          objs.push(roundStoolObj(xs[0] - 24, ty + 26, idx % 2 === 0 ? 'green' : 'pink'));
+          objs.push(box('pu_r' + idx, xs[4], ty, 54, 52, '', PAL.brownTable, PAL.woodSeat));
+          objs.push(roundStoolObj(xs[4] + 78, ty + 26, idx % 2 === 0 ? 'pink' : 'green'));
+        });
+        objs.push(roundStoolObj(xs[0] - 24, 702, 'pink'));
+        objs.push(roundStoolObj(xs[4] + 78, 702, 'green'));
+      }
+
+      return {
+        id: 'party_room',
+        nameEn: gs.partyUShape ? 'PARTY ROOM (>=10 U-Shape)' : 'PARTY ROOM (<10 Standard)',
+        nameVi: gs.partyUShape ? 'PARTY ROOM (>=10 Chữ U)' : 'PARTY ROOM (<10 Chuẩn)',
+        w: 860, h: 860,
+        floorRects, walls, objs,
+        spawn: { x: 220, y: 260 }
+      };
+    }
+
+    const MAP_BUILDERS = {
+      floor1: buildFloor1,
+      floor2: buildFloor2,
+      kitchen: buildKitchen,
+      dry_storage: buildDryStorage,
+      party_room: buildPartyRoom
+    };
+    let currentMap = MAP_BUILDERS[gs.mapId]();
+
+    // =========================================================================
+    // 4. PLAYER, AI CREW & PHYSICS / COLLISION
+    // =========================================================================
+    const player = {
+      x: currentMap.spawn.x,
+      y: currentMap.spawn.y,
+      w: 36, h: 18, // Ground footprint hitbox for smooth 2-tile walks & Y-Sort
+      facing: 'down', // down | up | right | left
+      walkCycle: 0,
+      moving: false,
+      hands: 'Empty',
+      speed: 235
+    };
+
+    const aiCrew = [
+      { map: 'floor1', sprite: 'counter_female', name: 'AI TAKE HOME', x: 845, y: 465, pts: [{x:845,y:465},{x:1080,y:465},{x:1080,y:440},{x:845,y:440}], idx: 0, t: 0, facing: 'down', walkCycle: 0 },
+      { map: 'floor1', sprite: 'dining_male', name: 'AI DINING F1', x: 300, y: 460, pts: [{x:300,y:460},{x:535,y:460},{x:535,y:735},{x:300,y:735}], idx: 0, t: 0, facing: 'right', walkCycle: 0 },
+      { map: 'floor2', sprite: 'dining_female', name: 'AI DINING F2', x: 560, y: 500, pts: [{x:560,y:500},{x:940,y:500},{x:940,y:850},{x:560,y:850}], idx: 0, t: 0, facing: 'right', walkCycle: 0 },
+      { map: 'kitchen', sprite: 'kitchen_regular_male', name: 'AI PANTRY', x: 965, y: 420, pts: [{x:965,y:420},{x:965,y:790},{x:1145,y:790},{x:1145,y:910},{x:965,y:910}], idx: 0, t: 0, facing: 'down', walkCycle: 0 },
+      { map: 'kitchen', sprite: 'kitchen_masterchef_male', name: 'AI FRYMAN', x: 1242, y: 310, pts: [{x:1242,y:310},{x:1242,y:720},{x:1242,y:885},{x:1242,y:310}], idx: 0, t: 0, facing: 'down', walkCycle: 0 },
+      { map: 'dry_storage', sprite: 'kitchen_regular_female', name: 'AI BACK UP', x: 205, y: 200, pts: [{x:205,y:200},{x:205,y:560},{x:375,y:560},{x:375,y:200}], idx: 0, t: 0, facing: 'down', walkCycle: 0 },
+      { map: 'party_room', sprite: 'dining_female', name: 'AI PARTY HOST', x: 280, y: 320, pts: [{x:280,y:320},{x:530,y:320},{x:530,y:400},{x:280,y:400}], idx: 0, t: 0, facing: 'right', walkCycle: 0 }
+    ];
+
+    function teleportMap(targetId, tx = null, ty = null) {
+      sfx(680, 0.06);
+      gs.mapId = targetId;
+      currentMap = MAP_BUILDERS[targetId]();
+      player.x = tx !== null ? tx : currentMap.spawn.x;
+      player.y = ty !== null ? ty : currentMap.spawn.y;
+      player.facing = 'down';
+      portalCooldown = 0.65;
+      document.querySelectorAll('.pill[id^="m-"]').forEach(b => b.classList.remove('active'));
+      const btn = document.getElementById('m-' + targetId);
+      if (btn) btn.classList.add('active');
+      document.getElementById('btn-party-mode').classList.toggle('hidden', targetId !== 'party_room');
+      updateHUD();
+      toast(gs.lang === 'vi' ? `Đã chuyển tới: ${currentMap.nameVi}` : `Entered: ${currentMap.nameEn}`, 1.8);
+    }
+
+    function changePlayerSprite(k) {
+      sfx(600, 0.04);
+      playerSpriteKey = k;
+    }
+
+    function togglePartyMode() {
+      sfx(720, 0.06);
+      gs.partyUShape = !gs.partyUShape;
+      document.getElementById('btn-party-mode').textContent = gs.partyUShape
+        ? (gs.lang === 'vi' ? 'Tiệc: >=10 Chữ U' : 'Party: >=10 U-Shape')
+        : (gs.lang === 'vi' ? 'Tiệc: <10 Chuẩn' : 'Party: <10 Std');
+      if (gs.mapId === 'party_room') {
+        currentMap = buildPartyRoom();
+        toast(gs.partyUShape
+          ? (gs.lang === 'vi' ? 'Đã đổi sang bố cục U-Shape (13 bàn + 15 ghế)' : 'Switched to >=10 U-Shape Banquet (13 tables + 15 stools)')
+          : (gs.lang === 'vi' ? 'Đã đổi về bố cục chuẩn (<10 khách)' : 'Switched to Standard Layout (<10 guests)'));
+      }
+      updateHUD();
+    }
+
+    function toggleAI() {
+      sfx(540, 0.04);
+      gs.aiEnabled = !gs.aiEnabled;
+      document.getElementById('btn-ai-toggle').textContent = `AI Crew: ${gs.aiEnabled ? 'ON' : 'OFF'}`;
+    }
+
+    let keybinds = JoyChickKeybinds.load();
+    let paused = false;
+    const kbModal = JoyChickKeybinds.createController({
+      hostEl: document.querySelector('.stage-wrap'),
+      getLang: () => gs.lang,
+      onBlip: sfx,
+      onSave: saved => {
+        keybinds = saved;
+        applyI18n();
+        toast(gs.lang === 'vi' ? '✓ Đã cập nhật cấu hình phím!' : '✓ Keybinds updated!', 1.8);
+      }
+    });
+
+    function togglePause(forceState) {
+      paused = typeof forceState === 'boolean' ? forceState : !paused;
+      Object.keys(keys).forEach(k => delete keys[k]);
+      document.getElementById('pause-ov').classList.toggle('hidden', !paused);
+      sfx(paused ? 420 : 640, 0.05);
+    }
+
+    function openKeybindsModal() {
+      Object.keys(keys).forEach(k => delete keys[k]);
+      sfx(680, 0.05);
+      kbModal.open();
+    }
+
+    function openKeybindsFromPause() {
+      togglePause(false);
+      openKeybindsModal();
+    }
+
+    function toggleLang() {
+      sfx(620, 0.04);
+      gs.lang = gs.lang === 'vi' ? 'en' : 'vi';
+      try {
+        localStorage.setItem('joychick95_options', JSON.stringify({ ...savedOpts, lang: gs.lang }));
+      } catch (e) {}
+      applyI18n();
+    }
+
+    function applyI18n() {
+      const vi = gs.lang === 'vi';
+      const lnk = document.getElementById('lnk-menu');
+      if (lnk) lnk.href = `index.html?lang=${gs.lang}`;
+      const pMenu = document.getElementById('pause-menu');
+      if (pMenu) pMenu.href = `index.html?lang=${gs.lang}`;
+      const f = JoyChickKeybinds.formatCode;
+      const moveStr = `${f(keybinds.up.primary)}/${f(keybinds.left.primary)}/${f(keybinds.down.primary)}/${f(keybinds.right.primary)}`;
+      const actStr = `${f(keybinds.interact.primary)} / ${f(keybinds.interact.alt)}`;
+      const pauseStr = `${f(keybinds.pause.primary)}`;
+
+      document.getElementById('btn-keys').textContent = vi ? 'ĐỔI PHÍM' : 'KEYS';
+      document.getElementById('btn-touch-e').textContent = f(keybinds.interact.primary).slice(0, 3);
+      document.getElementById('pause-title').textContent = vi ? 'TẠM DỪNG CA' : 'SHIFT PAUSED';
+      document.getElementById('pause-resume').textContent = vi ? '▶ TIẾP TỤC CA' : '▶ RESUME SHIFT';
+      document.getElementById('pause-keys').textContent = vi ? 'ĐỔI PHÍM (KEY MAPPING)' : 'KEY MAPPING';
+      if (pMenu) pMenu.textContent = vi ? '◀ QUAY LẠI MENU' : '◀ MAIN MENU';
+
+      document.getElementById('btn-party-mode').textContent = gs.partyUShape
+        ? (vi ? 'Tiệc: >=10 Chữ U' : 'Party: >=10 U-Shape')
+        : (vi ? 'Tiệc: <10 Chuẩn' : 'Party: <10 Std');
+      document.getElementById('hud-controls').textContent = vi
+        ? `[${moveStr}] Di chuyển • [${actStr}] Tương tác • [${pauseStr}] Tạm dừng • [1–5] Đổi map`
+        : `[${moveStr}] Move • [${actStr}] Interact • [${pauseStr}] Pause • [1–5] Quick Map`;
+      if (kbModal.isOpen()) kbModal.render();
+      updateHUD();
+    }
+
+    // Collision AABB check against walls + solid objects + map playable area
+    function collides(rx, ry, rw, rh) {
+      // Must remain inside at least one walkable floorRect or slightly intersecting a portal threshold
+      const cx = rx + rw / 2, cy = ry + rh / 2;
+      const inFloor = currentMap.floorRects.some(f => cx >= f.x && cx <= f.x + f.w && cy >= f.y && cy <= f.y + f.h);
+      if (!inFloor) return true;
+      for (const w of currentMap.walls) {
+        if (rx < w.x + w.w && rx + rw > w.x && ry < w.y + w.h && ry + rh > w.y) return true;
+      }
+      for (const o of currentMap.objs) {
+        if (!o.solid) continue;
+        // Shrink furniture solid box slightly on top edge for cozy top-down 3/4 walk-behind depth!
+        const sy = o.y + Math.min(12, o.h * 0.25);
+        const sh = Math.max(8, o.h - Math.min(12, o.h * 0.25));
+        if (rx < o.x + o.w && rx + rw > o.x && ry < sy + sh && ry + rh > sy) return true;
+      }
+      return false;
+    }
+
+    function nearestInteractable() {
+      const pcx = player.x + player.w / 2;
+      const pcy = player.y + player.h / 2;
+      let best = null, bestD = 76;
+      for (const o of currentMap.objs) {
+        if (!o.interact && !o.portal) continue;
+        const cx = o.x + o.w / 2, cy = o.y + o.h / 2;
+        // Distance to nearest point on rectangle
+        const nx = Math.max(o.x, Math.min(pcx, o.x + o.w));
+        const ny = Math.max(o.y, Math.min(pcy, o.y + o.h));
+        const d = Math.hypot(pcx - nx, pcy - ny);
+        if (d < bestD) { bestD = d; best = o; }
+      }
+      return best;
+    }
+
+    function triggerInteract() {
+      const o = nearestInteractable();
+      if (!o) { sfx(220, 0.04); return; }
+      if (o.portal && (!o.interact || o.interact.startsWith('portal_'))) {
+        teleportMap(o.portal.to, o.portal.tx, o.portal.ty);
+        return;
+      }
+      const vi = gs.lang === 'vi';
+      switch (o.interact) {
+        case 'breaker':
+          gs.powerOn = !gs.powerOn;
+          o.label = `BREAKER PANEL (Power: ${gs.powerOn ? 'ON' : 'OFF'})`;
+          sfx(gs.powerOn ? 780 : 300, 0.08);
+          toast(vi ? `BREAKER PANEL: Điện bếp đã ${gs.powerOn ? 'BẬT' : 'TẮT'}` : `BREAKER PANEL: Power switched ${gs.powerOn ? 'ON' : 'OFF'}`);
+          break;
+        case 'staff_room':
+          gs.uniformEquipped = true;
+          sfx(640, 0.06);
+          toast(vi ? 'STAFF ROOM: Đã cất điện thoại vào 3 Lockers & mặc đúng đồng phục!' : 'STAFF ROOM: Personal phone stowed in Locker & Uniform Equipped!');
+          break;
+        case 'freezer':
+          player.hands = 'Raw Chicken (FIFO)';
+          sfx(660, 0.05);
+          toast(vi ? 'WALK-IN FREEZER (<5°C): Đã lấy gà lô cũ nhất (FIFO)!' : 'WALK-IN FREEZER (<5°C): Pulled oldest FIFO chicken crate!');
+          break;
+        case 'breading':
+          if (!gs.powerOn) { sfx(200, 0.09); toast(vi ? '⚠ Điện đang TẮT! Bật BREAKER PANEL trên OFFICE trước.' : '⚠ Power OFF! Pull BREAKER PANEL ON first.'); break; }
+          gs.fryerState = 'BREADED';
+          player.hands = 'Breaded Batch';
+          sfx(700, 0.05);
+          toast(vi ? 'BREADING TABLE: Đã tẩm & rũ bột xong → cho vào FRYER 1–4!' : 'BREADING TABLE: Coated & rested -> Drop into FRYER 1-4!');
+          break;
+        case 'fryer':
+          if (!gs.powerOn) { sfx(200, 0.09); toast(vi ? '⚠ Bật BREAKER PANEL trước khi chiên!' : '⚠ Turn BREAKER PANEL ON first!'); break; }
+          if (gs.fryerState === 'EMPTY' || gs.fryerState === 'BREADED') {
+            gs.fryerState = 'FRYING'; gs.fryerTimer = 9.0; gs.fryerTossed = false;
+            player.hands = 'Empty';
+            sfx(740, 0.07);
+            toast(vi ? 'FRYER: Đang chiên áp suất (9s)! Nhớ đảo gà ở giữa giờ.' : 'FRYER: Pressure frying (9s)! Toss chicken mid-cycle.');
+          } else if (gs.fryerState === 'FRYING' && gs.fryerTimer <= 5.5 && !gs.fryerTossed) {
+            gs.fryerTossed = true;
+            sfx(820, 0.06);
+            toast(vi ? 'FRYER: Đã đảo gà đúng nhịp! Giòn chuẩn F score.' : 'FRYER: Tossed chicken on cue! Peak F quality.');
+          } else if (gs.fryerState === 'READY') {
+            gs.fryerState = 'EMPTY'; gs.holdingChicken += 2; gs.holdingTimer = 60;
+            sfx(880, 0.08);
+            toast(vi ? 'Đã vớt gà vào Tủ Giữ Nhiệt (60s Holding Time)!' : 'Transferred crispy chicken to Hot-Holding (60s limit)!');
+          } else if (gs.fryerState === 'BURNT') {
+            gs.fryerState = 'EMPTY'; gs.wasteCount++; gs.fScore = Math.max(0, gs.fScore - 5);
+            sfx(210, 0.1);
+            toast(vi ? 'Đã hủy mẻ gà cháy vào Waste (-5 điểm F)!' : 'Discarded Burnt batch to Waste (-5 F Score)!');
+          } else {
+            toast(vi ? `FRYER đang chiên (${Math.ceil(gs.fryerTimer)}s)...` : `FRYER busy (${Math.ceil(gs.fryerTimer)}s)...`);
+          }
+          break;
+        case 'noodle':
+        case 'stoves':
+        case 'rice_burger':
+        case 'fries':
+          if (!gs.powerOn) { sfx(200, 0.09); toast(vi ? '⚠ Bật BREAKER PANEL trước!' : '⚠ Pull BREAKER PANEL ON first!'); break; }
+          player.hands = 'Prepped Side Dish';
+          sfx(690, 0.06);
+          toast(vi ? `${o.label.replace(/\n/g,' ')}: Đã hoàn thành món phụ -> chuyển ra PC PASS-THROUGH!` : `${o.label.replace(/\n/g,' ')}: Prepped side -> Bring to PC PASS-THROUGH!`);
+          break;
+        case 'pass_through':
+          if (gs.kdsOrders > 0 && gs.holdingChicken > 0) {
+            gs.kdsOrders--; gs.holdingChicken--; gs.cash += 95000;
+            gs.sScore = Math.min(100, gs.sScore + 2);
+            player.hands = 'Empty';
+            sfx(940, 0.09);
+            toast(vi ? 'PC PASS-THROUGH: Giao đơn cho CP thành công (+95K)!' : 'PC PASS-THROUGH: Passed completed order to CP (+95K)!');
+          } else {
+            toast(vi ? 'Kiểm tra món tại PC PASS-THROUGH (cần KDS Ticket + Gà nóng)' : 'PC PASS-THROUGH (needs active KDS Ticket & Holding Chicken)');
+          }
+          break;
+        case 'counter_zone':
+          if (player.hands === 'Empty') {
+            gs.kdsOrders++;
+            sfx(760, 0.06);
+            toast(vi ? `COUNTER (CA 1): Nhận đơn mới #${gs.kdsOrders} → Bắn KDS xuống KITCHEN!` : `COUNTER (CA 1): New Order #${gs.kdsOrders} pushed to KDS!`);
+          } else {
+            player.hands = 'Empty'; gs.cash += 85000;
+            sfx(880, 0.08);
+            toast(vi ? 'COUNTER / TAKE HOME: Gạch đơn bằng bút cài áo & giao khách (+85K)!' : 'COUNTER / TAKE HOME: Crossed off order & handed off (+85K)!');
+          }
+          break;
+        case 'table8p':
+          if ((gs.mapId === 'floor1' && gs.f1Dirty) || (gs.mapId === 'floor2' && gs.f2Dirty)) {
+            if (gs.mapId === 'floor1') gs.f1Dirty = false; else gs.f2Dirty = false;
+            gs.cScore = Math.min(100, gs.cScore + 4);
+            sfx(800, 0.06);
+            toast(vi ? 'DINING: Đã thu khay & lau bàn bằng đai 3 túi (APS + 2 khăn)!' : 'DINING: Bussed tray & sanitized with 3-pouch belt!');
+          } else {
+            if (gs.mapId === 'floor1') gs.f1Dirty = true; else gs.f2Dirty = true;
+            sfx(420, 0.05);
+            toast(vi ? 'Khách vừa ăn xong (Table Dirty) — bấm E lần nữa để lau!' : 'Guest finished eating (Table Dirty) — press E again to sanitize!');
+          }
+          break;
+        case 'sauce':
+          gs.sauceLevel = 100; gs.sScore = Math.min(100, gs.sScore + 2);
+          sfx(720, 0.05);
+          toast(vi ? 'FILL SAUCE: Đã châm đầy tương cà/tương ớt (100%)!' : 'FILL SAUCE: Refilled dining condiment station (100%)!');
+          break;
+        case 'dumbwaiter_f1':
+        case 'dumbwaiter_f2':
+          sfx(600, 0.08);
+          toast(vi ? 'DUMBWAITER: Thang nâng đang chuyển khay giữa Tầng 1 ↔ Tầng 2 (~2s)' : 'DUMBWAITER: Transferring tray between Floor 1 <-> Floor 2 (~2s)');
+          break;
+        case 'dry_rack':
+          player.hands = 'FIFO Dry Supplies';
+          sfx(640, 0.05);
+          toast(vi ? 'DRY STORAGE: Đã xuất hộp giấy & túi theo FIFO!' : 'DRY STORAGE: Pulled dry boxes via FIFO!');
+          break;
+        case 'key_door':
+          gs.hasKey = !gs.hasKey;
+          sfx(520, 0.05);
+          toast(vi ? `Chìa khóa kho khô: ${gs.hasKey ? 'ĐÃ CÓ KEY (MỞ)' : 'ĐÃ KHÓA'}` : `Dry Storage Key: ${gs.hasKey ? 'UNLOCKED' : 'LOCKED'}`);
+          break;
+        case 'portal_dry':
+          if (!gs.hasKey) { sfx(190, 0.1); toast(vi ? '🔒 Cửa Kho Khô yêu cầu KEY!' : '🔒 DRY STORAGE ROOM requires Key!'); break; }
+          if (o.portal) teleportMap(o.portal.to, o.portal.tx, o.portal.ty);
+          break;
+        case 'locked_lab':
+          sfx(180, 0.09);
+          toast(vi ? '🔒 Phòng LAB hiện tại đang khóa (chờ Phase sau).' : '🔒 LAB room is currently LOCKED.');
+          break;
+        case 'tool_room':
+          sfx(560, 0.05);
+          toast(vi ? 'TOOL ROOM: Tủ hóa chất & dụng cụ vệ sinh đã khóa đúng chuẩn HACCP.' : 'TOOL ROOM: Cleaning & chemical cabinet properly secured.');
+          break;
+        case 'party_decor':
+        case 'love_table':
+          sfx(820, 0.07);
+          toast(vi ? 'PARTY DECOR: Trang trí Banner / LOVE TABLE (Bánh kem & Quà) sẵn sàng!' : 'PARTY DECOR: Staged Banner / LOVE TABLE (Cake & Gifts)!');
+          break;
+        case 'speakers':
+          sfx(523, 0.06); setTimeout(() => sfx(659, 0.06), 70); setTimeout(() => sfx(784, 0.08), 140);
+          toast(vi ? '🎵 SPK L/R: Nhạc Kids Party & Mini-Game Mascot đang phát!' : '🎵 SPK L/R: Playing Kids Party Music for Mascot Rhythm!');
+          break;
+        case 'sink3bay':
+        case 'dishwasher':
+        case 'handwash':
+        case 'sink_f1':
+        case 'sink_f2':
+          gs.cScore = Math.min(100, gs.cScore + 2);
+          sfx(750, 0.06);
+          toast(vi ? '🧼 Đã rửa & khử trùng đúng chuẩn vệ sinh (+2 điểm C)!' : '🧼 Sanitized cleanly (+2 C Score)!');
+          break;
+        case 'backup':
+          if (gs.holdingChicken > 0 && gs.holdingTimer <= 0) {
+            gs.holdingChicken = 0; gs.wasteCount++;
+            sfx(320, 0.07);
+            toast(vi ? 'BACK UP: Đã hủy gà hết Holding Time 60p vào Waste (Bảo vệ điểm F)!' : 'BACK UP: Discarded expired holding batch to Waste!');
+          } else {
+            toast(vi ? `Tủ giữ nhiệt: còn ${gs.holdingChicken} phần (${Math.ceil(gs.holdingTimer)}s Holding)` : `Holding Cabinet: ${gs.holdingChicken} batches (${Math.ceil(gs.holdingTimer)}s left)`);
+          }
+          break;
+      }
+      updateHUD();
+    }
+
+    function updateHUD() {
+      const vi = gs.lang === 'vi';
+      document.getElementById('hud-zone').textContent = vi ? currentMap.nameVi : currentMap.nameEn;
+      document.getElementById('hud-role').textContent = `${gs.dept} (${gs.station}) • ${vi ? 'Tay' : 'Hands'}: ${player.hands}`;
+      document.getElementById('hud-facilities').textContent = `${vi ? 'Điện' : 'Power'}: ${gs.powerOn ? 'ON' : 'OFF'} | Key: ${gs.hasKey ? 'YES' : 'NO'} | ${vi ? 'Chiên' : 'Fry'}: ${gs.fryerState} | Hold: ${gs.holdingChicken}`;
+      document.getElementById('hud-cash').textContent = gs.cash.toLocaleString('en-US') + 'đ';
+      document.getElementById('sc-f').textContent = gs.fScore;
+      document.getElementById('sc-s').textContent = gs.sScore;
+      document.getElementById('sc-c').textContent = gs.cScore;
+      document.getElementById('sc-w').textContent = gs.wasteCount;
+      document.getElementById('hud-kds').textContent = `KDS Orders: ${gs.kdsOrders} | Holding Timer: ${Math.ceil(gs.holdingTimer)}s`;
+
+      // Cross-floor alert badge (FR-SYS-06)
+      const alertEl = document.getElementById('hud-alert');
+      if (gs.f2Dirty && gs.mapId !== 'floor2') {
+        alertEl.textContent = vi ? '⚠ TẦNG 2 (UPPER FLOOR) CẦN DỌN BÀN!' : '⚠ UPPER FLOOR TABLE DIRTY!';
+        alertEl.classList.remove('hidden');
+      } else if (gs.fryerState === 'READY' && gs.mapId !== 'kitchen') {
+        alertEl.textContent = vi ? '🍗 GÀ CHÍN RỒI — VỀ KITCHEN VỚT NGAY!' : '🍗 FRYER READY IN KITCHEN!';
+        alertEl.classList.remove('hidden');
+      } else {
+        alertEl.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 5. INPUT HANDLING & GAME UPDATE LOOP
+    // =========================================================================
+    const keys = {};
+    const vkey = { up: false, down: false, left: false, right: false };
+    let portalCooldown = 0;
+
+    function isActionHeld(actionId) {
+      return Object.keys(keys).some(code => keys[code] && JoyChickKeybinds.matches(keybinds, actionId, code));
+    }
+
+    window.addEventListener('blur', () => Object.keys(keys).forEach(k => delete keys[k]));
+
+    window.addEventListener('keydown', e => {
+      if (kbModal.isOpen()) return;
+      const code = e.code;
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(code)) e.preventDefault();
+
+      if (!keys[code] && JoyChickKeybinds.matches(keybinds, 'pause', code)) {
+        togglePause();
+        keys[code] = true;
+        return;
+      }
+      if (paused) return;
+
+      if (!keys[code] && JoyChickKeybinds.matches(keybinds, 'interact', code)) triggerInteract();
+      keys[code] = true;
+      if (code === 'Digit1') teleportMap('floor1');
+      if (code === 'Digit2') teleportMap('kitchen');
+      if (code === 'Digit3') teleportMap('floor2');
+      if (code === 'Digit4') teleportMap('dry_storage');
+      if (code === 'Digit5') teleportMap('party_room');
+    });
+    window.addEventListener('keyup', e => { keys[e.code] = false; });
+
+    function stepSimulation(dt) {
+      if (toastTimer > 0) {
+        toastTimer -= dt;
+        if (toastTimer <= 0) document.getElementById('toast').classList.add('hidden');
+      }
+      if (paused || kbModal.isOpen()) return;
+      if (portalCooldown > 0) portalCooldown -= dt;
+
+      // Fryer & Holding timers
+      if (gs.fryerState === 'FRYING') {
+        gs.fryerTimer -= dt;
+        if (gs.fryerTimer <= 5.5 && gs.fryerTimer > 5.4 && !gs.fryerTossed) {
+          sfx(640, 0.05);
+          toast(gs.lang === 'vi' ? '🔔 Nhắc đảo gà tại FRYER! Bấm [E] để đảo.' : '🔔 Toss chicken prompt at FRYER! Press [E].');
+        }
+        if (gs.fryerTimer <= 0) {
+          gs.fryerState = 'READY'; gs.fryerTimer = 7.0;
+          sfx(900, 0.08);
+          toast(gs.lang === 'vi' ? '🍗 FRYER CHÍN! Bấm [E] vớt ra trước khi cháy.' : '🍗 FRYER READY! Press [E] before burn.');
+          updateHUD();
+        }
+      } else if (gs.fryerState === 'READY') {
+        gs.fryerTimer -= dt;
+        if (gs.fryerTimer <= 0) {
+          gs.fryerState = 'BURNT';
+          sfx(180, 0.12);
+          toast(gs.lang === 'vi' ? '🔥 CHÁY GÀ (BURNT)! Bấm [E] tại FRYER bỏ Waste.' : '🔥 FRYER BURNT! Discard at FRYER.');
+          updateHUD();
+        }
+      }
+      if (gs.holdingChicken > 0 && gs.holdingTimer > 0) {
+        gs.holdingTimer = Math.max(0, gs.holdingTimer - dt);
+      }
+
+      // Player movement
+      let dx = 0, dy = 0;
+      if (isActionHeld('up') || vkey.up) dy -= 1;
+      if (isActionHeld('down') || vkey.down) dy += 1;
+      if (isActionHeld('left') || vkey.left) dx -= 1;
+      if (isActionHeld('right') || vkey.right) dx += 1;
+
+      if (dx !== 0 || dy !== 0) {
+        const len = Math.hypot(dx, dy);
+        dx /= len; dy /= len;
+        if (Math.abs(dx) >= Math.abs(dy)) player.facing = dx > 0 ? 'right' : 'left';
+        else player.facing = dy > 0 ? 'down' : 'up';
+
+        const nx = player.x + dx * player.speed * dt;
+        if (!collides(nx, player.y, player.w, player.h)) player.x = nx;
+        const ny = player.y + dy * player.speed * dt;
+        if (!collides(player.x, ny, player.w, player.h)) player.y = ny;
+
+        player.walkCycle += dt * 11;
+        player.moving = true;
+
+        // Auto-portal traversal when walking directly over Stairs / Doors
+        if (portalCooldown <= 0) {
+          const pcx = player.x + player.w / 2, pcy = player.y + player.h / 2;
+          for (const o of currentMap.objs) {
+            if (!o.portal) continue;
+            if (pcx >= o.x && pcx <= o.x + o.w && pcy >= o.y && pcy <= o.y + o.h) {
+              if (o.interact === 'portal_dry' && !gs.hasKey) continue;
+              teleportMap(o.portal.to, o.portal.tx, o.portal.ty);
+              break;
+            }
+          }
+        }
+      } else {
+        player.moving = false;
+        player.walkCycle = 0;
+      }
+
+      // AI Crew patrol loop on current map
+      if (gs.aiEnabled) {
+        for (const bot of aiCrew) {
+          if (bot.map !== gs.mapId) continue;
+          const target = bot.pts[bot.idx];
+          const bdx = target.x - bot.x, bdy = target.y - bot.y;
+          const dist = Math.hypot(bdx, bdy);
+          if (dist < 6) {
+            bot.idx = (bot.idx + 1) % bot.pts.length;
+          } else {
+            const spd = 95 * dt;
+            bot.x += (bdx / dist) * spd;
+            bot.y += (bdy / dist) * spd;
+            if (Math.abs(bdx) >= Math.abs(bdy)) bot.facing = bdx > 0 ? 'right' : 'left';
+            else bot.facing = bdy > 0 ? 'down' : 'up';
+            bot.walkCycle += dt * 8.5;
+          }
+        }
+      }
+    }
+
+    // =========================================================================
+    // 6. PIXEL-PERFECT RENDERER (Y-Sort + Sprite Sheet Down|Right|Up|FlipX)
+    // =========================================================================
+    function drawRoundRect(x, y, w, h, r, fill, edge, lw = 2.5, dashed = false) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (edge) {
+        ctx.strokeStyle = edge;
+        ctx.lineWidth = lw;
+        if (dashed) ctx.setLineDash([7, 5]);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawMultiLine(text, cx, cy, color = PAL.cream, fs = 17) {
+      if (!text) return;
+      ctx.fillStyle = color;
+      ctx.font = `400 ${fs}px VT323, monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const lines = text.split('\n');
+      const lh = fs * 0.92;
+      const sy = cy - ((lines.length - 1) * lh) / 2;
+      lines.forEach((ln, i) => ctx.fillText(ln, cx, sy + i * lh));
+    }
+
+    function drawChair(c) {
+      let seat = PAL.woodSeat, back = PAL.woodDark, trim = PAL.cream;
+      if (c.style === 'sofa') { seat = PAL.red; back = PAL.redDark; trim = PAL.gold; }
+      else if (c.style === 'green') { seat = PAL.green; back = PAL.greenDark; trim = PAL.cream; }
+      drawRoundRect(c.x, c.y, c.w, c.h, 5, seat, PAL.cream, 1.5);
+      const bt = 8;
+      let bx = c.x + 2, by = c.y + 2, bw = c.w - 4, bh = bt;
+      if (c.facing === 'left') { bx = c.x + c.w - bt; by = c.y + 2; bw = bt; bh = c.h - 4; }
+      else if (c.facing === 'right') { bx = c.x; by = c.y + 2; bw = bt; bh = c.h - 4; }
+      else if (c.facing === 'up') { bx = c.x + 2; by = c.y; bw = c.w - 4; bh = bt; }
+      else { bx = c.x + 2; by = c.y + c.h - bt; bw = c.w - 4; bh = bt; }
+      drawRoundRect(bx, by, bw, bh, 3, back, trim, 1);
+    }
+
+    function drawCharacterSprite(spriteKey, x, y, facing, walkCycle, tag = '') {
+      const img = sprites[spriteKey];
+      // Ground shadow
+      ctx.save();
+      ctx.fillStyle = 'rgba(33, 19, 20, 0.45)';
+      ctx.beginPath();
+      ctx.ellipse(x + 18, y + 14, 15, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      const bob = Math.abs(Math.sin(walkCycle)) * 3.5;
+      const drawW = 54, drawH = 80;
+      const dx = Math.round(x + 18 - drawW / 2);
+      const dy = Math.round(y + 15 - drawH - bob);
+
+      if (img && img.complete && img.naturalWidth >= 192) {
+        // 3 frames in sprite strip: 0=Down (64x96), 1=Right (64x96), 2=Up (64x96)
+        let frameIdx = 0;
+        let flip = false;
+        if (facing === 'up') frameIdx = 2;
+        else if (facing === 'right') frameIdx = 1;
+        else if (facing === 'left') { frameIdx = 1; flip = true; }
+
+        ctx.save();
+        if (flip) {
+          ctx.translate(dx + drawW, dy);
+          ctx.scale(-1, 1);
+          ctx.drawImage(img, frameIdx * 64, 0, 64, 96, 0, 0, drawW, drawH);
+        } else {
+          ctx.drawImage(img, frameIdx * 64, 0, 64, 96, dx, dy, drawW, drawH);
+        }
+        ctx.restore();
+      } else {
+        drawRoundRect(dx + 12, dy + 24, 30, 48, 6, PAL.red, PAL.cream, 2);
+      }
+
+      if (tag) {
+        ctx.fillStyle = PAL.gold;
+        ctx.font = '400 15px VT323, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(tag, x + 18, dy - 4);
+      }
+    }
+
+    let camX = 0, camY = 0;
+    function render(nearObj) {
+      ctx.fillStyle = PAL.bg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Smooth camera centered on player, clamped inside map dimensions (like Cinemachine Confiner)
+      const targetX = player.x + player.w / 2 - canvas.width / 2;
+      const targetY = player.y - 24 - canvas.height / 2;
+      camX += (Math.max(0, Math.min(Math.max(0, currentMap.w - canvas.width), targetX)) - camX) * 0.2;
+      camY += (Math.max(0, Math.min(Math.max(0, currentMap.h - canvas.height), targetY)) - camY) * 0.2;
+
+      ctx.save();
+      ctx.translate(-Math.round(camX), -Math.round(camY));
+
+      // 1. Floor Rects & Pixel Tile Grid
+      for (const f of currentMap.floorRects) {
+        ctx.fillStyle = PAL.floor;
+        ctx.fillRect(f.x, f.y, f.w, f.h);
+        ctx.strokeStyle = PAL.tileLine;
+        ctx.lineWidth = 1;
+        for (let gx = f.x; gx <= f.x + f.w; gx += 32) {
+          ctx.beginPath(); ctx.moveTo(gx, f.y); ctx.lineTo(gx, f.y + f.h); ctx.stroke();
+        }
+        for (let gy = f.y; gy <= f.y + f.h; gy += 32) {
+          ctx.beginPath(); ctx.moveTo(f.x, gy); ctx.lineTo(f.x + f.w, gy); ctx.stroke();
+        }
+      }
+
+      // 2. Floor-layer items (drains, ground badges)
+      for (const o of currentMap.objs) {
+        if (o.drawLayer !== 'floor') continue;
+        if (o.kind === 'drain') {
+          ctx.beginPath(); ctx.arc(o.cx, o.cy, 12, 0, Math.PI * 2);
+          ctx.fillStyle = PAL.bg; ctx.fill();
+          ctx.strokeStyle = PAL.mint; ctx.lineWidth = 2; ctx.stroke();
+          drawMultiLine(o.label, o.cx, o.cy + 20, PAL.mint, 14);
+        } else {
+          drawRoundRect(o.x, o.y, o.w, o.h, 4, o.fill, o.edge, 1.5, o.dashed);
+          drawMultiLine(o.label, o.x + o.w / 2, o.y + o.h / 2, o.textColor, o.fs);
+        }
+      }
+
+      // 3. Outer Walls
+      for (const w of currentMap.walls) {
+        ctx.fillStyle = '#423836';
+        ctx.fillRect(w.x, w.y, w.w, w.h);
+        ctx.strokeStyle = PAL.cream;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(w.x, w.y, w.w, w.h);
+      }
+
+      // 4. Y-SORT Entities & Furniture (Objects + Player + AI Crew on current map)
+      const renderQueue = [];
+      for (const o of currentMap.objs) {
+        if (o.drawLayer === 'floor') continue;
+        renderQueue.push({
+          footY: o.portal && !o.solid ? -9999 : o.footY,
+          draw: () => {
+            const isNear = nearObj && nearObj.id === o.id;
+            if (o.kind === 'chair') drawChair(o);
+            else if (o.kind === 'circleTable') {
+              ctx.beginPath(); ctx.arc(o.cx, o.cy, o.r, 0, Math.PI * 2);
+              ctx.fillStyle = o.fill; ctx.fill();
+              ctx.strokeStyle = isNear ? '#FFFFFF' : o.edge; ctx.lineWidth = isNear ? 3 : 2; ctx.stroke();
+              drawMultiLine(o.label, o.cx, o.cy, PAL.cream, 15);
+            } else if (o.kind === 'roundStool') {
+              const fill = o.style === 'pink' ? PAL.pink : PAL.green;
+              const inner = o.style === 'pink' ? PAL.pinkDark : PAL.greenDark;
+              ctx.beginPath(); ctx.arc(o.cx, o.cy, o.r, 0, Math.PI * 2);
+              ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = PAL.cream; ctx.lineWidth = 1.6; ctx.stroke();
+              ctx.beginPath(); ctx.arc(o.cx, o.cy, o.r * 0.6, 0, Math.PI * 2);
+              ctx.fillStyle = inner; ctx.fill();
+            } else if (o.kind === 'stove') {
+              drawRoundRect(o.x, o.y, o.w, o.h, 8, PAL.partyBg, isNear ? PAL.cream : PAL.red, isNear ? 3 : 2);
+              ctx.beginPath(); ctx.arc(o.x + o.w / 2, o.y + o.h / 2, 34, 0, Math.PI * 2);
+              ctx.fillStyle = PAL.redDark; ctx.fill(); ctx.strokeStyle = PAL.gold; ctx.lineWidth = 2; ctx.stroke();
+              drawMultiLine(o.label, o.x + o.w / 2, o.y + o.h / 2, PAL.cream, 15);
+            } else {
+              drawRoundRect(o.x, o.y, o.w, o.h, 8, o.fill, isNear ? '#FFF6E5' : o.edge, isNear ? 3.2 : 2, o.dashed);
+              drawMultiLine(o.label, o.x + o.w / 2, o.y + o.h / 2, o.textColor, o.fs);
+            }
+
+            // World-space prompt above highlighted interactable
+            if (isNear) {
+              const kLbl = JoyChickKeybinds.formatCode(keybinds.interact.primary);
+              drawRoundRect(o.x + o.w / 2 - 46, o.y - 24, 92, 20, 4, PAL.ink, PAL.gold, 1.5);
+              drawMultiLine(`[${kLbl}] Interact`, o.x + o.w / 2, o.y - 14, PAL.gold, 15);
+            }
+          }
+        });
+      }
+
+      // Player
+      renderQueue.push({
+        footY: player.y + player.h,
+        draw: () => drawCharacterSprite(playerSpriteKey, player.x, player.y, player.facing, player.walkCycle, 'YOU')
+      });
+
+      // AI Crew on current map
+      if (gs.aiEnabled) {
+        for (const bot of aiCrew) {
+          if (bot.map !== gs.mapId) continue;
+          renderQueue.push({
+            footY: bot.y + 18,
+            draw: () => drawCharacterSprite(bot.sprite, bot.x, bot.y, bot.facing, bot.walkCycle, bot.name)
+          });
+        }
+      }
+
+      renderQueue.sort((a, b) => a.footY - b.footY);
+      renderQueue.forEach(r => r.draw());
+
+      ctx.restore();
+    }
+
+    // Main loop
+    let lastT = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.05, (now - lastT) / 1000);
+      lastT = now;
+      stepSimulation(dt);
+      const near = nearestInteractable();
+      render(near);
+      requestAnimationFrame(loop);
+    }
+
+    document.querySelectorAll('.pill[id^="m-"]').forEach(b => b.classList.remove('active'));
+    const initBtn = document.getElementById('m-' + gs.mapId);
+    if (initBtn) initBtn.classList.add('active');
+    document.getElementById('btn-party-mode').classList.toggle('hidden', gs.mapId !== 'party_room');
+    applyI18n();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
