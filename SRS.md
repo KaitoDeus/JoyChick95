@@ -7,14 +7,14 @@
 | **Document ID** | `JC95-SRS-001` |
 | **Project Title** | **JoyChick 95** |
 | **Document Version** | `1.0` — Month 0 Baseline (Analysis & Specification prior to Unity coding) |
-| **Effective / Last Updated** | `2026-12-07` |
+| **Effective / Last Updated** | `2026-12-22` |
 | **Author / Solo Dev** | `KaitoDeus` |
 | **Target Technology** | Unity 2D (URP / C#) → WebGL on Custom Domain (Brotli `.br`) |
 | **Public Repository** | `https://github.com/KaitoDeus/JoyChick95` |
 | **Maintenance Policy** | Automatically updated daily upon completion of every project task or milestone. |
-| **Related Public Files** | [`README.md`](./README.md) · [`AGENTS.md`](./AGENTS.md) · [`CONTRIBUTING.md`](./CONTRIBUTING.md) · [`LICENSE`](./LICENSE) · [`SECURITY.md`](./SECURITY.md) · [`HISTORY.md`](./HISTORY.md) · [`MEMORY.md`](./MEMORY.md) · [`DESIGN.md`](./DESIGN.md) · [`PRD.md`](./PRD.md) · [`FRD.md`](./FRD.md) · [`USER_STORIES.md`](./USER_STORIES.md) · [`BPMN.md`](./BPMN.md) · [`prototype/index.html`](./prototype/index.html) · [`prototype/gameplay.html`](./prototype/gameplay.html) · [`prototype/assets/menu_main.jpg`](./prototype/assets/menu_main.jpg) · [`prototype/assets/VT323-Regular.ttf`](./prototype/assets/VT323-Regular.ttf) |
+| **Related Public Files** | [`README.md`](./README.md) · [`AGENTS.md`](./AGENTS.md) · [`CONTRIBUTING.md`](./CONTRIBUTING.md) · [`LICENSE`](./LICENSE) · [`SECURITY.md`](./SECURITY.md) · [`HISTORY.md`](./HISTORY.md) · [`MEMORY.md`](./MEMORY.md) · [`DESIGN.md`](./DESIGN.md) · [`PRD.md`](./PRD.md) · [`FRD.md`](./FRD.md) · [`USER_STORIES.md`](./USER_STORIES.md) · [`BPMN.md`](./BPMN.md) · [`Assets/Scripts/Runtime/Core/GameManager.cs`](./Assets/Scripts/Runtime/Core/GameManager.cs) · [`Assets/Editor/JoyChick95SetupTool.cs`](./Assets/Editor/JoyChick95SetupTool.cs) · [`Assets/WebGLTemplates/JoyChick95/index.html`](./Assets/WebGLTemplates/JoyChick95/index.html) · [`Assets/Resources/Fonts/VT323-Regular.ttf`](./Assets/Resources/Fonts/VT323-Regular.ttf) |
 
-> **Diagram Standard:** System architecture and workflow figures are rendered as StarUML-style color-coded PNG diagrams under `assets/diagrams/en/`.
+> **Diagram Standard:** System architecture and workflow figures are rendered as StarUML-style color-coded PNG diagrams under `Assets/diagrams/en/`.
 
 ---
 
@@ -232,41 +232,41 @@ Reference shift parameters from the store shift roster:
 
 ## 5. Analysis & Design Diagrams (StarUML Standard)
 
-All system diagrams are rendered as color-coded **StarUML-style** vector/PNG assets stored under `assets/diagrams/en/` for consistent version control across GitHub and Microsoft Word.
+All system diagrams are rendered as color-coded **StarUML-style** vector/PNG assets stored under `Assets/diagrams/en/` for consistent version control across GitHub and Microsoft Word.
 
 ### 5.1. Out-of-Shift UI Flow
 
-![Figure 5.1 — Out-of-Shift UI Navigation Flow (StarUML Activity Style)](./assets/diagrams/en/01_ui_flow.png)
+![Figure 5.1 — Out-of-Shift UI Navigation Flow (StarUML Activity Style)](./Assets/diagrams/en/01_ui_flow.png)
 
 ### 5.2. System Use Case Diagram
 
-![Figure 5.2 — Use Case Diagram for 3 Crew Departments, Daily Duties & Manager (StarUML)](./assets/diagrams/en/02_use_case.png)
+![Figure 5.2 — Use Case Diagram for 3 Crew Departments, Daily Duties & Manager (StarUML)](./Assets/diagrams/en/02_use_case.png)
 
 ### 5.3. C# Class Architecture (`StationCode` + `DailyDuty` + `Manager`)
 
-![Figure 5.3 — C# Class Architecture Diagram (StarUML)](./assets/diagrams/en/03_class_architecture.png)
+![Figure 5.3 — C# Class Architecture Diagram (StarUML)](./Assets/diagrams/en/03_class_architecture.png)
 
 ### 5.4. Primary Order Flow Sequence Diagram
 
-![Figure 5.4 — Primary Order Flow Sequence Diagram (StarUML)](./assets/diagrams/en/04_order_sequence.png)
+![Figure 5.4 — Primary Order Flow Sequence Diagram (StarUML)](./Assets/diagrams/en/04_order_sequence.png)
 
 ### 5.5. State Machine Diagrams
 
 #### 5.5.1. Kitchen Batch Lifecycle (`FRYMAN` & `BACK UP` Holding Time Control)
 
-![Figure 5.5A — Kitchen Batch & Holding Time State Machine (StarUML)](./assets/diagrams/en/05_kitchen_batch_fsm.png)
+![Figure 5.5A — Kitchen Batch & Holding Time State Machine (StarUML)](./Assets/diagrams/en/05_kitchen_batch_fsm.png)
 
 #### 5.5.2. Dining Table Lifecycle (`GROUND FLOOR` / `UPPER FLOOR`)
 
-![Figure 5.5B — Dining Table Lifecycle State Machine (StarUML)](./assets/diagrams/en/06_dining_table_fsm.png)
+![Figure 5.5B — Dining Table Lifecycle State Machine (StarUML)](./Assets/diagrams/en/06_dining_table_fsm.png)
 
 #### 5.5.3. Shift Lifecycle
 
-![Figure 5.5C — Shift Lifecycle State Machine (StarUML)](./assets/diagrams/en/07_shift_lifecycle_fsm.png)
+![Figure 5.5C — Shift Lifecycle State Machine (StarUML)](./Assets/diagrams/en/07_shift_lifecycle_fsm.png)
 
 ### 5.6. Entity-Relationship Diagram (ERD)
 
-![Figure 5.6 — Entity-Relationship Diagram for Shift Roster & Orders (StarUML)](./assets/diagrams/en/08_data_erd.png)
+![Figure 5.6 — Entity-Relationship Diagram for Shift Roster & Orders (StarUML)](./Assets/diagrams/en/08_data_erd.png)
 
 ---
 
@@ -291,7 +291,7 @@ All system diagrams are rendered as color-coded **StarUML-style** vector/PNG ass
 
 ## 7. Execution Roadmap & WebGL Verification (7 Months)
 
-![Figure 7.1 — 7-Month Execution & WebGL Verification Roadmap (StarUML)](./assets/diagrams/en/09_roadmap_7_months.png)
+![Figure 7.1 — 7-Month Execution & WebGL Verification Roadmap (StarUML)](./Assets/diagrams/en/09_roadmap_7_months.png)
 
 * **Month 0 → Month 1 Exit Gate:**
   1. Finalize [`SRS.md`](./SRS.md) and [`DESIGN.md`](./DESIGN.md).
@@ -326,23 +326,25 @@ To prevent fabricating domain logic prior to wireframe layout and C# implementat
 | `2026-11-28` | Initial consolidated bilingual release merging project operations specs, shift roster mappings, `prototype/index.html` UI flow, `VT323` font specification, diagrams, MVP vs Phase 2 matrix, and daily sync policy. | All sections (`1`–`9`) |
 | `2026-11-28` | Promoted [`DESIGN.md`](./DESIGN.md) to the repository root in English; added workspace rules (`.agents/rules/`) and 4 project skills (`joychick95-srs-sync`, `joychick95-map-pixelart`, `joychick95-unity-architecture`, `joychick95-webgl-deploy`). | Header, Section `9` |
 | `2026-11-28` | Standardized the English specification as canonical root [`SRS.md`](./SRS.md) and kept the Vietnamese working translation local-only outside public Git tracking. | Header, Section `7`, Section `9` |
-| `2026-11-28` | Replaced all Mermaid code blocks with clean color-coded **StarUML-style PNG diagrams** (`assets/diagrams/en/`), reformatted tables and metadata to Microsoft Word document standard, and exported `docs/JoyChick95_SRS_EN.docx` & `docs/JoyChick95_SRS_VI.docx`. | Document Control, Tables, Sections `5`, `7`, `9` |
+| `2026-11-28` | Replaced all Mermaid code blocks with clean color-coded **StarUML-style PNG diagrams** (`Assets/diagrams/en/`), reformatted tables and metadata to Microsoft Word document standard, and exported `docs/JoyChick95_SRS_EN.docx` & `docs/JoyChick95_SRS_VI.docx`. | Document Control, Tables, Sections `5`, `7`, `9` |
 | `2026-11-28` | Standardized all public station, floor, and daily-duty identifiers into English (`GROUND FLOOR`, `UPPER FLOOR`, `RICE/BURGER`, `FRIES`, `PARTY DECOR`) across `SRS.md`, `AGENTS.md`, `MEMORY.md`, `DESIGN.md`, `.agents/`, and StarUML diagrams. | Sections `1`–`9` |
 | `2026-11-28` | Updated [`prototype/index.html`](./prototype/index.html) and `menu-flow.md` with custom pixel-art department icons (`icon_chick`, `icon_counter`, `icon_dining`, `icon_kitchen`, `icon_lock`) and station canvas icons; removed obsolete local export notice from `SRS.md`. | Header, Section `9` |
-| `2026-11-29` | Designed and generated 16-bit pixel-art 3-view character turnaround sheets (`Down`/`Right`/`Up`) for `COUNTER`, `DINING`, and `KITCHEN` (`assets/characters/*`), documented in [`DESIGN.md`](./DESIGN.md) Section 2.3. | `DESIGN.md`, Section `9` |
+| `2026-11-29` | Designed and generated 16-bit pixel-art 3-view character turnaround sheets (`Down`/`Right`/`Up`) for `COUNTER`, `DINING`, and `KITCHEN` (`Assets/characters/*`), documented in [`DESIGN.md`](./DESIGN.md) Section 2.3. | `DESIGN.md`, Section `9` |
 | `2026-11-29` | Revised `COUNTER` crew character models into Male & Female variants (full black cap + hairnet, red collared polo, no apron, black trousers/shoes, chest-clipped pen for `TAKE HOME`). | `DESIGN.md`, `FR-CTR-02`, Section `9` |
 | `2026-11-29` | Revised `DINING` crew character models into Male & Female variants (`dining_male_sheet.jpg`, `dining_female_sheet.jpg`: shared base uniform + 3-pouch belt holding APS spray bottle, white cloth, and pink cloth). | `DESIGN.md`, `FR-DIN-01/02`, Section `9` |
-| `2026-11-29` | Updated `KITCHEN` uniform specification to 2 tiers: Regular Crew (shared black cap/hairnet + red polo + gray apron with upper-right brand emblem) and Master Chef (white chef hat + white apron with brand emblem & Master Chef badge; generated [`kitchen_masterchef_male_sheet.jpg`](./assets/characters/kitchen_masterchef_male_sheet.jpg)). | `DESIGN.md`, Section `9` |
-| `2026-11-30` | Completed the remaining 3 `KITCHEN` character turnaround sheets ([`kitchen_regular_male_sheet.jpg`](./assets/characters/kitchen_regular_male_sheet.jpg), [`kitchen_regular_female_sheet.jpg`](./assets/characters/kitchen_regular_female_sheet.jpg), [`kitchen_masterchef_female_sheet.jpg`](./assets/characters/kitchen_masterchef_female_sheet.jpg)), finalizing all 8 Crew model sheets across the 3 departments. | `DESIGN.md`, Section `9` |
+| `2026-11-29` | Updated `KITCHEN` uniform specification to 2 tiers: Regular Crew (shared black cap/hairnet + red polo + gray apron with upper-right brand emblem) and Master Chef (white chef hat + white apron with brand emblem & Master Chef badge; generated [`kitchen_masterchef_male_sheet.jpg`](./Assets/characters/kitchen_masterchef_male_sheet.jpg)). | `DESIGN.md`, Section `9` |
+| `2026-11-30` | Completed the remaining 3 `KITCHEN` character turnaround sheets ([`kitchen_regular_male_sheet.jpg`](./Assets/characters/kitchen_regular_male_sheet.jpg), [`kitchen_regular_female_sheet.jpg`](./Assets/characters/kitchen_regular_female_sheet.jpg), [`kitchen_masterchef_female_sheet.jpg`](./Assets/characters/kitchen_masterchef_female_sheet.jpg)), finalizing all 8 Crew model sheets across the 3 departments. | `DESIGN.md`, Section `9` |
 | `2026-11-30` | Regenerated both `KITCHEN` Master Chef sheets (`kitchen_masterchef_male_sheet.jpg`, `kitchen_masterchef_female_sheet.jpg`) to wear a **white peaked service cap + mesh hairnet** (replacing the chef toque). | `DESIGN.md`, Section `9` |
-| `2026-11-30` | Color-coded Ground Floor wireframe V2 (`assets/maps/floor1_ground_wireframe_v1.png`) and confirmed Floor 1 furniture/zones: red sofa benches, red backless stools, kids high chair, combined `COUNTER` zone (`ORDER`/`TAKE HOME`/`SODA`/`FILL SAUCE`), `SERVICE STATION`, `SINK`, `STAIR`, and `STAFF ONLY` back entrance & locker nook. | `DESIGN.md`, Section `9` |
-| `2026-11-30` | Restructured and color-coded Upper Floor (Floor 2) wireframe (`assets/maps/floor2_upper_wireframe_v1.png`) including `Dry Storage`, `SERVICE STATION`, `SINK`, `Kids Chair`, `STAIR`, locked `LAB`, `FIRE EXT.`, `Toilet Female/Male`, `TOOL ROOM`, and Phase-2 `PARTY ROOM`. | Section `9` |
-| `2026-11-30` | Provisionally finalized Upper Floor (Floor 2) wireframe (`assets/maps/floor2_upper_wireframe_v1.png`): converted bottom row to `3x 4p Booth` red sofas, updated bottom-left round-table chairs to Leaf Green (`#4D9E63`), tucked 3-seat round table against `PARTY ROOM`, elongated the left wing with a corner `FILL SAUCE` station near `STAIR`/`LAB`, represented `DRY STORAGE ROOM` as an enclosed room with `Door`, expanded dining walkways, and balanced the top utility corridor. | `DESIGN.md`, Section `9` |
-| `2026-12-01` | Created `PARTY ROOM` interior wireframe (`assets/maps/party_room_wireframe_v1.png`) for Phase 2: 2 speakers, 2-way sliding `Party Door`, `PARTY DECOR BANNER`, `Balloons`/`Decor Props`, balloon/pump/letter `STORAGE NOOK`, `LOVE TABLE (Cake, Gift & Props)`, and 5 paired brown square tables with pink/green backless round sofa stools in a compact ~50%-narrowed layout. | Section `9` |
-| `2026-12-01` | Added `PARTY ROOM` 10+ guests U-shape banquet variant (`assets/maps/party_room_u_shape_v1.png`) keeping the same room shell/props while reconfiguring the brown square tables into a 13-table U-shape surrounded by 15 pink/green backless round sofa stools. | Section `9` |
-| `2026-12-01` | Drafted `DRY STORAGE ROOM` interior wireframe (`assets/maps/dry_storage_wireframe_v1.png`) on Floor 2: 5 dry-goods racks (wall-mounted + center island with walkable loops) and a right-side vestibule corridor with `DOOR 1 (KEY)`, `OUTSIDE WINDOW`, and `DOOR 2 (KEY)`. | Section `9` |
-| `2026-12-02` | Completed full-scale English `KITCHEN` wireframe V2 (`assets/maps/kitchen_wireframe_v1.png`) matching the user's sketch proportions: `WALK-IN FREEZER`, `STAFF ONLY` utility nook, `MOP SINK`, `PREP NOOK`, `BACK UP TABLE 1`, 3-bay sink (`Sanitize`/`Wash & Rinse`/`Pre-Rinse`), `DISHWASHER`, `UTENSIL / TRAY RACK`, `COUNTER SUPPLY`, `SAUCE CABINET`, `CHICKEN FRIDGE`, `HAND WASH`, `OFFICE` + `BREAKER PANEL` + `PREP / EQUIP COUNTER`, `JACK TABLE`, `SHELF RACK 1–2`, `TO COUNTER`, `THAWING CABINET`, 2 `NOODLE STOVE`s, `BACK UP TABLE 2` + `VEGGIE SINK & PREP`, `FRIES FREEZER`, split `RICE/BURGER PREP` & `NOODLE PREP`, `BREADING TABLE`, `FRYER 1–4` + `SMALL FRYER 1–2`, rice pots, `PC PASS-THROUGH`, and all 4 floor drains (`DRAIN 1–4`). | Section `9` |
-| `2026-12-03` | Refined `KITCHEN` wireframe (`assets/maps/kitchen_wireframe_v1.png`): opened the South-facing `TO COUNTER (Floor 1)` passage through the bottom wall, converted `STAFF ONLY` into a wall door, centered the `WALK-IN FREEZER` door, detailed the top-left utility nook with `UR SINK`, `DRAIN`, and enclosed `STAFF ROOM` (door, hooks, 3 lockers), removed `WALL / UNUSED`, stretched `BREAKER PANEL` across the full width above `OFFICE` with a left-side pull door (`Pull <->`), placed `HAND WASH` + `PREP / EQUIP COUNTER` above `BREAKER PANEL`, and expanded spacing between all objects. | Section `9` |
-| `2026-12-05` | Synthesized GitHub Senior BA skills into [`.agents/skills/joychick95-ba-suite/SKILL.md`](./.agents/skills/joychick95-ba-suite/SKILL.md) and delivered full enterprise BA suite: [`PRD.md`](./PRD.md), EARS-syntax [`FRD.md`](./FRD.md) (with end-to-end RTM), INVEST/Gherkin [`USER_STORIES.md`](./USER_STORIES.md) (`US-001`–`US-038`), [`BPMN.md`](./BPMN.md), and 4 BPMN 2.0 Swimlane PNGs (`assets/diagrams/en/10_bpmn_*.png` – `13_bpmn_*.png`). | Header, Section `9`, BA Suite |
+| `2026-11-30` | Color-coded Ground Floor wireframe V2 (`Assets/maps/floor1_ground_wireframe_v1.png`) and confirmed Floor 1 furniture/zones: red sofa benches, red backless stools, kids high chair, combined `COUNTER` zone (`ORDER`/`TAKE HOME`/`SODA`/`FILL SAUCE`), `SERVICE STATION`, `SINK`, `STAIR`, and `STAFF ONLY` back entrance & locker nook. | `DESIGN.md`, Section `9` |
+| `2026-11-30` | Restructured and color-coded Upper Floor (Floor 2) wireframe (`Assets/maps/floor2_upper_wireframe_v1.png`) including `Dry Storage`, `SERVICE STATION`, `SINK`, `Kids Chair`, `STAIR`, locked `LAB`, `FIRE EXT.`, `Toilet Female/Male`, `TOOL ROOM`, and Phase-2 `PARTY ROOM`. | Section `9` |
+| `2026-11-30` | Provisionally finalized Upper Floor (Floor 2) wireframe (`Assets/maps/floor2_upper_wireframe_v1.png`): converted bottom row to `3x 4p Booth` red sofas, updated bottom-left round-table chairs to Leaf Green (`#4D9E63`), tucked 3-seat round table against `PARTY ROOM`, elongated the left wing with a corner `FILL SAUCE` station near `STAIR`/`LAB`, represented `DRY STORAGE ROOM` as an enclosed room with `Door`, expanded dining walkways, and balanced the top utility corridor. | `DESIGN.md`, Section `9` |
+| `2026-12-01` | Created `PARTY ROOM` interior wireframe (`Assets/maps/party_room_wireframe_v1.png`) for Phase 2: 2 speakers, 2-way sliding `Party Door`, `PARTY DECOR BANNER`, `Balloons`/`Decor Props`, balloon/pump/letter `STORAGE NOOK`, `LOVE TABLE (Cake, Gift & Props)`, and 5 paired brown square tables with pink/green backless round sofa stools in a compact ~50%-narrowed layout. | Section `9` |
+| `2026-12-01` | Added `PARTY ROOM` 10+ guests U-shape banquet variant (`Assets/maps/party_room_u_shape_v1.png`) keeping the same room shell/props while reconfiguring the brown square tables into a 13-table U-shape surrounded by 15 pink/green backless round sofa stools. | Section `9` |
+| `2026-12-01` | Drafted `DRY STORAGE ROOM` interior wireframe (`Assets/maps/dry_storage_wireframe_v1.png`) on Floor 2: 5 dry-goods racks (wall-mounted + center island with walkable loops) and a right-side vestibule corridor with `DOOR 1 (KEY)`, `OUTSIDE WINDOW`, and `DOOR 2 (KEY)`. | Section `9` |
+| `2026-12-02` | Completed full-scale English `KITCHEN` wireframe V2 (`Assets/maps/kitchen_wireframe_v1.png`) matching the user's sketch proportions: `WALK-IN FREEZER`, `STAFF ONLY` utility nook, `MOP SINK`, `PREP NOOK`, `BACK UP TABLE 1`, 3-bay sink (`Sanitize`/`Wash & Rinse`/`Pre-Rinse`), `DISHWASHER`, `UTENSIL / TRAY RACK`, `COUNTER SUPPLY`, `SAUCE CABINET`, `CHICKEN FRIDGE`, `HAND WASH`, `OFFICE` + `BREAKER PANEL` + `PREP / EQUIP COUNTER`, `JACK TABLE`, `SHELF RACK 1–2`, `TO COUNTER`, `THAWING CABINET`, 2 `NOODLE STOVE`s, `BACK UP TABLE 2` + `VEGGIE SINK & PREP`, `FRIES FREEZER`, split `RICE/BURGER PREP` & `NOODLE PREP`, `BREADING TABLE`, `FRYER 1–4` + `SMALL FRYER 1–2`, rice pots, `PC PASS-THROUGH`, and all 4 floor drains (`DRAIN 1–4`). | Section `9` |
+| `2026-12-03` | Refined `KITCHEN` wireframe (`Assets/maps/kitchen_wireframe_v1.png`): opened the South-facing `TO COUNTER (Floor 1)` passage through the bottom wall, converted `STAFF ONLY` into a wall door, centered the `WALK-IN FREEZER` door, detailed the top-left utility nook with `UR SINK`, `DRAIN`, and enclosed `STAFF ROOM` (door, hooks, 3 lockers), removed `WALL / UNUSED`, stretched `BREAKER PANEL` across the full width above `OFFICE` with a left-side pull door (`Pull <->`), placed `HAND WASH` + `PREP / EQUIP COUNTER` above `BREAKER PANEL`, and expanded spacing between all objects. | Section `9` |
+| `2026-12-05` | Synthesized GitHub Senior BA skills into [`.agents/skills/joychick95-ba-suite/SKILL.md`](./.agents/skills/joychick95-ba-suite/SKILL.md) and delivered full enterprise BA suite: [`PRD.md`](./PRD.md), EARS-syntax [`FRD.md`](./FRD.md) (with end-to-end RTM), INVEST/Gherkin [`USER_STORIES.md`](./USER_STORIES.md) (`US-001`–`US-038`), [`BPMN.md`](./BPMN.md), and 4 BPMN 2.0 Swimlane PNGs (`Assets/diagrams/en/10_bpmn_*.png` – `13_bpmn_*.png`). | Header, Section `9`, BA Suite |
 | `2026-12-05` | Added repository governance & GitHub community health files: [`CONTRIBUTING.md`](./CONTRIBUTING.md), [`LICENSE`](./LICENSE) (MIT, noting `VT323` SIL OFL 1.1), [`SECURITY.md`](./SECURITY.md), and continuous project changelog [`HISTORY.md`](./HISTORY.md) integrated into `02-srs-daily-sync.md` & `joychick95-srs-sync`. | Header, Section `9`, `.agents/` |
-| `2026-12-07` | Extracted transparent 3-pose (`Down`/`Right`/`Up`, `192×96` px) sprite strips for all 8 Crew models (`prototype/assets/sprites/*.png`), built interactive 2D top-down 5-map gameplay prototype [`prototype/gameplay.html`](./prototype/gameplay.html) (Floor 1, Ground Floor Kitchen, Floor 2, Dry Storage, Party Room `<10` & `>=10` U-Shape, Y-Sort, AABB collision, cross-map portals, AI Crew patrols, `F–S–C`/`Waste` HUD), locked Screen `1C` in [`prototype/index.html`](./prototype/index.html) so `COUNTER` and `KITCHEN` always assign directly to Ground Floor (`Floor 1`), designed [`assets/ui/key_mapping_wireframe_v1.png`](./assets/ui/key_mapping_wireframe_v1.png), and implemented shared rebindable Key Mapping controls ([`prototype/assets/keybinds.js`](./prototype/assets/keybinds.js)) across `OPTIONS` and `gameplay.html` (`event.code` layout-safe rebinding, conflict auto-swap, reserved-key guard, live HUD sync, Pause menu). | Header, Section `9`, Prototype |
+| `2026-12-07` | Extracted transparent 3-pose (`Down`/`Right`/`Up`, `192×96` px) sprite strips for all 8 Crew models (`prototype/assets/sprites/*.png`), built interactive 2D top-down 5-map gameplay prototype [`prototype/gameplay.html`](./prototype/gameplay.html) (Floor 1, Ground Floor Kitchen, Floor 2, Dry Storage, Party Room `<10` & `>=10` U-Shape, Y-Sort, AABB collision, cross-map portals, AI Crew patrols, `F–S–C`/`Waste` HUD), locked Screen `1C` in [`prototype/index.html`](./prototype/index.html) so `COUNTER` and `KITCHEN` always assign directly to Ground Floor (`Floor 1`), designed [`Assets/ui/key_mapping_wireframe_v1.png`](./Assets/ui/key_mapping_wireframe_v1.png), and implemented shared rebindable Key Mapping controls ([`prototype/assets/keybinds.js`](./prototype/assets/keybinds.js)) across `OPTIONS` and `gameplay.html` (`event.code` layout-safe rebinding, conflict auto-swap, reserved-key guard, live HUD sync, Pause menu). | Header, Section `9`, Prototype |
+| `2026-12-14` | Authored dedicated Python development goals & 4-stage roadmap (`PYTHON_ROADMAP.md`) and built playable Python (`pygame 2.6.1`) Stage-`P0` feasibility PoC (`poc_python/`) porting the `MENU -> PLAY -> SHIFT_CONFIRM` flow, `VT323` Vietnamese rendering, Key Mapping auto-swap, all 5 interconnected wireframe maps, 8 Crew Y-Sort sprites, patrolling AI Crew, and headless verification (`avg_frame_ms=2.46 ms`). | Header, Section `9`, Python PoC |
+| `2026-12-22` | Initialized official **Unity `6000.5.9f1` Universal 2D URP** project at repository root (`Assets/`, `Packages/`, `ProjectSettings/`), confirmed `GS`/`HDT`/`CC`/`CP` semantics + 4 parody menu items (*Crispy 95*, *Sunny Pasta*, *Chick Rice/Burger*, *Golden Fries & Soda*), migrated sprites/icons/font & restored 5 `menu_*.jpg` assets into `Assets/Resources/`, removed `poc_python/`, `prototype/`, and `PYTHON_ROADMAP.md`, and implemented + verified full C# systems (`GameManager`, `GridPathfinder2D` A\*, `CustomerAgent`, `TaskQueueManager` + `AICrewBrain`, 14 stations, 4-min Shift + 3 events, `MANAGER` unlock, `AudioManager`, `SaveService` IndexedDB, `KeybindManager`, `MenuFlowController`, `InGameHUD`, `JoyChick95SetupTool`, `JoyChick95BuildTool`, `CameraConfinerController`, `WebGLTemplates/JoyChick95`): passed `EditMode` (`5/5`) & `PlayMode` (`1/1`), built **Windows (`JoyChick95.exe`)** and **WebGL Brotli (`14.84 MB`)**, verified live in Chromium (`0` console/HTTP errors, `F5` IndexedDB persistence, live `COUNTER ZONE` 2D movement & `CC` interaction), packaged ZIP deliverables, and configured GitHub Actions CI + Auto-PR + Release workflows (`.github/workflows/`). | Header, Sections `2`–`9` |

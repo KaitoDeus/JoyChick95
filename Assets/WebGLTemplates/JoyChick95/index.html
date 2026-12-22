@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <title>JoyChick 95 — Multi-Floor Store Simulation</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #211314;
+      color: #FFF6E5;
+      font-family: 'Courier New', monospace;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #unity-container {
+      width: min(100vw, 177.78vh);
+      height: min(100vh, 56.25vw);
+      position: relative;
+      border: 3px solid #F2A93B;
+      background: #2A1D1B;
+    }
+    #unity-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    #jc-loader {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: #211314;
+    }
+    #jc-bar-wrap {
+      width: 280px;
+      height: 18px;
+      border: 2px solid #F2A93B;
+      background: #2A1D1B;
+    }
+    #jc-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: #47A89A;
+    }
+  </style>
+</head>
+<body>
+  <div id="unity-container">
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="jc-loader">
+      <div style="font-size:24px;color:#F2A93B;">JOYCHICK 95</div>
+      <div id="jc-bar-wrap"><div id="jc-bar-fill"></div></div>
+      <div id="jc-pct" style="font-size:15px;color:#E6D2B5;">Loading...</div>
+    </div>
+  </div>
+  <script>
+    const canvas = document.querySelector("#unity-canvas");
+    const loader = document.querySelector("#jc-loader");
+    const fill = document.querySelector("#jc-bar-fill");
+    const pct = document.querySelector("#jc-pct");
+    const buildUrl = "Build";
+    const config = {
+      dataUrl: buildUrl + "/{{{ DATA_FILENAME }}}",
+      frameworkUrl: buildUrl + "/{{{ FRAMEWORK_FILENAME }}}",
+      codeUrl: buildUrl + "/{{{ CODE_FILENAME }}}",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "{{{ COMPANY_NAME }}}",
+      productName: "{{{ PRODUCT_NAME }}}",
+      productVersion: "{{{ PRODUCT_VERSION }}}"
+    };
+    const script = document.createElement("script");
+    script.src = buildUrl + "/{{{ LOADER_FILENAME }}}";
+    script.onload = () => {
+      createUnityInstance(canvas, config, progress => {
+        const p = Math.round(progress * 100);
+        fill.style.width = p + "%";
+        pct.textContent = "Loading JoyChick 95... " + p + "%";
+      }).then(() => {
+        loader.style.display = "none";
+      }).catch(err => {
+        pct.textContent = "Error: " + err;
+      });
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>

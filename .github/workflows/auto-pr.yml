@@ -1,0 +1,56 @@
+name: Auto Pull Request
+
+on:
+  push:
+    branches:
+      - 'feat/**'
+      - 'fix/**'
+      - 'chore/**'
+      - 'docs/**'
+      - 'unity/**'
+      - 'release/**'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  create-or-update-pr:
+    name: Auto-Create PR to main
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Create or report Pull Request via GitHub CLI
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          existing=$(gh pr list --head "$BRANCH" --base main --state open --json url --jq '.[0].url')
+          if [ -n "$existing" ] && [ "$existing" != "null" ]; then
+            echo "Open PR already exists: $existing"
+            gh pr comment "$existing" --body "Updated branch \`$BRANCH\` at commit \`${GITHUB_SHA::7}\`."
+            exit 0
+          fi
+
+          title=$(git log -1 --pretty=%s)
+          body=$(cat <<EOF
+          ## Summary
+          Automated Pull Request opened by \`.github/workflows/auto-pr.yml\` for branch \`$BRANCH\`.
+
+          ### Latest Commit
+          \`${GITHUB_SHA::7}\` — $title
+
+          ### Automated Checks
+          - CI hygiene, Unity C# \`.meta\` integrity, and optional \`game-ci\` test/build jobs run via \`.github/workflows/ci.yml\`.
+          EOF
+          )
+
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "$title" \
+            --body "$body"

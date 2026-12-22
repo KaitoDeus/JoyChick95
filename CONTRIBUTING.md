@@ -15,7 +15,7 @@ Please review our canonical project specifications and mandatory guardrails befo
 | [`PRD.md`](./PRD.md) | Product vision, personas, KPIs, scope phasing & open questions (`OQ-01..04`) |
 | [`FRD.md`](./FRD.md) | Detailed EARS functional rules, Business Rules (`BR-01..12`) & Traceability Matrix |
 | [`USER_STORIES.md`](./USER_STORIES.md) | Agile backlog (`US-001`–`US-038`) with INVEST & Gherkin acceptance criteria |
-| [`BPMN.md`](./BPMN.md) | BPMN 2.0 swimlane process specifications & diagrams (`assets/diagrams/en/`) |
+| [`BPMN.md`](./BPMN.md) | BPMN 2.0 swimlane process specifications & diagrams (`Assets/diagrams/en/`) |
 | [`DESIGN.md`](./DESIGN.md) | `60–30–10` dusk palette, `VT323` typography rules & Crew character sheets |
 | [`MEMORY.md`](./MEMORY.md) | Shared milestone log & confirmed architectural decisions |
 | [`SECURITY.md`](./SECURITY.md) | Private vulnerability reporting & WebGL hosting security scope |

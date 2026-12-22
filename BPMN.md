@@ -29,7 +29,7 @@ Every process model in this repository enforces strict **BPMN 2.0 control-flow i
 
 **Scope:** `MVP` (`GROUND FLOOR`, `UPPER FLOOR`, `COUNTER`, `KITCHEN`, `DINING`) | **Traceability:** `FR-CTR-01..05`, `FR-DIN-01..02`, `FR-KIT-01..06`, `FR-SYS-02..05`
 
-![BPMN-01 — End-to-End Order-to-Cash & Multi-Floor Service](./assets/diagrams/en/10_bpmn_order_fulfillment.png)
+![BPMN-01 — End-to-End Order-to-Cash & Multi-Floor Service](./Assets/diagrams/en/10_bpmn_order_fulfillment.png)
 
 ### 2.1. Pool & Swimlane Specification (`BPMN-01`)
 
@@ -60,7 +60,7 @@ Every process model in this repository enforces strict **BPMN 2.0 control-flow i
 
 **Scope:** `MVP` (`KITCHEN` & `DRY STORAGE ROOM`) | **Traceability:** `FR-KIT-01..06`, `FR-FSC-01`, Kitchen Wireframe V2 & Dry Storage Wireframe V1
 
-![BPMN-02 — One-Way Kitchen Production, FIFO Supply, Pressure Frying & 60m Holding](./assets/diagrams/en/11_bpmn_kitchen_fifo_holding.png)
+![BPMN-02 — One-Way Kitchen Production, FIFO Supply, Pressure Frying & 60m Holding](./Assets/diagrams/en/11_bpmn_kitchen_fifo_holding.png)
 
 ### 3.1. Exception, Boundary Event & FIFO Rules (`BPMN-02`)
 
@@ -79,7 +79,7 @@ Every process model in this repository enforces strict **BPMN 2.0 control-flow i
 
 **Scope:** `MVP` (with Phase-2 `MANAGER` hooks isolated) | **Traceability:** `FR-UI-06`, `FR-SYS-01..08`, `FR-FSC-01`, `NFR-WEB-01..03`
 
-![BPMN-03 — Shift Lifecycle, Staff Room Dress Code, Facility Power & Crew AI](./assets/diagrams/en/12_bpmn_shift_lifecycle.png)
+![BPMN-03 — Shift Lifecycle, Staff Room Dress Code, Facility Power & Crew AI](./Assets/diagrams/en/12_bpmn_shift_lifecycle.png)
 
 ### 4.1. Key Facility & Technical Control Nodes (`BPMN-03`)
 
@@ -97,14 +97,14 @@ Every process model in this repository enforces strict **BPMN 2.0 control-flow i
 
 **Scope:** `Phase 2` (`Months 4–6`) | **Traceability:** `FR-CTR-06`, `FR-DIN-03`, `FR-KIT-07`, `FR-EVT-02`, Floor 2 & Party Room Wireframes (`v1` & `U-Shape v1`)
 
-![BPMN-04 — Upper Floor Kids Party Workflow](./assets/diagrams/en/13_bpmn_party_room_phase2.png)
+![BPMN-04 — Upper Floor Kids Party Workflow](./Assets/diagrams/en/13_bpmn_party_room_phase2.png)
 
 ### 5.1. Party Room Variant Routing (`< 10 Guests` vs `>= 10 Guests`)
 
 | Condition (`BPMN-04` XOR Gateway) | Target Spatial Variant | Table & Stool Configuration | Operational Notes |
 | :--- | :--- | :--- | :--- |
-| **`[Guest Count < 10]`** *(Default)* | [`party_room_wireframe_v1.png`](./assets/maps/party_room_wireframe_v1.png) | **5 paired brown square tables** (`3 pairs Left`, `2 pairs Right` leaving center & right-mid Mascot stage) + pink & green backless round sofa stools | `OPEN PARTY & MASCOT ZONE` in center; cake & gifts placed on `LOVE TABLE`. |
-| **`[Guest Count >= 10]`** | [`party_room_u_shape_v1.png`](./assets/maps/party_room_u_shape_v1.png) | **13 brown square tables in U-Shape** (`5` bottom bridge + `4` left arm + `4` right arm) + **15 outer backless round sofa stools** | Open stage at top facing `PARTY DECOR BANNER`; inner U acts as `HOST / MASCOT & SERVING AISLE`. |
+| **`[Guest Count < 10]`** *(Default)* | [`party_room_wireframe_v1.png`](./Assets/maps/party_room_wireframe_v1.png) | **5 paired brown square tables** (`3 pairs Left`, `2 pairs Right` leaving center & right-mid Mascot stage) + pink & green backless round sofa stools | `OPEN PARTY & MASCOT ZONE` in center; cake & gifts placed on `LOVE TABLE`. |
+| **`[Guest Count >= 10]`** | [`party_room_u_shape_v1.png`](./Assets/maps/party_room_u_shape_v1.png) | **13 brown square tables in U-Shape** (`5` bottom bridge + `4` left arm + `4` right arm) + **15 outer backless round sofa stools** | Open stage at top facing `PARTY DECOR BANNER`; inner U acts as `HOST / MASCOT & SERVING AISLE`. |
 
 ---
 
