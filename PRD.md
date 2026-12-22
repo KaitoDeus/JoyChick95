@@ -81,9 +81,9 @@ Every downstream sprint builds directly on completed Month-0 visual, spatial, an
 | Artifact Category | Current Verified Assets | Coverage Status |
 | :--- | :--- | :--- |
 | **Interactive UI Prototype** | [`prototype/index.html`](./prototype/index.html) (`Menu`, `PLAY`, `OPTION`, `CREDITS`, `QUIT`, `VT323`) | **100% Locked (`MVP Ready`)** |
-| **Design Tokens & Character Sheets** | [`DESIGN.md`](./DESIGN.md) + **8 Male/Female Crew 3-view Turnaround Sheets** (`COUNTER` 2, `DINING` 2, `KITCHEN` Regular 2, `KITCHEN` Master Chef 2) | **100% Complete (`assets/characters/*`)** |
-| **Multi-Floor Spatial Wireframes** | **6 Wireframes:** [`floor1_ground_wireframe_v1.png`](./assets/maps/floor1_ground_wireframe_v1.png), [`floor2_upper_wireframe_v1.png`](./assets/maps/floor2_upper_wireframe_v1.png), [`kitchen_wireframe_v1.png`](./assets/maps/kitchen_wireframe_v1.png), [`dry_storage_wireframe_v1.png`](./assets/maps/dry_storage_wireframe_v1.png), [`party_room_wireframe_v1.png`](./assets/maps/party_room_wireframe_v1.png), [`party_room_u_shape_v1.png`](./assets/maps/party_room_u_shape_v1.png) | **Floor 1, Floor 2, Party Room (`V1` & `U-Shape`) Complete; Kitchen & Dry Storage Drafted for Final Tilemap** |
-| **System & Process Diagrams** | **9 StarUML Diagrams** (`01`–`09`) + **4 BPMN 2.0 Diagrams** (`10`–`13`) under `assets/diagrams/en/` | **100% Complete** |
+| **Design Tokens & Character Sheets** | [`DESIGN.md`](./DESIGN.md) + **8 Male/Female Crew 3-view Turnaround Sheets** (`COUNTER` 2, `DINING` 2, `KITCHEN` Regular 2, `KITCHEN` Master Chef 2) | **100% Complete (`Assets/characters/*`)** |
+| **Multi-Floor Spatial Wireframes** | **6 Wireframes:** [`floor1_ground_wireframe_v1.png`](./Assets/maps/floor1_ground_wireframe_v1.png), [`floor2_upper_wireframe_v1.png`](./Assets/maps/floor2_upper_wireframe_v1.png), [`kitchen_wireframe_v1.png`](./Assets/maps/kitchen_wireframe_v1.png), [`dry_storage_wireframe_v1.png`](./Assets/maps/dry_storage_wireframe_v1.png), [`party_room_wireframe_v1.png`](./Assets/maps/party_room_wireframe_v1.png), [`party_room_u_shape_v1.png`](./Assets/maps/party_room_u_shape_v1.png) | **Floor 1, Floor 2, Party Room (`V1` & `U-Shape`) Complete; Kitchen & Dry Storage Drafted for Final Tilemap** |
+| **System & Process Diagrams** | **9 StarUML Diagrams** (`01`–`09`) + **4 BPMN 2.0 Diagrams** (`10`–`13`) under `Assets/diagrams/en/` | **100% Complete** |
 
 ---
 

@@ -1,0 +1,148 @@
+name: JoyChick 95 CI & Unity Build
+
+on:
+  push:
+    branches: [main, 'feat/**', 'fix/**', 'unity/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hygiene-and-unity-checks:
+    name: Repo Hygiene, Meta & Spec Integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Unity 2D URP project structure (case-sensitive)
+        run: |
+          test -d "Assets/Scripts/Runtime"
+          test -d "Assets/Editor"
+          test -d "Assets/Tests"
+          test -d "Assets/Scenes"
+          test -f "Assets/Scenes/MainStoreScene.unity"
+          test -f "Packages/manifest.json"
+          test -f "ProjectSettings/ProjectVersion.txt"
+          grep -q "6000.5.9f1" "ProjectSettings/ProjectVersion.txt"
+          test -f "Assets/WebGLTemplates/JoyChick95/index.html"
+          grep -q "image-rendering: pixelated" "Assets/WebGLTemplates/JoyChick95/index.html"
+
+      - name: Verify every C# script has a matching .meta GUID
+        run: |
+          missing=0
+          while IFS= read -r -d '' file; do
+            if [ ! -f "${file}.meta" ]; then
+              echo "::error::Missing .meta file for ${file}"
+              missing=1
+            fi
+          done < <(find Assets/Scripts Assets/Editor Assets/Tests -type f -name '*.cs' -print0)
+          exit $missing
+
+      - name: Enforce public brand safety & machine-path hygiene
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+
+          roots = [
+              pathlib.Path("README.md"),
+              pathlib.Path("SRS.md"),
+              pathlib.Path("PRD.md"),
+              pathlib.Path("FRD.md"),
+              pathlib.Path("USER_STORIES.md"),
+              pathlib.Path("BPMN.md"),
+              pathlib.Path("DESIGN.md"),
+              pathlib.Path("MEMORY.md"),
+              pathlib.Path("HISTORY.md"),
+              pathlib.Path("Assets/Scripts"),
+              pathlib.Path("Assets/Editor"),
+              pathlib.Path("Assets/Tests"),
+              pathlib.Path("Assets/WebGLTemplates"),
+              pathlib.Path("Assets/Plugins"),
+          ]
+          forbidden_terms = [
+              r"C:\\Users\\",
+              r"D:\\",
+              "\x6a\x6f\x6c\x6c\x69\x62\x65\x65",
+              "\x63\x68\x69\x63\x6b\x65\x6e\x6a\x6f\x79",
+              "\x6a\x6f\x6c\x6c\x79\x20\x73\x70\x61\x67\x68\x65\x74\x74\x69",
+              "L\xea Quang \u0110\u1ecbnh",
+          ]
+          forbidden = re.compile("(" + "|".join(forbidden_terms) + ")", re.IGNORECASE)
+          errors = []
+          for r in roots:
+              files = [r] if r.is_file() else sorted(p for p in r.rglob("*") if p.is_file() and p.suffix in {".md", ".cs", ".html", ".jslib", ".txt"})
+              for f in files:
+                  text = f.read_text(encoding="utf-8", errors="ignore")
+                  for idx, line in enumerate(text.splitlines(), 1):
+                      if forbidden.search(line):
+                          errors.append(f"{f}:{idx}: {line.strip()[:120]}")
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print("Hygiene & brand guardrails passed cleanly.")
+          PY
+
+  unity-test-and-build:
+    name: Unity EditMode/PlayMode Tests
+    needs: hygiene-and-unity-checks
+    if: vars.ENABLE_UNITY_CI == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - testMode: editmode
+          - testMode: playmode
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Unity ${{ matrix.testMode }} tests
+        uses: game-ci/unity-test-runner@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 6000.5.9f1
+          testMode: ${{ matrix.testMode }}
+          artifactsPath: artifacts-${{ matrix.testMode }}
+
+      - name: Upload test artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-${{ matrix.testMode }}-results
+          path: artifacts-${{ matrix.testMode }}
+
+  unity-package-webgl:
+    name: Package WebGL Brotli Build
+    needs: unity-test-and-build
+    if: vars.ENABLE_UNITY_CI == 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Unity WebGL
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 6000.5.9f1
+          targetPlatform: WebGL
+          buildsPath: Build
+          buildName: WebGL
+
+      - name: Upload WebGL Brotli package
+        uses: actions/upload-artifact@v4
+        with:
+          name: JoyChick95-WebGL-Brotli
+          path: Build/WebGL

@@ -21,7 +21,7 @@ Use this synthesized framework whenever authoring, auditing, or extending produc
 | **`business-requirements-analyst` (BABOK + EARS)** | Classify every functional rule using EARS patterns (`UBIQUITOUS`, `EVENT-DRIVEN`, `STATE-DRIVEN`, `UNWANTED`, `OPTIONAL`) paired with an end-to-end Requirements Traceability Matrix (`RTM`). | `FRD.md` |
 | **`ba-zone-user-story-ac-writer` & `use-case-writer`** | Decompose features into **INVEST**-compliant User Stories (`As a... I want... So that...`) with Fibonacci sizing and testable **Gherkin** (`Given / When / Then`) scenarios covering Happy Path, Edge Cases, and Error Handling. | `USER_STORIES.md` |
 | **`business-analyst-agent-skill` & `ba-kit`** | Separate **Facts** vs **Assumptions** vs **Open Questions** (`RAID` register) and bind specs directly to UI prototypes, wireframes, and engineering data contracts (`ScriptableObject`, `StaffAgent`, `OrderTicket`). | `PRD.md`, `FRD.md` |
-| **`claude-bpmn-skill` & `okhp3-mermaid-bpmn`** | Model As-Is/To-Be operations with strict BPMN 2.0 Pools, Department Swimlanes, paired `XOR`/`AND` Gateways (explicit default flows), Boundary Events (`Timer`/`Error`/`Message`), and deadlock/token verification. | `BPMN.md` + `assets/diagrams/en/10..13_bpmn_*.png` |
+| **`claude-bpmn-skill` & `okhp3-mermaid-bpmn`** | Model As-Is/To-Be operations with strict BPMN 2.0 Pools, Department Swimlanes, paired `XOR`/`AND` Gateways (explicit default flows), Boundary Events (`Timer`/`Error`/`Message`), and deadlock/token verification. | `BPMN.md` + `Assets/diagrams/en/10..13_bpmn_*.png` |
 
 ## EARS Requirement Patterns (Mandatory in `FRD.md`)
 
@@ -35,8 +35,8 @@ Use this synthesized framework whenever authoring, auditing, or extending produc
 
 1. **Zero Fabrication on Pending Domain Codes:** Never invent gameplay mechanics or expansions for `GS`, `HDT`, unconfirmed `CC`/`CP` rules, or unconfirmed `F-S-C` point weights. Flag affected specs with `[OPEN-QUESTION]` referencing `SRS.md` Section 8.
 2. **Copyright-Safe Parody Identity:** Use only `JoyChick 95`, `Baby Chick Chef`, badge `95`, and generic/parody F&B names across all public artifacts. Never reference external brand names, proprietary dish names, real street addresses, or local file paths (`docs/`, `GEMINI.md`, machine drives).
-3. **1-to-1 Alignment with Canonical Spatial & Visual Assets:** Keep every station, door, room, prop, and color code synchronized across `SRS.md`, `DESIGN.md`, `prototype/index.html`, and all 6 map wireframes under `assets/maps/`.
-4. **Diagram Consistency:** Export visual BPMN 2.0 diagrams as color-coded `.png` files under `assets/diagrams/en/` using the StarUML/BPMN palette (`#211314`, `#C93B2B`, `#F2A93B`, `#47A89A`, `#6A5E60`) and clean lane geometry.
+3. **1-to-1 Alignment with Canonical Spatial & Visual Assets:** Keep every station, door, room, prop, and color code synchronized across `SRS.md`, `DESIGN.md`, `prototype/index.html`, and all 6 map wireframes under `Assets/maps/`.
+4. **Diagram Consistency:** Export visual BPMN 2.0 diagrams as color-coded `.png` files under `Assets/diagrams/en/` using the StarUML/BPMN palette (`#211314`, `#C93B2B`, `#F2A93B`, `#47A89A`, `#6A5E60`) and clean lane geometry.
 
 ## Quality Self-Check Gate (Run Before Finalizing Any BA Artifact)
 
