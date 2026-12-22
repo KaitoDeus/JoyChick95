@@ -24,33 +24,49 @@ jobs:
         with:
           fetch-depth: 2
 
-      - name: Create or report Pull Request via GitHub CLI
+      - name: Create or update Pull Request to main
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BRANCH: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+          SHA_SHORT: ${{ github.sha }}
         run: |
-          existing=$(gh pr list --head "$BRANCH" --base main --state open --json url --jq '.[0].url')
-          if [ -n "$existing" ] && [ "$existing" != "null" ]; then
-            echo "Open PR already exists: $existing"
-            gh pr comment "$existing" --body "Updated branch \`$BRANCH\` at commit \`${GITHUB_SHA::7}\`."
-            exit 0
-          fi
+          python3 - <<'PY'
+          import os, subprocess, sys
 
-          title=$(git log -1 --pretty=%s)
-          body=$(cat <<EOF
-          ## Summary
-          Automated Pull Request opened by \`.github/workflows/auto-pr.yml\` for branch \`$BRANCH\`.
+          branch = os.environ["BRANCH"]
+          repo = os.environ["REPO"]
+          sha = os.environ["SHA_SHORT"][:7]
+          title = subprocess.check_output(["git", "log", "-1", "--pretty=%s"], text=True).strip()
 
-          ### Latest Commit
-          \`${GITHUB_SHA::7}\` — $title
+          existing = subprocess.check_output(
+              ["gh", "pr", "list", "--repo", repo, "--head", branch, "--base", "main", "--state", "open", "--json", "url", "--jq", ".[0].url // empty"],
+              text=True,
+          ).strip()
 
-          ### Automated Checks
-          - CI hygiene, Unity C# \`.meta\` integrity, and optional \`game-ci\` test/build jobs run via \`.github/workflows/ci.yml\`.
-          EOF
+          if existing:
+              print(f"Open PR already exists: {existing}")
+              subprocess.check_call(["gh", "pr", "comment", existing, "--repo", repo, "--body", f"Updated branch `{branch}` at commit `{sha}`."])
+              sys.exit(0)
+
+          body = (
+              f"## Summary\n"
+              f"Automated Pull Request opened by `.github/workflows/auto-pr.yml` for branch `{branch}`.\n\n"
+              f"### Latest Commit\n"
+              f"`{sha}` — {title}\n\n"
+              f"### Automated Checks\n"
+              f"- Repo hygiene, Unity C# `.meta` integrity, and optional `game-ci` Unity test/WebGL builds run via `.github/workflows/ci.yml`.\n"
           )
 
-          gh pr create \
-            --base main \
-            --head "$BRANCH" \
-            --title "$title" \
-            --body "$body"
+          proc = subprocess.run(
+              ["gh", "pr", "create", "--repo", repo, "--base", "main", "--head", branch, "--title", title, "--body", body],
+              text=True,
+              capture_output=True,
+          )
+          print(proc.stdout)
+          if proc.returncode != 0:
+              print(proc.stderr, file=sys.stderr)
+              if "not permitted to create or approve pull requests" in proc.stderr.lower():
+                  print("::error::Enable 'Allow GitHub Actions to create and approve pull requests' in Repository Settings -> Actions -> General -> Workflow permissions.")
+              sys.exit(proc.returncode)
+          PY

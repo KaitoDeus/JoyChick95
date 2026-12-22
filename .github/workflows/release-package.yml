@@ -32,8 +32,8 @@ jobs:
           zip -r "dist/JoyChick95-UnitySource-${TAG_NAME}.zip" \
             Assets Packages ProjectSettings README.md SRS.md PRD.md FRD.md USER_STORIES.md BPMN.md DESIGN.md MEMORY.md HISTORY.md CONTRIBUTING.md LICENSE SECURITY.md
 
-      - name: Build Unity WebGL (if UNITY_LICENSE configured)
-        if: ${{ secrets.UNITY_LICENSE != '' }}
+      - name: Build Unity WebGL (if ENABLE_UNITY_CI == true)
+        if: vars.ENABLE_UNITY_CI == 'true'
         uses: game-ci/unity-builder@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -46,7 +46,7 @@ jobs:
           buildName: WebGL
 
       - name: Package Unity WebGL build
-        if: ${{ secrets.UNITY_LICENSE != '' }}
+        if: vars.ENABLE_UNITY_CI == 'true'
         run: |
           cd Build/WebGL && zip -r ../../dist/JoyChick95-WebGL-Brotli.zip .
 

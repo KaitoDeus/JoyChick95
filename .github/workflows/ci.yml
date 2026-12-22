@@ -2,7 +2,7 @@ name: JoyChick 95 CI & Unity Build
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'feat/**', 'fix/**', 'unity/**']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -88,9 +88,9 @@ jobs:
           PY
 
   unity-test-and-build:
-    name: Unity EditMode/PlayMode & WebGL/Windows Build
+    name: Unity EditMode/PlayMode Tests
     needs: hygiene-and-unity-checks
-    if: ${{ secrets.UNITY_LICENSE != '' }}
+    if: vars.ENABLE_UNITY_CI == 'true'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -123,7 +123,7 @@ jobs:
   unity-package-webgl:
     name: Package WebGL Brotli Build
     needs: unity-test-and-build
-    if: ${{ secrets.UNITY_LICENSE != '' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+    if: vars.ENABLE_UNITY_CI == 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
